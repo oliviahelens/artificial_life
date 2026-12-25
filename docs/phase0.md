@@ -16,8 +16,8 @@
 | Seeds | Outcome |
 |---|---|
 | 2, 3, 4 | Ignited at epochs 2,464, 3,168 and 768. |
-| 5 | Logged as ignited at 10,432. By direct check, copiers were already at 37% of the soup at epoch 1,280. |
-| 7, 10 | Not ignited. Self-copiers arose (epochs near 13,500 and 6,000) and persisted as a minority: at most 10% and 22% of the soup. Many other programs carry broken pieces of them. |
+| 5 | Logged as ignited at 10,432. By direct check, 37% of programs already copied themselves at epoch 1,280 (9% through 4 generations). |
+| 7, 10 | Not ignited. Self-copiers arose (epochs near 13,500 and 6,000) and persisted as a minority: peaking near 10% and 22% of the soup (seed 10 traced only to epoch 11,900; it stayed under 25% after that). Many other programs carry broken pieces of them. |
 | 1, 6, 8, 9 | Not ignited by epoch 16,000. Entropy stayed near 0.13. |
 
 ## The ignition test has a blind spot
