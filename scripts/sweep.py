@@ -1,6 +1,6 @@
 """Resumable sweep. python3 scripts/sweep.py --langs bff dense4 --seeds 1-10 --epochs 4000 --log2n 14 --out runs/pilot.jsonl"""
 import argparse, hashlib, json, os, random, subprocess, time
-from concurrent.futures import ThreadPoolExecutor
+from concurrent.futures import ThreadPoolExecutor, as_completed
 from pathlib import Path
 R = Path(__file__).resolve().parent.parent
 a = argparse.ArgumentParser()
@@ -28,6 +28,7 @@ def go(r):
     p = subprocess.run([str(R/'engine/spark'), 'soup', str(R/f"langs/{r['lang']}.lang"), str(r['seed']), str(r['log2n']), str(r['epochs'])], capture_output=True, text=True, check=True)
     return {**r, **json.loads(p.stdout), 'sec': round(time.time()-t, 1)}
 with ThreadPoolExecutor(a.jobs) as ex, out.open('a') as f:
-    for r in ex.map(go, jobs):
+    for r in as_completed([ex.submit(go, j) for j in jobs]):   # log each run as it ends, so a crash loses nothing finished
+        r = r.result()
         f.write(json.dumps(r)+'\n'); f.flush()
         print(r['lang'], r['seed'], 'ignited' if r['ignited_epoch'] > 0 else 'no', r['last_epoch'], r['sec'], 's')

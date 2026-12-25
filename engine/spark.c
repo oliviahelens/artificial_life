@@ -14,22 +14,28 @@ static inline u64 rl(u64 x,int k){return (x<<k)|(x>>(64-k));}
 static inline u64 rnd(){u64 r=rl(s[1]*5,7)*9,t=s[1]<<17;s[2]^=s[0];s[3]^=s[1];s[1]^=s[2];s[0]^=s[3];s[2]^=t;s[3]=rl(s[3],45);return r;}
 static void seed(u64 x){for(int i=0;i<4;i++){x+=0x9e3779b97f4a7c15ULL;u64 z=x;z=(z^(z>>30))*0xbf58476d1ce4e5b9ULL;z=(z^(z>>27))*0x94d049bb133111ebULL;s[i]=z^(z>>31);}}
 enum{NOP,H0D,H0I,H1D,H1I,DEC,INC,CP01,CP10,LB,RB,CPADV,HALFJ,NOPS};
-static u8 tab[256]; static int mode=0,h1init=0,uncond=0;
+static u8 tab[256]; static int mode=0,h1init=0,uncond=0,maxs=MAXS;
 /* returns steps executed */
-static int run(u8*t){
- if(mode==1){int pc=0,n=0;while(n<MAXS){ if(pc+2>=T)break;int a=t[pc],b=t[pc+1],c=t[pc+2];if(a>=T||b>=T)break;t[a]-=t[b];n++;if((int8_t)t[a]<=0)pc=c;else pc+=3;}return n;}
- if(mode==2){int pc=0,n=0;while(n<MAXS){ if(pc<0||pc+3>=T)break;int a=pc+(int8_t)t[pc],b=pc+(int8_t)t[pc+1],c=pc+(int8_t)t[pc+2],d=(int8_t)t[pc+3];if(a<0||b<0||c<0||a>=T||b>=T||c>=T)break;t[a]=t[b]-t[c];n++;if((int8_t)t[a]<=0)pc+=d;else pc+=4;}return n;}
+/* SUBLEQ and RSUBLEQ4 follow cubff: data addresses wrap mod 128, and the jump operand is read AFTER the write,
+   so an instruction can change its own target. Only the program counter can leave the tape, which halts. */
+/* Shortcut, exact: at each jump, if the machine state equals a saved earlier one and no byte changed in between, the run
+   is a loop that can never change the tape, so it returns as if it had used up its steps. The saved state is
+   refreshed after 1, 2, 4, ... jumps (Brent), so any such loop is caught. */
+#define CYCLE(state) {int z=(state);if(!dirty&&z==saved)return lim;if(++jumps>=refresh){refresh*=2;saved=z;dirty=0;}}
+static int run(u8*t){const int lim=maxs;int saved=-1000,jumps=0,refresh=1;unsigned dirty=0;
+ if(mode==1){int pc=0,n=0;while(n<lim){ if(pc+2>=T)break;int a=t[pc]&127;u8 d=t[t[pc+1]&127];t[a]-=d;dirty|=d;n++;if((int8_t)t[a]<=0){pc=t[pc+2];CYCLE(pc)}else pc+=3;}return n;}
+ if(mode==2){int pc=0,n=0;while(n<lim){ if(pc<0||pc+3>=T)break;int a=(pc+t[pc])&127;u8 v=t[(pc+t[pc+1])&127]-t[(pc+t[pc+2])&127];dirty|=v^t[a];t[a]=v;n++;if((int8_t)v<=0){pc+=(int8_t)t[pc+3];CYCLE(pc)}else pc+=4;}return n;}
  int ip=0,h0=0,h1=h1init,n=0;
- for(;n<MAXS&&ip>=0&&ip<T;n++,ip++){
+ for(;n<lim&&ip>=0&&ip<T;n++,ip++){
   switch(tab[t[ip]]){
    case H0D:h0=(h0-1)&127;break; case H0I:h0=(h0+1)&127;break;
    case H1D:h1=(h1-1)&127;break; case H1I:h1=(h1+1)&127;break;
-   case DEC:t[h0]--;break; case INC:t[h0]++;break;
-   case CP01:t[h1]=t[h0];break; case CP10:t[h0]=t[h1];break;
-   case CPADV:t[h1]=t[h0];h0=(h0+1)&127;h1=(h1+1)&127;break;
+   case DEC:t[h0]--;dirty=1;break; case INC:t[h0]++;dirty=1;break;
+   case CP01:dirty|=t[h1]^t[h0];t[h1]=t[h0];break; case CP10:dirty|=t[h1]^t[h0];t[h0]=t[h1];break;
+   case CPADV:dirty|=t[h1]^t[h0];t[h1]=t[h0];h0=(h0+1)&127;h1=(h1+1)&127;break;
    case HALFJ:h1=(h1+64)&127;break;
    case LB: if(!uncond&&t[h0]==0){int d=1,j=ip+1;for(;j<T;j++){u8 o=tab[t[j]];if(o==LB)d++;else if(o==RB&&--d==0)break;}if(j>=T)return n+1;ip=j;}break;
-   case RB: if(uncond||t[h0]!=0){int d=1,j=ip-1;for(;j>=0;j--){u8 o=tab[t[j]];if(o==RB)d++;else if(o==LB&&--d==0)break;}if(j<0)return n+1;ip=j;}break;
+   case RB: if(uncond||t[h0]!=0){int d=1,j=ip-1;for(;j>=0;j--){u8 o=tab[t[j]];if(o==RB)d++;else if(o==LB&&--d==0)break;}if(j<0)return n+1;ip=j;CYCLE(ip<<14|h0<<7|h1)}break;
   }}
  return n;}
 static double hoe(u8*p,size_t n){static u8*o=0;static size_t cap=0;size_t m=BrotliEncoderMaxCompressedSize(n);if(cap<m){o=realloc(o,m);cap=m;}size_t sz=m;BrotliEncoderCompress(2,24,BROTLI_MODE_GENERIC,n,p,&sz,o);double c[256]={0},h=0;for(size_t i=0;i<n;i++)c[p[i]]++;for(int i=0;i<256;i++)if(c[i])h-=c[i]/n*log2(c[i]/n);return h-8.0*sz/n;}
@@ -59,6 +65,8 @@ int main(int c,char**v){
  } else if(!strcmp(v[1],"test")){ /* test lang soup log2n */
   int N=1<<atoi(v[4]);size_t tot=(size_t)N*H;u8*S=malloc(tot);FILE*g=fopen(v[3],"rb");if(!g||fread(S,1,tot,g)!=tot)return 2;
   printf("%.4f\n",copyshare(S,N,400));
+ } else if(!strcmp(v[1],"exec")){ /* exec lang [steps] : run 128-byte tapes from stdin, write final tapes to stdout */
+  if(c>3)maxs=atoi(v[3]);u8 t[T];while(fread(t,1,T,stdin)==T){run(t);fwrite(t,1,T,stdout);}
  } else if(!strcmp(v[1],"enum")){ /* enum lang K foods seed : cores over ops present */
   int K=atoi(v[3]),F=atoi(v[4]);seed(atoll(v[5]));int ops[16],byt[16],no=0;int nb[256],nn=0;
   for(int o=1;o<NOPS;o++)for(int i=0;i<256;i++)if(tab[i]==o){ops[no]=o;byt[no++]=i;break;}
