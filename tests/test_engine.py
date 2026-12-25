@@ -7,11 +7,11 @@ R = Path(__file__).resolve().parent.parent
 def soup(lang, seed, epochs, log2n=14):
     return json.loads(subprocess.check_output([str(R/'engine/spark'), 'soup', str(R/f'langs/{lang}.lang'), str(seed), str(log2n), str(epochs)]))
 def positive_control():
-    r = soup('ca_half', 1003, 400);  assert r['ignited_epoch'] > 0, r
+    r = soup('ca_half', 1003, 500, 11);  assert r['ignited_epoch'] > 0 and r['takeover_epoch'] > 0 and r['takeover_held'], r
 def negative_control():
-    r = soup('no_copy', 1, 500);     assert r['ignited_epoch'] < 0 and r['entropy_epoch'] < 0, r
+    r = soup('no_copy', 1, 500);     assert r['ignited_epoch'] < 0 and r['takeover_epoch'] < 0 and r['entropy_epoch'] < 0, r
 def entropy_false_alarm():
-    r = soup('dense4', 1006, 192);   assert r['entropy_epoch'] == 176 and r['ignited_epoch'] < 0, r
+    r = soup('dense4', 1006, 192);   assert r['entropy_epoch'] == 176 and r['ignited_epoch'] < 0 and r['takeover_epoch'] < 0, r
 def deterministic():
     assert soup('half_start', 1009, 100) == soup('half_start', 1009, 100)
 def shortest_half_start_copier_is_5():
@@ -30,10 +30,11 @@ def replicators_breed_true():
             o = subprocess.run([str(R/'engine/spark'), 'exec', str(R/f'langs/{lang}.lang')], input=b''.join(x + rng.randbytes(64) for x in line), stdout=subprocess.PIPE, check=True).stdout
             line = [o[i+64:i+128] for i in range(0, len(o), 128)]
             assert min(sum(a == b for a, b in zip(k, q)) for k, q in zip(line, parents)) >= 60, lang
-def score(lang, make, n=2048):
-    # Share of a hand-made soup that passes the copy test.
-    with tempfile.NamedTemporaryFile(delete=False) as f: f.write(b''.join(make() for _ in range(n)))
-    x = float(subprocess.check_output([str(R/'engine/spark'), 'test', str(R/f'langs/{lang}.lang'), f.name, str(n.bit_length()-1)])); os.unlink(f.name); return x
+def score(lang, make, n=2048, epochs=None):
+    # Share of a hand-made soup that passes the copy test; with epochs, the share that is passed-on material instead.
+    with tempfile.NamedTemporaryFile(delete=False) as f: f.write(b''.join(bytes(make()) for _ in range(n)))
+    x = subprocess.check_output([str(R/'engine/spark'), 'test', str(R/f'langs/{lang}.lang'), f.name, str(n.bit_length()-1)] + ([str(epochs)] if epochs else []), text=True).split()
+    os.unlink(f.name); return float(x[-1])
 def copy_test_finds_real_copiers():
     rng = random.Random(8); tab = [int(x) for x in (R/'langs/half_start.lang').read_text().split()][3:]
     junk = lambda n: bytes(rng.choice([i for i in range(1, 256) if not tab[i]]) for _ in range(n))
@@ -43,15 +44,28 @@ def copy_test_finds_real_copiers():
     assert score('half_start', lambda: HALF_START_SECOND + junk(59)) > .3                                     # second half only, often fails
     assert .03 < score('half_start', lambda: HALF_START_LOOP + junk(59) if rng.random() < .05 else rng.randbytes(64)) < .08
 def copy_test_rejects_impostors():
+    # The loop with 4 head moves in front: every copy lands 4 bytes further on, so the line soon falls off the end.
+    assert score('half_start', lambda: b'}}}}' + HALF_START_LOOP + b'x'*55) < .05
     rng = random.Random(9); tab = [int(x) for x in (R/'langs/no_copy.lang').read_text().split()][3:]; ops = [i for i in range(256) if tab[i]]
     def filler(): b = bytes([rng.choice(b'xyzw')]); return b*20 + HALF_START_FILLER + b*40
     assert score('half_start', filler) == 0
     for make in [lambda: bytes([rng.randrange(256)])*64, lambda: rng.randbytes(8)*8, lambda: (lambda b: b+b[::-1])(rng.randbytes(32)),
                  lambda: bytes(rng.choices(ops, k=64)), lambda: rng.randbytes(64)]:
         assert score('no_copy', make) == 0
+def labels_do_not_change_runs():
+    rng = random.Random(4); tapes = rng.randbytes(128*3000)
+    for p in sorted((R/'langs').glob('*.lang')):
+        plain, tagged = [subprocess.run([str(R/'engine/spark'), 'exec', str(p), '8192'] + x, input=tapes, stdout=subprocess.PIPE, check=True).stdout for x in ([], ['1'])]
+        assert plain == tagged and len(plain) == len(tapes), p.stem
+def takeover_test_tracks_copying():
+    rng = random.Random(6)
+    few = lambda p: lambda: bytes(x & 255 for x in p) + rng.randbytes(64-len(p)) if rng.random() < .05 else rng.randbytes(64)
+    assert score('subleq', few(SUBLEQ_OURS), epochs=32) > .9 and score('rsubleq4', few(RSUBLEQ4_PAPER), epochs=32) > .9   # labels survive arithmetic copying
+    assert score('bff', lambda: BFF_OFF_BY_ONE, epochs=32) > .9
+    for l in ['subleq', 'rsubleq4', 'bff', 'no_copy', 'dense4']: assert score(l, lambda: rng.randbytes(64), epochs=32) < .1, l
 def matches_reference_interpreter():
     subprocess.run([sys.executable, str(R/'tests/diff_ref.py')], check=True, stdout=subprocess.DEVNULL)
-tests = [positive_control, negative_control, entropy_false_alarm, deterministic, shortest_half_start_copier_is_5, loop_shortcut_changes_nothing, replicators_breed_true, copy_test_finds_real_copiers, copy_test_rejects_impostors, matches_reference_interpreter]
+tests = [positive_control, negative_control, entropy_false_alarm, deterministic, shortest_half_start_copier_is_5, loop_shortcut_changes_nothing, replicators_breed_true, copy_test_finds_real_copiers, copy_test_rejects_impostors, labels_do_not_change_runs, takeover_test_tracks_copying, matches_reference_interpreter]
 with ThreadPoolExecutor() as ex:
     for t, f in [(t, ex.submit(t)) for t in tests]: f.result(); print('ok', t.__name__)
 print('all engine tests passed')
