@@ -65,8 +65,8 @@ Soups burn CPU, not tokens. Agents earn their tokens on:
 - dissecting replicators and their ancestry by hand (Phase 6)
 - a hostile referee pass over every claim (Phase 7)
 
-## Decisions that are yours
+## Decisions (Olivia, after Phase 0)
 
-1. The ignition threshold (25% self-copiers is my choice).
-2. Whether H3 is the headline or an add-on. I would make it the headline.
-3. Whether to contact the 2024 authors after Phase 0. I would: they can say quickly whether this is already under way.
+1. **Ignition rule.** Copies may land a few bytes off, and copying must last 4 generations. Main outcome: 25% of sampled programs copy themselves (takeover). Also logged: the first time 5% do (appearance). May still change in Phase 1, before predictions are locked.
+2. **Headline.** The preregistered comparison of H1, H2 and H3 across language families, including held-out ones. H3 is an add-on, not the headline.
+3. **Contacting other researchers.** Wait for now.

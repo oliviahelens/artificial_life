@@ -17,3 +17,11 @@ def subleq_ours():
     return code + [0, 255, 192]
 
 SUBLEQ_OURS = subleq_ours()
+
+# The commonest program in full-size BFF seed 5 (engine 74bff971cfcd, epoch 8,769). It copies itself mirrored and one byte off,
+# so a byte-for-byte comparison scores it as a non-copier.
+BFF_OFF_BY_ONE = bytes.fromhex('ff013cff0d70c7b54f2c435bcf5bb62cc38e7dff1f3c5d380682b12d2f7928f56991a1b04651a014bc7fbf6d9ad05d3c03cb7d988d2c025bdf5ba32c6a873c7f')
+# Made for the half_start language, whose second head starts at byte 64.
+HALF_START_LOOP = b'[.>}]'        # copies forward until it meets a zero byte
+HALF_START_SECOND = b'[,>}]'      # the same, but it only works from the second half of the tape
+HALF_START_FILLER = b'[.}]'       # writes one byte over everything, itself included: not a copier

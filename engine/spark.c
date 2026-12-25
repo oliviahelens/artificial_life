@@ -41,30 +41,48 @@ static int run(u8*t){const int lim=maxs;int saved=-1000,jumps=0,refresh=1;unsign
 static double hoe(u8*p,size_t n){static u8*o=0;static size_t cap=0;size_t m=BrotliEncoderMaxCompressedSize(n);if(cap<m){o=realloc(o,m);cap=m;}size_t sz=m;BrotliEncoderCompress(2,24,BROTLI_MODE_GENERIC,n,p,&sz,o);double c[256]={0},h=0;for(size_t i=0;i<n;i++)c[p[i]]++;for(int i=0;i<256;i++)if(c[i])h-=c[i]/n*log2(c[i]/n);return h-8.0*sz/n;}
 static void lang(char*f){FILE*g=fopen(f,"r");fscanf(g,"%d %d %d",&mode,&h1init,&uncond);for(int i=0;i<256;i++){int x;fscanf(g,"%d",&x);tab[i]=x;}fclose(g);}
 static int match(u8*a,u8*b){int m=0;for(int i=0;i<H;i++)m+=a[i]==b[i];return m;}
-/* Share of sampled programs that copy themselves (forward or mirrored, >=45 of 64 bytes) over random food
-   in at least 5 of 10 trials, from either tape half. Saves and restores the RNG, so testing never alters a run. */
-static double copyshare(u8*S,int N,int Q){u64 sv[4];memcpy(sv,s,32);seed(99);int good=0;
- for(int q=0;q<Q;q++){u8*P=S+(size_t)((rnd()>>20)%N)*H,r[H];for(int i=0;i<H;i++)r[i]=P[H-1-i];int best=0;
-  for(int pos=0;pos<2&&!best;pos++){int ok=0;for(int f=0;f<10;f++){u8 t[T];for(int i=0;i<T;i++)t[i]=rnd()>>56;memcpy(t+pos*H,P,H);run(t);u8*o=t+(1-pos)*H;if(match(o,P)>=45||match(o,r)>=45)ok++;if(ok+9-f<5)break;}if(ok>=5)best=1;}
-  good+=best;}
+/* Bytes of a that match P at the best shift (up to 32 either way), forward or mirrored. */
+static int like(u8*a,u8*P){int m=0;u8 r[H];for(int i=0;i<H;i++)r[i]=P[H-1-i];
+ for(int o=0;o<2;o++){u8*q=o?r:P;for(int d=-32;d<=32;d++){int lo=d<0?-d:0,hi=d>0?H-d:H,k=0;for(int i=lo;i<hi;i++)k+=a[i]==q[i+d];if(k>m)m=k;}}return m;}
+/* One meeting: P in one tape half, fresh random food in the other. Returns how well both halves now match A (the worse of the two),
+   so a program that copies itself but is destroyed scores low. The food half is left in kid. */
+static int meet(u8*P,u8*A,int pos,u8*kid){u8 t[T],food[H];for(int i=0;i<T;i+=8){u64 r=rnd();memcpy(t+i,&r,8);}memcpy(food,t+(1-pos)*H,H);memcpy(t+pos*H,P,H);run(t);memcpy(kid,t+(1-pos)*H,H);
+ if(match(kid,food)>H-12)return 0; /* fewer than 12 food bytes written: not a copy */
+ int a=like(kid,A);if(a<12)return a;int b=like(t+pos*H,A);return a<b?a:b;}
+/* THE COPY TEST. Of 10 family lines started by P, how many last 4 generations? Each parent gets up to `tries` meetings, halves alternating.
+   A child counts if it matches the ancestor P in >= th bytes; a near-complete child (45+) is taken at once, otherwise the best one.
+   Food is uniform random bytes, so chance matches of 16 bytes do not happen. Stops early once `need` lines have lasted, or cannot. */
+static int lines(u8*P,int th,int tries,int need){u8 kid[H];int ok=0,hit=0;
+ for(int r=0;r<10&&!hit;r++)hit=meet(P,P,r&1,kid)>=th;           /* cheap screen: most programs never copy */
+ if(!hit)return 0;
+ for(int f=0;f<10;f++){u8 k[H],b[H];memcpy(k,P,H);int g=0;
+  for(;g<4;g++){int best=0;for(int r=0;r<tries&&best<45;r++){int m=meet(k,P,(r+f)&1,kid);if(m>best){best=m;memcpy(b,kid,H);}}if(best<th)break;memcpy(k,b,H);}
+  ok+=g==4;if(need&&(ok>=need||ok+9-f<need))break;}
+ return ok;}
+#define TH 16
+#define TRIES 16
+#define NEED 5
+/* Share of Q sampled programs that pass the copy test. Saves and restores the RNG, so testing never alters a run. */
+static double copyshare(u8*S,int N,int Q,u64 sd){u64 sv[4];memcpy(sv,s,32);seed(99+sd);int good=0;
+ for(int q=0;q<Q;q++){u8 P[H];memcpy(P,S+(size_t)((rnd()>>20)%N)*H,H);good+=lines(P,TH,TRIES,NEED)>=NEED;}
  memcpy(s,sv,32);return good/(double)Q;}
 int main(int c,char**v){
  if(c<3)return 1;
  lang(v[2]);
  if(!strcmp(v[1],"soup")){ /* soup lang seed log2n epochs */
   seed(atoll(v[3]));int N=1<<atoi(v[4]),E=atoi(v[5]);u8*S=malloc((size_t)N*H);for(size_t i=0;i<(size_t)N*H;i++)S[i]=rnd()>>56;
-  int*p=malloc(4*N);for(int i=0;i<N;i++)p[i]=i;u64 st=0;double h=0,cs=0;int eh=-1,ei=-1;double thr=0.00024;size_t tot=(size_t)N*H;double lq=log1p(-thr);int e;
+  double c0=copyshare(S,N,500,0);int*p=malloc(4*N);for(int i=0;i<N;i++)p[i]=i;u64 st=0;double h=0,cs=0;int eh=-1,ea=-1,ei=-1;double thr=0.00024;size_t tot=(size_t)N*H;double lq=log1p(-thr);int e;
   for(e=1;e<=E;e++){for(int i=N-1;i>0;i--){int j=((rnd()>>32)*(u64)(i+1))>>32;int q=p[i];p[i]=p[j];p[j]=q;}
    for(int i=0;i<N;i+=2){u8 t[T];memcpy(t,S+(size_t)p[i]*H,H);memcpy(t+H,S+(size_t)p[i+1]*H,H);st+=run(t);memcpy(S+(size_t)p[i]*H,t,H);memcpy(S+(size_t)p[i+1]*H,t+H,H);}
    for(double x=0;;){x+=1+floor(log((rnd()>>11)*0x1p-53+1e-300)/lq);if(x>tot)break;S[(size_t)x-1]=rnd()>>56;}
    if(e%16==0||e==E){h=hoe(S,tot);if(h>=1&&eh<0)eh=e;}
-   if(e%32==0||e==E){cs=copyshare(S,N,200);if(cs>=0.25){ei=e;h=hoe(S,tot);break;}}}
+   if(e%(e<=256?8:32)==0||e==E){cs=copyshare(S,N,500,e);if(cs>=0.05&&ea<0)ea=e;if(cs>=0.25){ei=e;h=hoe(S,tot);break;}}}
   if(e>E)e=E;
-  printf("{\"ignited_epoch\":%d,\"entropy_epoch\":%d,\"last_epoch\":%d,\"entropy\":%.4f,\"copy_share\":%.4f,\"steps\":%llu}\n",ei,eh,e,h,cs,(unsigned long long)st);
+  printf("{\"ignited_epoch\":%d,\"appeared_epoch\":%d,\"entropy_epoch\":%d,\"last_epoch\":%d,\"entropy\":%.4f,\"copy_share\":%.4f,\"copy_share0\":%.4f,\"steps\":%llu}\n",ei,ea,eh,e,h,cs,c0,(unsigned long long)st);
   if(c>6){FILE*g=fopen(v[6],"wb");fwrite(S,1,tot,g);fclose(g);}
  } else if(!strcmp(v[1],"test")){ /* test lang soup log2n */
   int N=1<<atoi(v[4]);size_t tot=(size_t)N*H;u8*S=malloc(tot);FILE*g=fopen(v[3],"rb");if(!g||fread(S,1,tot,g)!=tot)return 2;
-  printf("%.4f\n",copyshare(S,N,400));
+  printf("%.4f\n",copyshare(S,N,500,0));
  } else if(!strcmp(v[1],"exec")){ /* exec lang [steps] : run 128-byte tapes from stdin, write final tapes to stdout */
   if(c>3)maxs=atoi(v[3]);u8 t[T];while(fread(t,1,T,stdin)==T){run(t);fwrite(t,1,T,stdout);}
  } else if(!strcmp(v[1],"enum")){ /* enum lang K foods seed : cores over ops present */
