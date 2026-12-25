@@ -1,0 +1,75 @@
+
+#include <stdint.h>
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
+#include <math.h>
+#include <brotli/encode.h>
+#define T 128
+#define H 64
+#define MAXS 8192
+typedef uint8_t u8; typedef uint64_t u64;
+static u64 s[4];
+static inline u64 rl(u64 x,int k){return (x<<k)|(x>>(64-k));}
+static inline u64 rnd(){u64 r=rl(s[1]*5,7)*9,t=s[1]<<17;s[2]^=s[0];s[3]^=s[1];s[1]^=s[2];s[0]^=s[3];s[2]^=t;s[3]=rl(s[3],45);return r;}
+static void seed(u64 x){for(int i=0;i<4;i++){x+=0x9e3779b97f4a7c15ULL;u64 z=x;z=(z^(z>>30))*0xbf58476d1ce4e5b9ULL;z=(z^(z>>27))*0x94d049bb133111ebULL;s[i]=z^(z>>31);}}
+enum{NOP,H0D,H0I,H1D,H1I,DEC,INC,CP01,CP10,LB,RB,CPADV,HALFJ,NOPS};
+static u8 tab[256]; static int mode=0,h1init=0,uncond=0;
+/* returns steps executed */
+static int run(u8*t){
+ if(mode==1){int pc=0,n=0;while(n<MAXS){ if(pc+2>=T)break;int a=t[pc],b=t[pc+1],c=t[pc+2];if(a>=T||b>=T)break;t[a]-=t[b];n++;if((int8_t)t[a]<=0)pc=c;else pc+=3;}return n;}
+ if(mode==2){int pc=0,n=0;while(n<MAXS){ if(pc<0||pc+3>=T)break;int a=pc+(int8_t)t[pc],b=pc+(int8_t)t[pc+1],c=pc+(int8_t)t[pc+2],d=(int8_t)t[pc+3];if(a<0||b<0||c<0||a>=T||b>=T||c>=T)break;t[a]=t[b]-t[c];n++;if((int8_t)t[a]<=0)pc+=d;else pc+=4;}return n;}
+ int ip=0,h0=0,h1=h1init,n=0;
+ for(;n<MAXS&&ip>=0&&ip<T;n++,ip++){
+  switch(tab[t[ip]]){
+   case H0D:h0=(h0-1)&127;break; case H0I:h0=(h0+1)&127;break;
+   case H1D:h1=(h1-1)&127;break; case H1I:h1=(h1+1)&127;break;
+   case DEC:t[h0]--;break; case INC:t[h0]++;break;
+   case CP01:t[h1]=t[h0];break; case CP10:t[h0]=t[h1];break;
+   case CPADV:t[h1]=t[h0];h0=(h0+1)&127;h1=(h1+1)&127;break;
+   case HALFJ:h1=(h1+64)&127;break;
+   case LB: if(!uncond&&t[h0]==0){int d=1,j=ip+1;for(;j<T;j++){u8 o=tab[t[j]];if(o==LB)d++;else if(o==RB&&--d==0)break;}if(j>=T)return n+1;ip=j;}break;
+   case RB: if(uncond||t[h0]!=0){int d=1,j=ip-1;for(;j>=0;j--){u8 o=tab[t[j]];if(o==RB)d++;else if(o==LB&&--d==0)break;}if(j<0)return n+1;ip=j;}break;
+  }}
+ return n;}
+static double hoe(u8*p,size_t n){static u8*o=0;static size_t cap=0;size_t m=BrotliEncoderMaxCompressedSize(n);if(cap<m){o=realloc(o,m);cap=m;}size_t sz=m;BrotliEncoderCompress(2,24,BROTLI_MODE_GENERIC,n,p,&sz,o);double c[256]={0},h=0;for(size_t i=0;i<n;i++)c[p[i]]++;for(int i=0;i<256;i++)if(c[i])h-=c[i]/n*log2(c[i]/n);return h-8.0*sz/n;}
+static void lang(char*f){FILE*g=fopen(f,"r");fscanf(g,"%d %d %d",&mode,&h1init,&uncond);for(int i=0;i<256;i++){int x;fscanf(g,"%d",&x);tab[i]=x;}fclose(g);}
+static int match(u8*a,u8*b){int m=0;for(int i=0;i<H;i++)m+=a[i]==b[i];return m;}
+/* Share of sampled programs that copy themselves (forward or mirrored, >=45 of 64 bytes) over random food
+   in at least 5 of 10 trials, from either tape half. Saves and restores the RNG, so testing never alters a run. */
+static double copyshare(u8*S,int N,int Q){u64 sv[4];memcpy(sv,s,32);seed(99);int good=0;
+ for(int q=0;q<Q;q++){u8*P=S+(size_t)((rnd()>>20)%N)*H,r[H];for(int i=0;i<H;i++)r[i]=P[H-1-i];int best=0;
+  for(int pos=0;pos<2&&!best;pos++){int ok=0;for(int f=0;f<10;f++){u8 t[T];for(int i=0;i<T;i++)t[i]=rnd()>>56;memcpy(t+pos*H,P,H);run(t);u8*o=t+(1-pos)*H;if(match(o,P)>=45||match(o,r)>=45)ok++;if(ok+9-f<5)break;}if(ok>=5)best=1;}
+  good+=best;}
+ memcpy(s,sv,32);return good/(double)Q;}
+int main(int c,char**v){
+ if(c<3)return 1;
+ lang(v[2]);
+ if(!strcmp(v[1],"soup")){ /* soup lang seed log2n epochs */
+  seed(atoll(v[3]));int N=1<<atoi(v[4]),E=atoi(v[5]);u8*S=malloc((size_t)N*H);for(size_t i=0;i<(size_t)N*H;i++)S[i]=rnd()>>56;
+  int*p=malloc(4*N);for(int i=0;i<N;i++)p[i]=i;u64 st=0;double h=0,cs=0;int eh=-1,ei=-1;double thr=0.00024;size_t tot=(size_t)N*H;double lq=log1p(-thr);int e;
+  for(e=1;e<=E;e++){for(int i=N-1;i>0;i--){int j=((rnd()>>32)*(u64)(i+1))>>32;int q=p[i];p[i]=p[j];p[j]=q;}
+   for(int i=0;i<N;i+=2){u8 t[T];memcpy(t,S+(size_t)p[i]*H,H);memcpy(t+H,S+(size_t)p[i+1]*H,H);st+=run(t);memcpy(S+(size_t)p[i]*H,t,H);memcpy(S+(size_t)p[i+1]*H,t+H,H);}
+   for(double x=0;;){x+=1+floor(log((rnd()>>11)*0x1p-53+1e-300)/lq);if(x>tot)break;S[(size_t)x-1]=rnd()>>56;}
+   if(e%16==0||e==E){h=hoe(S,tot);if(h>=1&&eh<0)eh=e;}
+   if(e%32==0||e==E){cs=copyshare(S,N,200);if(cs>=0.25){ei=e;h=hoe(S,tot);break;}}}
+  if(e>E)e=E;
+  printf("{\"ignited_epoch\":%d,\"entropy_epoch\":%d,\"last_epoch\":%d,\"entropy\":%.4f,\"copy_share\":%.4f,\"steps\":%llu}\n",ei,eh,e,h,cs,(unsigned long long)st);
+  if(c>6){FILE*g=fopen(v[6],"wb");fwrite(S,1,tot,g);fclose(g);}
+ } else if(!strcmp(v[1],"test")){ /* test lang soup log2n */
+  int N=1<<atoi(v[4]);size_t tot=(size_t)N*H;u8*S=malloc(tot);FILE*g=fopen(v[3],"rb");if(!g||fread(S,1,tot,g)!=tot)return 2;
+  printf("%.4f\n",copyshare(S,N,400));
+ } else if(!strcmp(v[1],"enum")){ /* enum lang K foods seed : cores over ops present */
+  int K=atoi(v[3]),F=atoi(v[4]);seed(atoll(v[5]));int ops[16],byt[16],no=0;int nb[256],nn=0;
+  for(int o=1;o<NOPS;o++)for(int i=0;i<256;i++)if(tab[i]==o){ops[no]=o;byt[no++]=i;break;}
+  for(int i=1;i<256;i++)if(!tab[i])nb[nn++]=i;
+  u8 fill[H];for(int i=0;i<H;i++)fill[i]=nb[(rnd()>>33)%nn];
+  u8 food[32][H];for(int f=0;f<F;f++)for(int i=0;i<H;i++)food[f][i]=rnd()>>56;
+  for(int k=1;k<=K;k++){u64 tot=1;for(int i=0;i<k;i++)tot*=no;u64 cnt[2]={0,0};char ex[2][64]={"",""};
+   for(u64 x=0;x<tot;x++){int id[16];u64 y=x;int br=0,hasc=0,bad=0;for(int i=0;i<k;i++){id[i]=y%no;y/=no;int o=ops[id[i]];if(o==CP01||o==CP10||o==CPADV)hasc=1;}
+    if(!hasc)continue;
+    for(int L=0;L<2;L++){u8 P[H];memcpy(P,fill,H);for(int i=0;i<k;i++)P[i]=byt[id[i]];if(L)for(int i=0;i<H/2;i++)P[H-1-i]=P[i];
+     int best=0;for(int pos=0;pos<2;pos++){int ok=0;for(int f=0;f<F;f++){u8 t[T];memcpy(t+pos*H,P,H);memcpy(t+(1-pos)*H,food[f],H);run(t);if(match(t,P)>=52&&match(t+H,P)>=52)ok++;if(f==1&&!ok)break;}if(ok*2>=F)best=1;}
+     if(best){if(!cnt[L]){for(int i=0;i<k;i++)sprintf(ex[L]+strlen(ex[L]),"%d,",ops[id[i]]);}cnt[L]++;}}}
+   printf("%d %llu %llu %s %s\n",k,(unsigned long long)cnt[0],(unsigned long long)cnt[1],cnt[0]?ex[0]:"-",cnt[1]?ex[1]:"-");fflush(stdout);}
+ }}
