@@ -1,1 +1,2 @@
 {"lang": "bff", "lang_sha": "d4c9a5f9e322", "seed": 2, "epochs": 16000, "log2n": 17, "engine": "74bff971cfcd", "ignited_epoch": 2464, "entropy_epoch": 2384, "last_epoch": 2464, "entropy": 3.6098, "copy_share": 0.25, "steps": 101482659357, "sec": 237.2}
+{"lang": "bff", "lang_sha": "d4c9a5f9e322", "seed": 4, "epochs": 16000, "log2n": 17, "engine": "74bff971cfcd", "ignited_epoch": 768, "entropy_epoch": 688, "last_epoch": 768, "entropy": 2.9225, "copy_share": 0.785, "steps": 39166050782, "sec": 131.0}
