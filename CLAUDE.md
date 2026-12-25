@@ -13,5 +13,5 @@ Rules
 - Do not run held-out languages before the `prereg` tag exists, and do not edit predictions after it.
 - Any engine change gets a test. Logs carry the engine hash; never pool runs across hashes.
 - Report failures and nulls as plainly as successes. Say how many seeds sit behind every claim.
-- No time limit on runs on this machine (Olivia, 26 Dec 2026). Bring a cost estimate before anything paid.
+- No time limit on runs on this machine (Olivia, 25 Dec 2026). Bring a cost estimate before anything paid.
 - `pilot/` came from an earlier engine that stopped at entropy >= 1. Keep it for reference only.
