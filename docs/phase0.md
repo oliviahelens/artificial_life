@@ -17,8 +17,10 @@
 |---|---|
 | 2, 3, 4 | Ignited at epochs 2,464, 3,168 and 768. |
 | 5 | Logged as ignited at 10,432. By direct check, 37% of programs already copied themselves at epoch 1,280 (9% through 4 generations). |
-| 7, 10 | Not ignited. Self-copiers arose (epochs near 13,500 and 6,000) and persisted as a minority: peaking near 10% and 22% of the soup (seed 10 traced only to epoch 11,900; it stayed under 25% after that). Many other programs carry broken pieces of them. |
+| 7, 10 | Not ignited by this test, but see the correction below. Self-copiers arose (epochs near 13,500 and 6,000) and persisted as a minority: peaking near 10% and 22% of the soup (seed 10 traced only to epoch 11,900; it stayed under 25% after that). Many other programs carry broken pieces of them. |
 | 1, 6, 8, 9 | Not ignited by epoch 16,000. Entropy stayed near 0.13. |
+
+**Correction, 25 December 2026 (Phase 1).** Calling the copiers in seeds 7 and 10 a persistent minority was misleading. Tracking where every byte came from shows that 66% (seed 7, epoch 16,000) and 78% (seed 10, epoch 10,016) of programs were made of material copied at least twice in the previous 32 epochs. Most of those copies cannot copy further, so the copy test does not count them. By that measure copiers took over in 6 of 10 BFF soups, not 4: the same six that passed the entropy mark.
 
 ## The ignition test has a blind spot
 
