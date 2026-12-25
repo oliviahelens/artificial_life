@@ -1,0 +1,10 @@
+{"lang": "ca_half", "seed": 1, "programs": 20000000, "aligned_copies": 11744, "aligned_breeds": 11160, "shift_copies": 15439, "shift_breeds": 13289}
+{"lang": "half_start", "seed": 1, "programs": 20000000, "aligned_copies": 241, "aligned_breeds": 159, "shift_copies": 565, "shift_breeds": 227}
+{"lang": "half_jump", "seed": 1, "programs": 20000000, "aligned_copies": 74, "aligned_breeds": 6, "shift_copies": 485, "shift_breeds": 9}
+{"lang": "copy_advance", "seed": 1, "programs": 20000000, "aligned_copies": 95, "aligned_breeds": 0, "shift_copies": 728, "shift_breeds": 0}
+{"lang": "one_copy", "seed": 1, "programs": 20000000, "aligned_copies": 49, "aligned_breeds": 0, "shift_copies": 348, "shift_breeds": 0}
+{"lang": "always_loop", "seed": 1, "programs": 20000000, "aligned_copies": 110, "aligned_breeds": 0, "shift_copies": 790, "shift_breeds": 0}
+{"lang": "dense2", "seed": 1, "programs": 20000000, "aligned_copies": 745, "aligned_breeds": 0, "shift_copies": 5733, "shift_breeds": 0}
+{"lang": "no_arith", "seed": 1, "programs": 20000000, "aligned_copies": 113, "aligned_breeds": 0, "shift_copies": 829, "shift_breeds": 0}
+{"lang": "dense4", "seed": 1, "programs": 100000000, "aligned_copies": 18589, "aligned_breeds": 4, "shift_copies": 103925, "shift_breeds": 40}
+{"lang": "bff", "seed": 1, "programs": 100000000, "aligned_copies": 418, "aligned_breeds": 0, "shift_copies": 3293, "shift_breeds": 0}
