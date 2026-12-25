@@ -3,6 +3,7 @@ import json, os, random, subprocess, sys, tempfile
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 from replicators import *
+from diff_ref import random_language
 R = Path(__file__).resolve().parent.parent
 def soup(lang, seed, epochs, log2n=14):
     return json.loads(subprocess.check_output([str(R/'engine/spark'), 'soup', str(R/f'langs/{lang}.lang'), str(seed), str(log2n), str(epochs)]))
@@ -33,7 +34,7 @@ def replicators_breed_true():
 def score(lang, make, n=2048, epochs=None):
     # Share of a hand-made soup that passes the copy test; with epochs, the share that is passed-on material instead.
     with tempfile.NamedTemporaryFile(delete=False) as f: f.write(b''.join(bytes(make()) for _ in range(n)))
-    x = subprocess.check_output([str(R/'engine/spark'), 'test', str(R/f'langs/{lang}.lang'), f.name, str(n.bit_length()-1)] + ([str(epochs)] if epochs else []), text=True).split()
+    x = subprocess.check_output([str(R/'engine/spark'), 'test', lang if '/' in lang else str(R/f'langs/{lang}.lang'), f.name, str(n.bit_length()-1)] + ([str(epochs)] if epochs else []), text=True).split()
     os.unlink(f.name); return float(x[-1])
 def copy_test_finds_real_copiers():
     rng = random.Random(8); tab = [int(x) for x in (R/'langs/half_start.lang').read_text().split()][3:]
@@ -54,7 +55,9 @@ def copy_test_rejects_impostors():
         assert score('no_copy', make) == 0
 def labels_do_not_change_runs():
     rng = random.Random(4); tapes = rng.randbytes(128*3000)
-    for p in sorted((R/'langs').glob('*.lang')):
+    with tempfile.TemporaryDirectory() as d: compare_labels(tapes, sorted((R/'langs').glob('*.lang')) + [random_language(d, k) for k in range(20)])
+def compare_labels(tapes, paths):
+    for p in paths:
         plain, tagged = [subprocess.run([str(R/'engine/spark'), 'exec', str(p), '8192'] + x, input=tapes, stdout=subprocess.PIPE, check=True).stdout for x in ([], ['1'])]
         assert plain == tagged and len(plain) == len(tapes), p.stem
 def takeover_test_tracks_copying():
@@ -63,6 +66,9 @@ def takeover_test_tracks_copying():
     assert score('subleq', few(SUBLEQ_OURS), epochs=32) > .9 and score('rsubleq4', few(RSUBLEQ4_PAPER), epochs=32) > .9   # labels survive arithmetic copying
     assert score('bff', lambda: BFF_OFF_BY_ONE, epochs=32) > .9
     for l in ['subleq', 'rsubleq4', 'bff', 'no_copy', 'dense4']: assert score(l, lambda: rng.randbytes(64), epochs=32) < .1, l
+    with tempfile.NamedTemporaryFile('w', suffix='.lang', delete=False) as f: f.write('0 64 1\n' + ' '.join(['0']*56 + ['20']*80 + ['2']*40 + ['4']*40 + ['9']*20 + ['10']*20))
+    try: assert score(f.name, lambda: rng.randbytes(64), epochs=32) == 0      # swapping moves bytes without copying them
+    finally: os.unlink(f.name)
 def matches_reference_interpreter():
     subprocess.run([sys.executable, str(R/'tests/diff_ref.py')], check=True, stdout=subprocess.DEVNULL)
 tests = [positive_control, negative_control, entropy_false_alarm, deterministic, shortest_half_start_copier_is_5, loop_shortcut_changes_nothing, replicators_breed_true, copy_test_finds_real_copiers, copy_test_rejects_impostors, labels_do_not_change_runs, takeover_test_tracks_copying, matches_reference_interpreter]

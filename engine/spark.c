@@ -13,8 +13,12 @@ static u64 s[4];
 static inline u64 rl(u64 x,int k){return (x<<k)|(x>>(64-k));}
 static inline u64 rnd(){u64 r=rl(s[1]*5,7)*9,t=s[1]<<17;s[2]^=s[0];s[3]^=s[1];s[1]^=s[2];s[0]^=s[3];s[2]^=t;s[3]=rl(s[3],45);return r;}
 static void seed(u64 x){for(int i=0;i<4;i++){x+=0x9e3779b97f4a7c15ULL;u64 z=x;z=(z^(z>>30))*0xbf58476d1ce4e5b9ULL;z=(z^(z>>27))*0x94d049bb133111ebULL;s[i]=z^(z>>31);}}
-enum{NOP,H0D,H0I,H1D,H1I,DEC,INC,CP01,CP10,LB,RB,CPADV,HALFJ,NOPS};
-static u8 tab[256]; static int mode=0,h1init=0,uncond=0,maxs=MAXS;
+enum{NOP,H0D,H0I,H1D,H1I,DEC,INC,CP01,CP10,LB,RB,CPADV,HALFJ,
+ H0F,H0B,H1F,H1B,CPRET,CPMIR,CP10A,SWAP,BLOCK,H0IP,H1IP,BACK,ADD,XOR,NOT,H0Z,H1Z,XCH,NOPS};
+static u8 tab[256]; static int mode=0,h1init=0,rule=0,maxs=MAXS;
+static int J=8,B=4,L=4; /* head jump, block length, back-jump length */
+/* does a loop go round again? rule 0: tape[h0]!=0, 1: always, 2: tape[h1]!=0, 3: tape[h0]!=tape[h1], 4: h0!=0 */
+#define GO (rule==0?t[h0]!=0:rule==1?1:rule==2?t[h1]!=0:rule==3?t[h0]!=t[h1]:h0!=0)
 /* returns steps executed */
 /* SUBLEQ and RSUBLEQ4 follow cubff: data addresses wrap mod 128, and the jump operand is read AFTER the write,
    so an instruction can change its own target. Only the program counter can leave the tape, which halts. */
@@ -34,12 +38,22 @@ static int run(u8*t){const int lim=maxs;int saved=-1000,jumps=0,refresh=1;unsign
    case CP01:dirty|=t[h1]^t[h0];t[h1]=t[h0];break; case CP10:dirty|=t[h1]^t[h0];t[h0]=t[h1];break;
    case CPADV:dirty|=t[h1]^t[h0];t[h1]=t[h0];h0=(h0+1)&127;h1=(h1+1)&127;break;
    case HALFJ:h1=(h1+64)&127;break;
-   case LB: if(!uncond&&t[h0]==0){int d=1,j=ip+1;for(;j<T;j++){u8 o=tab[t[j]];if(o==LB)d++;else if(o==RB&&--d==0)break;}if(j>=T)return n+1;ip=j;}break;
-   case RB: if(uncond||t[h0]!=0){int d=1,j=ip-1;for(;j>=0;j--){u8 o=tab[t[j]];if(o==RB)d++;else if(o==LB&&--d==0)break;}if(j<0)return n+1;ip=j;CYCLE(ip<<14|h0<<7|h1)}break;
+   case H0F:h0=(h0+J)&127;break; case H0B:h0=(h0-J)&127;break; case H1F:h1=(h1+J)&127;break; case H1B:h1=(h1-J)&127;break;
+   case H0IP:h0=ip;break; case H1IP:h1=ip;break; case H0Z:h0=0;break; case H1Z:h1=h1init;break; case XCH:{int x=h0;h0=h1;h1=x;}break;
+   case BACK:ip-=L;if(ip<0)return n+1;ip--;CYCLE((ip+1)<<14|h0<<7|h1)break;
+   case CPRET:dirty|=t[h1]^t[h0];t[h1]=t[h0];h0=(h0-1)&127;h1=(h1-1)&127;break;
+   case CPMIR:dirty|=t[h1]^t[h0];t[h1]=t[h0];h0=(h0+1)&127;h1=(h1-1)&127;break;
+   case CP10A:dirty|=t[h1]^t[h0];t[h0]=t[h1];h0=(h0+1)&127;h1=(h1+1)&127;break;
+   case SWAP:{u8 x=t[h0];dirty|=x^t[h1];t[h0]=t[h1];t[h1]=x;}break;
+   case BLOCK:for(int i=0;i<B;i++){int f=(h0+i)&127,d=(h1+i)&127;dirty|=t[d]^t[f];t[d]=t[f];}break;
+   case ADD:dirty|=t[h1];t[h0]+=t[h1];break; case XOR:dirty|=t[h1];t[h0]^=t[h1];break; case NOT:t[h0]=~t[h0];dirty=1;break;
+   case LB: if(!GO){int d=1,j=ip+1;for(;j<T;j++){u8 o=tab[t[j]];if(o==LB)d++;else if(o==RB&&--d==0)break;}if(j>=T)return n+1;ip=j;}break;
+   case RB: if(GO){int d=1,j=ip-1;for(;j>=0;j--){u8 o=tab[t[j]];if(o==RB)d++;else if(o==LB&&--d==0)break;}if(j<0)return n+1;ip=j;CYCLE((ip+1)<<14|h0<<7|h1)}break;
   }}
  return n;}
 static double hoe(u8*p,size_t n){static u8*o=0;static size_t cap=0;size_t m=BrotliEncoderMaxCompressedSize(n);if(cap<m){o=realloc(o,m);cap=m;}size_t sz=m;BrotliEncoderCompress(2,24,BROTLI_MODE_GENERIC,n,p,&sz,o);double c[256]={0},h=0;for(size_t i=0;i<n;i++)c[p[i]]++;for(int i=0;i<256;i++)if(c[i])h-=c[i]/n*log2(c[i]/n);return h-8.0*sz/n;}
-static void lang(char*f){FILE*g=fopen(f,"r");fscanf(g,"%d %d %d",&mode,&h1init,&uncond);for(int i=0;i<256;i++){int x;fscanf(g,"%d",&x);tab[i]=x;}fclose(g);}
+/* First line: mode, second head's start, loop rule, then optionally head jump, block length, back-jump length. Then 256 op numbers. */
+static void lang(char*f){FILE*g=fopen(f,"r");char l[256];if(!g||!fgets(l,256,g))exit(3);sscanf(l,"%d %d %d %d %d %d",&mode,&h1init,&rule,&J,&B,&L);for(int i=0;i<256;i++){int x;if(fscanf(g,"%d",&x)!=1||x<0||x>=NOPS)exit(4);tab[i]=x;}fclose(g);}
 static int match(u8*a,u8*b){int m=0;for(int i=0;i<H;i++)m+=a[i]==b[i];return m;}
 /* Bytes of a that match P at the best shift (up to 32 either way), forward or mirrored. The shift is left in off. */
 static int off;
@@ -69,7 +83,7 @@ static double copyshare(u8*S,int N,int Q,u64 sd){u64 sv[4];memcpy(sv,s,32);seed(
  for(int q=0;q<Q;q++){u8 P[H];memcpy(P,S+(size_t)((rnd()>>20)%N)*H,H);good+=lines(P,TH,TRIES,NEED)>=NEED;}
  memcpy(s,sv,32);return good/(double)Q;}
 /* THE TAKEOVER TEST: how much of the soup is copied material? No similarity score and no random food.
-   trun is run() with a label on every byte: where it came from (org) and how many times it has crossed between tape halves (hop).
+   trun is run() with a label on every byte: where it came from (org) and how many times it has been copied from one tape half to the other (hop).
    Labels move with copies. In the arithmetic languages a byte keeps its label when it is written into, or combined with, a zero.
    Tests check that trun and run leave identical tapes. */
 #define MOVE(d,f) {int D=d,F=f;dirty|=t[D]^t[F]||org[D]!=org[F];t[D]=t[F];org[D]=org[F];hop[D]=hop[F]+(((D^F)&64)&&hop[F]<200);}
@@ -89,8 +103,18 @@ static int trun(u8*t,uint32_t*org,u8*hop){const int lim=maxs;int saved=-1000,jum
    case CP01:MOVE(h1,h0)break; case CP10:MOVE(h0,h1)break;
    case CPADV:MOVE(h1,h0)h0=(h0+1)&127;h1=(h1+1)&127;break;
    case HALFJ:h1=(h1+64)&127;break;
-   case LB: if(!uncond&&t[h0]==0){int d=1,j=ip+1;for(;j<T;j++){u8 o=tab[t[j]];if(o==LB)d++;else if(o==RB&&--d==0)break;}if(j>=T)return n+1;ip=j;}break;
-   case RB: if(uncond||t[h0]!=0){int d=1,j=ip-1;for(;j>=0;j--){u8 o=tab[t[j]];if(o==RB)d++;else if(o==LB&&--d==0)break;}if(j<0)return n+1;ip=j;CYCLE(ip<<14|h0<<7|h1)}break;
+   case H0F:h0=(h0+J)&127;break; case H0B:h0=(h0-J)&127;break; case H1F:h1=(h1+J)&127;break; case H1B:h1=(h1-J)&127;break;
+   case H0IP:h0=ip;break; case H1IP:h1=ip;break; case H0Z:h0=0;break; case H1Z:h1=h1init;break; case XCH:{int x=h0;h0=h1;h1=x;}break;
+   case BACK:ip-=L;if(ip<0)return n+1;ip--;CYCLE((ip+1)<<14|h0<<7|h1)break;
+   case CPRET:MOVE(h1,h0)h0=(h0-1)&127;h1=(h1-1)&127;break;
+   case CPMIR:MOVE(h1,h0)h0=(h0+1)&127;h1=(h1-1)&127;break;
+   case CP10A:MOVE(h0,h1)h0=(h0+1)&127;h1=(h1+1)&127;break;
+   case SWAP:{u8 x=t[h0],y=hop[h0];uint32_t o=org[h0];dirty|=x^t[h1]||o!=org[h1];t[h0]=t[h1];org[h0]=org[h1];hop[h0]=hop[h1];t[h1]=x;org[h1]=o;hop[h1]=y;}break; /* moved, not copied: no hop */
+   case BLOCK:for(int i=0;i<B;i++)MOVE((h1+i)&127,(h0+i)&127)break;
+   case ADD:case XOR:{u8 y=t[h1];dirty|=y;if(y&&!t[h0]&&h0!=h1){org[h0]=org[h1];hop[h0]=hop[h1]+(((h0^h1)&64)&&hop[h1]<200);}if(tab[t[ip]]==ADD)t[h0]+=y;else t[h0]^=y;}break;
+   case NOT:t[h0]=~t[h0];dirty=1;break;
+   case LB: if(!GO){int d=1,j=ip+1;for(;j<T;j++){u8 o=tab[t[j]];if(o==LB)d++;else if(o==RB&&--d==0)break;}if(j>=T)return n+1;ip=j;}break;
+   case RB: if(GO){int d=1,j=ip-1;for(;j>=0;j--){u8 o=tab[t[j]];if(o==RB)d++;else if(o==LB&&--d==0)break;}if(j<0)return n+1;ip=j;CYCLE((ip+1)<<14|h0<<7|h1)}break;
   }}
  return n;}
 /* One epoch of a soup: shuffle, run pairs, mutate. org and hop may be 0. Returns steps. */

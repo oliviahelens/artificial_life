@@ -10,7 +10,7 @@ Everything an independent implementation needs. If code and spec disagree, one o
 
 ## `.lang` files
 
-Whitespace-separated integers: `mode h1_start always_loop`, then 256 op numbers. Entry `i` is the op for byte value `i`. In modes 1 and 2 the op table is ignored.
+First line: `mode h1_start loop_rule`, optionally followed by `J B L` (defaults 8, 4, 4). Then 256 whitespace-separated op numbers. Entry `i` is the op for byte value `i`. In modes 1 and 2 the op table is ignored.
 
 ## Mode 0, BFF-like
 
@@ -25,15 +25,29 @@ At each position, look up the op for the byte at `ip` *now* (code may have chang
 | 5 / 6 | `tape[h0] -= 1` / `tape[h0] += 1` |
 | 7 | `tape[h1] = tape[h0]` |
 | 8 | `tape[h0] = tape[h1]` |
-| 9 | loop start: if `tape[h0] == 0`, set `ip` to the matching loop end |
-| 10 | loop end: if `tape[h0] != 0`, set `ip` to the matching loop start |
+| 9 | loop start: if the loop rule fails (rule 0: `tape[h0] == 0`), set `ip` to the matching loop end |
+| 10 | loop end: if the loop rule holds (rule 0: `tape[h0] != 0`), set `ip` to the matching loop start |
 | 11 | `tape[h1] = tape[h0]`, then `h0 += 1`, `h1 += 1` |
 | 12 | `h1 += 64` |
+| 13 / 14 | `h0 += J` / `h0 -= J` |
+| 15 / 16 | `h1 += J` / `h1 -= J` |
+| 17 | `tape[h1] = tape[h0]`, then `h0 -= 1`, `h1 -= 1` |
+| 18 | `tape[h1] = tape[h0]`, then `h0 += 1`, `h1 -= 1` |
+| 19 | `tape[h0] = tape[h1]`, then `h0 += 1`, `h1 += 1` |
+| 20 | swap `tape[h0]` and `tape[h1]` |
+| 21 | for `i = 0 .. B-1` in order: `tape[h1+i] = tape[h0+i]` (addresses mod 128; a later step can read what an earlier one wrote); heads do not move |
+| 22 / 23 | `h0 = ip` / `h1 = ip` |
+| 24 | jump back: continue at position `ip - L` (that position is executed next). If `ip - L < 0`, the run stops |
+| 25 | `tape[h0] += tape[h1]` |
+| 26 | `tape[h0] ^= tape[h1]` |
+| 27 | `tape[h0] ^= 255` |
+| 28 / 29 | `h0 = 0` / `h1 = h1_start` |
+| 30 | exchange `h0` and `h1` |
 
 - After a jump the usual `ip += 1` still applies, so execution resumes just after the matching bracket.
 - Brackets match with nesting, scanning the current tape for ops 9 and 10. If there is no match, the run stops.
 - The zero test is on the byte value 0, whatever op byte 0 maps to.
-- If `always_loop` is 1: loop start does nothing, and loop end always jumps back.
+- `loop_rule` replaces the test "`tape[h0]` is not 0" in ops 9 and 10. The loop goes round while: 0, `tape[h0] != 0`. 1, always (so loop start does nothing and loop end always jumps back). 2, `tape[h1] != 0`. 3, `tape[h0] != tape[h1]`. 4, `h0 != 0`.
 
 ## Mode 1, SUBLEQ
 

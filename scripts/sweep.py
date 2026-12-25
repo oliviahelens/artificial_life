@@ -31,4 +31,4 @@ with ThreadPoolExecutor(a.jobs) as ex, out.open('a') as f:
     for r in as_completed([ex.submit(go, j) for j in jobs]):   # log each run as it ends, so a crash loses nothing finished
         r = r.result()
         f.write(json.dumps(r)+'\n'); f.flush()
-        print(r['lang'], r['seed'], 'ignited' if r['ignited_epoch'] > 0 else 'no', r['last_epoch'], r['sec'], 's')
+        print(r['lang'], r['seed'], 'takeover ' + str(r['takeover_epoch']) if r['takeover_epoch'] > 0 else 'no', r['last_epoch'], r['sec'], 's')
