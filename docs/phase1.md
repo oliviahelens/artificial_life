@@ -31,7 +31,7 @@ Two studies, each 14 languages x 10 seeds x 16,384 programs x up to 16,000 epoch
 | always_loop | 1 |
 | bff, no_arith, no_copy, no_head_back, one_copy, rsubleq4, subleq | 0 each (from the second study; not rerun on the final engine) |
 
-Going by 25% copiers alone, on the same 70 soups: 44 takeovers instead of 46 (half_jump seed 19 and always_loop seed 18 never get there), and up to 3,584 epochs later (copy_advance seed 15). No pair of languages swaps rank between the two rules.
+Going by 25% copiers alone, on the same 70 soups (from the first study, engine `b83aded20f9a`, which ran every soup to its end): 44 takeovers instead of 46 (half_jump seed 19 and always_loop seed 18 never get there), and up to 3,584 epochs later (copy_advance seed 15). No pair of languages swaps rank between the two rules.
 
 ## What a hostile reviewer agent found, and what changed
 
@@ -44,7 +44,7 @@ Going by 25% copiers alone, on the same 70 soups: 44 takeovers instead of 46 (ha
 
 It failed to break the test with hidden or cooperating copiers, op-heavy soups, or the arithmetic languages. I reproduced the first finding with separate code.
 
-## Proposed change to the ignition rule
+## Change to the ignition rule (adopted by Olivia, 26 December 2026)
 
 **Takeover = at least 50% of programs are made of recently copied material, or at least 25% can copy themselves; and it is still going 256 epochs later.** "Recently copied" means 8 or more different bytes from one ancestor, copied between programs at least twice in 32 epochs.
 

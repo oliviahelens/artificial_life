@@ -67,6 +67,6 @@ Soups burn CPU, not tokens. Agents earn their tokens on:
 
 ## Decisions (Olivia, after Phase 0)
 
-1. **Ignition rule.** Copies may land a few bytes off, and copying must last 4 generations. Main outcome: 25% of sampled programs copy themselves (takeover). Also logged: the first time 5% do (appearance). May still change in Phase 1, before predictions are locked.
+1. **Ignition rule.** Copies may land a few bytes off, and copying must last 4 generations. Main outcome, updated 26 December 2026 after Phase 1: at least 50% of programs are made of recently copied material, or at least 25% copy themselves, and it is still going 256 epochs later (takeover). Also logged: the first times 25% and 5% copy themselves. Reasons are in `docs/phase1.md`.
 2. **Headline.** The preregistered comparison of H1, H2 and H3 across language families, including held-out ones. H3 is an add-on, not the headline.
 3. **Contacting other researchers.** Wait for now.
