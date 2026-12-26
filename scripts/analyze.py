@@ -5,15 +5,19 @@ Intervals: 95%, resampling languages, not runs."""
 import argparse, json, math, random
 from collections import defaultdict
 def load(path): return [json.loads(l) for l in open(path)]
-def merge(rows):
-    """One row per language from several scoring seeds: chances are averaged (so bits comes from the mean chance), fewest_ops is the smallest."""
+def merge(rows, h1=()):
+    """One row per language from several scoring seeds: chances are averaged (so bits comes from the mean chance).
+    fewest_ops does not depend on op density, so it is the smallest found in any language with the same ops and header (same cores_file), h1 rows included."""
+    few = defaultdict(lambda: 99)
+    for r in [*rows, *h1]:
+        if r['fewest_ops'] > 0: few[r.get('cores_file', r['lang'])] = min(few[r.get('cores_file', r['lang'])], r['fewest_ops'])
     by = defaultdict(list)
     for r in rows: by[r['lang']].append(r)
     out = {}
     for l, v in by.items():
         x = dict(v[0]); p = [2**-r['bits'] if r['bits'] >= 0 else 0 for r in v]; m = sum(p)/len(p)
-        x['bits'] = -math.log2(m) if m else 99; ops = [r['fewest_ops'] for r in v if r['fewest_ops'] > 0]; x['fewest_ops'] = min(ops) if ops else 99      # 99: no copier known
-        for k in ('part8', 'part16', 'part32', 'change1', 'moved8', 'litter', 'settle', 'robust', 'half'):
+        x['bits'] = -math.log2(m) if m else 99; x['fewest_ops'] = few[x.get('cores_file', l)]      # 99: no copier known
+        for k in ('part8', 'part16', 'part32', 'clear1', 'clear2', 'change1', 'moved8', 'litter', 'settle', 'robust', 'half'):
             if k in x: x[k] = sum(r[k] for r in v)/len(v)
         out[l] = x
     return out

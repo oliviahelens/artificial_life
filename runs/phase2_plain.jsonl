@@ -1,0 +1,8 @@
+{"lang":"langs/families/inv_xor_forge.lang","seed":1,"plain_bits":18.43,"rel_se":0.115,"hits":75,"draws":26402816}
+{"lang":"langs/families/dens_24.lang","seed":1,"plain_bits":18.11,"rel_se":0.121,"hits":91,"draws":25814016}
+{"lang":"langs/families/mix_05.lang","seed":1,"plain_bits":20.64,"rel_se":0.209,"hits":23,"draws":37652480}
+{"lang":"langs/families/dens_4.lang","seed":1,"plain_bits":20.73,"rel_se":0.267,"hits":14,"draws":24420352}
+{"lang":"langs/families/copy_adv_4.lang","seed":2,"plain_bits":24.82,"rel_se":0.707,"hits":2,"draws":59278336}
+{"lang":"langs/families/dens_8.lang","seed":2,"plain_bits":18.46,"rel_se":0.093,"hits":115,"draws":41567232}
+{"lang":"langs/families/dens_3.lang","seed":2,"plain_bits":21.97,"rel_se":0.236,"hits":18,"draws":73766912}
+{"lang":"langs/families/mix_05.lang","seed":2,"plain_bits":20.63,"rel_se":0.152,"hits":43,"draws":69786624}
