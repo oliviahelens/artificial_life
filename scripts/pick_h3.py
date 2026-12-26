@@ -31,7 +31,7 @@ if __name__ == '__main__':
     S = merge(load(a.scores), load(*a.h1)); times = defaultdict(list); runs = load(a.runs); assert len({(r['engine'], r['epochs'], r['log2n']) for r in runs}) == 1, 'mixed runs'
     for r in runs: times[r['lang'].split('/')[-1]].append(when(r))
     fam = {l: S[l]['family'] for l in times}; assert not held & set(fam.values()), 'held-out runs in the training log'
-    L, W = pair_table(times, None); C = candidates(); V = {n: {l: f(S[l]) for l in L} for n, f in C.items()}
+    L, W = pair_table(times); C = candidates(); V = {n: {l: f(S[l]) for l in L} for n, f in C.items()}
     base = {'H1 fewest ops': {l: S[l]['fewest_ops'] for l in L}, 'H2 bits': {l: S[l]['bits'] for l in L}}
     print(len(L), 'languages,', len(runs), 'runs,', sum(when(r) > 0 for r in runs), 'takeovers')
     for n, v in sorted({**base, **V}.items(), key=lambda q: -concordance(q[1], L, W)): print(f'  {concordance(v, L, W):.3f}  {n}')
