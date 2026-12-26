@@ -60,8 +60,13 @@ def boot(scores, L, W, n=2000, seed=1, group=None, level=.95):
         c = concordance(scores[k], L, W); c0 = concordance(scores[names[0]], L, W)
         out[k] = (c, *q([d[i] for d in draws]), c-c0, *q([d[i]-d[0] for d in draws]))
     return out
-SCORES = {'H1 fewest ops': lambda x: x['fewest_ops'], 'H2 bits': lambda x: x['bits'],
-          'H3 part8': lambda x: -x['part8'], 'H3 part16': lambda x: -x['part16'], 'H3 part32': lambda x: -x['part32']}
+def rarity(p): return -math.log2(p) if p > 0 else 99.
+def waiting(x):
+    """H3: improbability of a copier, plus that of it founding a family, less the help from new programs being made by copying (moved8: share of programs that
+    receive >= 8 bytes from their partner) on top of mutation (0.0154 new programs per program and epoch)."""
+    return x['bits']+rarity(max(x['settle'], 1e-3))+rarity(.0154+x['moved8']) if x['bits'] < 99 else 99.
+# higher = later. H1 comes first: every lead is measured against it. H3 was picked on the training families by scripts/pick_h3.py
+SCORES = {'H1 fewest ops': lambda x: x['fewest_ops'], 'H2 bits': lambda x: x['bits'], 'H3 waiting time': waiting}
 if __name__ == '__main__':
     a = argparse.ArgumentParser(); a.add_argument('--scores', required=True); a.add_argument('--h1', nargs='*', default=[], help='logs of score.py --shorten'); a.add_argument('--runs', required=True); a.add_argument('--families', nargs='*'); a = a.parse_args()
     S = merge(load(a.scores), load(*a.h1)); times = defaultdict(list); runs = load(a.runs); assert len({(r['engine'], r['epochs'], r['log2n']) for r in runs}) == 1, 'mixed runs'

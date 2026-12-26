@@ -5,9 +5,8 @@ import argparse, math, sys
 from collections import defaultdict
 from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from analyze import load, merge, pair_table, concordance, boot, when
+from analyze import load, merge, pair_table, concordance, boot, when, rarity as lg
 R = Path(__file__).resolve().parent.parent
-lg = lambda p: -math.log2(p) if p > 0 else 99.
 def candidates():
     """name -> function(language row) giving predicted lateness; higher = later."""
     C = {f'rarity of {n}': (lambda x, k=k: lg(x[k])) for k, n in dict(part8='>= 8 bytes copied', part16='>= 16 bytes copied', part32='>= 32 bytes copied', clear1='a child', clear2='a grandchild', moved8='moving >= 8 bytes').items()}

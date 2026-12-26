@@ -1,0 +1,4 @@
+{"lang": "skew_loop_32", "before": 7, "fewest_ops": 7, "cores_at_fewest": 11, "tried": 182110080, "example": "9 5 3 2 3 7 10", "cores_file": "b38217e1f3", "machine": "CP01 CP10 DEC H0D H0I H1D H1I INC LB RB h1=0 rule=0", "code": "6947bdc9e5ae"}
+{"lang": "head_4_4", "before": 7, "fewest_ops": 7, "cores_at_fewest": 5, "tried": 44513920, "example": "9 3 3 2 7 10 8", "cores_file": "bcfaf740b1", "machine": "CP01 CP10 DEC H0D H0I H1D H1I INC LB RB h1=4 rule=0", "code": "6947bdc9e5ae"}
+{"lang": "head_16_4", "before": 5, "fewest_ops": 5, "cores_at_fewest": 12, "tried": 967415872, "example": "8 1 3 10 9", "cores_file": "2d54bab96e", "machine": "CP01 CP10 DEC H0D H0I H1D H1I INC LB RB h1=16 rule=0", "code": "6947bdc9e5ae"}
+{"lang": "head_32_4", "before": 5, "fewest_ops": 5, "cores_at_fewest": 12, "tried": 984133120, "example": "8 1 3 10 9", "cores_file": "f9648412a9", "machine": "CP01 CP10 DEC H0D H0I H1D H1I INC LB RB h1=32 rule=0", "code": "6947bdc9e5ae"}
