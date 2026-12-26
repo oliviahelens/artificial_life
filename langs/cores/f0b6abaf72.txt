@@ -1,0 +1,2 @@
+7 0
+# BLOCK DEC H0D H0I H1D H1I INC LB RB h1=0 rule=0 B=4 | searched all to 7 ops: 0 cores; op-rich mixes: +0; edits: +0; 78 s

@@ -1,0 +1,8 @@
+6 6
+9 4 3 9 8 3 2 3 7 10
+8 3 9 8 3 2 3 7 10
+8 3 9 8 2 3 3 7 10
+7 9 8 2 3 3 7 10
+7 9 8 3 2 3 7 10
+7 9 8 3 3 2 7 10
+# CP01 CP10 DEC H0B H0D H0F H0I H1B H1D H1F H1I INC LB RB h1=0 rule=0 J=8 | searched all to 6 ops: 0 cores; op-rich mixes: +1; edits: +5; 73 s

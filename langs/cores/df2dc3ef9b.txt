@@ -1,0 +1,2 @@
+6 0
+# CP01 CP10 DEC H0D H0I H0IP H1D H1I H1IP INC LB RB h1=0 rule=0 | searched all to 6 ops: 0 cores; op-rich mixes: +0; edits: +0; 47 s

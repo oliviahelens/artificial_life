@@ -1,0 +1,7 @@
+7 5
+6 9 21 2 6 10 10
+6 2 9 21 2 6 10
+7 3 9 21 2 6 10 5
+7 1 9 21 2 6 6 10
+7 5 9 21 2 6 6 10
+# BLOCK DEC H0D H0I H1D H1I INC LB RB h1=0 rule=0 B=16 | searched all to 7 ops: 3 cores; op-rich mixes: +0; edits: +2; 82 s
