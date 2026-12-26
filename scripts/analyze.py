@@ -53,8 +53,8 @@ def boot(scores, L, W, n=2000, seed=1):
 SCORES = {'H1 fewest ops': lambda x: x['fewest_ops'], 'H2 bits': lambda x: x['bits'],
           'H3 part8': lambda x: -x['part8'], 'H3 part16': lambda x: -x['part16'], 'H3 part32': lambda x: -x['part32']}
 if __name__ == '__main__':
-    a = argparse.ArgumentParser(); a.add_argument('--scores', required=True); a.add_argument('--runs', required=True); a.add_argument('--families', nargs='*'); a = a.parse_args()
-    S = merge(load(a.scores)); times = defaultdict(list); runs = load(a.runs); assert len({(r['engine'], r['epochs'], r['log2n']) for r in runs}) == 1, 'mixed runs'
+    a = argparse.ArgumentParser(); a.add_argument('--scores', required=True); a.add_argument('--h1', help='log of score.py --shorten'); a.add_argument('--runs', required=True); a.add_argument('--families', nargs='*'); a = a.parse_args()
+    S = merge(load(a.scores), load(a.h1) if a.h1 else ()); times = defaultdict(list); runs = load(a.runs); assert len({(r['engine'], r['epochs'], r['log2n']) for r in runs}) == 1, 'mixed runs'
     for r in runs:
         l = r['lang'].split('/')[-1]
         if l in S and (not a.families or S[l]['family'] in a.families): times[l].append(r['takeover_epoch'])
