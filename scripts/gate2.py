@@ -16,7 +16,7 @@ def disagree(S, err, gap=1.):
 if __name__ == '__main__':
     R = Path(__file__).resolve().parent.parent; rows = load(sys.argv[1]); h1 = load(sys.argv[2]) if len(sys.argv) > 2 else (); by = defaultdict(list)
     for r in rows: by[r['lang']].append(r)
-    A = merge(rows, h1); none = sorted(l for l in A if A[l]['bits'] >= 99); S = {l: x for l, x in A.items() if l not in none}; err = {l: error([r for r in by[l] if r['bits'] >= 0]) for l in S}
+    A = merge(rows, h1); none = sorted(l for l in A if A[l]['bits'] >= 99); S = {l: x for l, x in A.items() if l not in none}; err = {l: error([r for r in by[l] if r['fewest_ops'] > 0]) for l in S}
     print(len(A), 'languages scored;', 'no known copier:', len(none), *none); D = disagree(S, err); fam = lambda l: S[l]['family']
     held = {x for l in open(R/'langs/heldout.txt') if not l.startswith('#') for x in l.split()}
     print('pairs with both scores:', len(S)*(len(S)-1)//2, '| H1 and H2 disagree:', len(D), '| inside one family:', sum(fam(a) == fam(b) for a, b in D),

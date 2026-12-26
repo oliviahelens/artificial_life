@@ -18,7 +18,7 @@ def merge(rows, h1=()):
     for r in rows: by[r['lang']].append(r)
     out = {}
     for l, v in by.items():
-        x = dict(v[0]); p = [2**-r['bits'] if r['bits'] >= 0 else 0 for r in v]; m = sum(p)/len(p)
+        x = dict(v[0]); p = [min(1, 2**-r['bits']) if r['fewest_ops'] > 0 else 0 for r in v]; m = sum(p)/len(p)
         x['bits'] = -math.log2(m) if m else 99; x['fewest_ops'] = few[x.get('cores_file', l)]      # 99: no copier known
         for k in ('part8', 'part16', 'part32', 'clear1', 'clear2', 'change1', 'moved8', 'litter', 'settle', 'robust', 'half'):
             if k in x: x[k] = sum(r[k] for r in v)/len(v)

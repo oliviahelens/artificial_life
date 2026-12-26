@@ -16,6 +16,7 @@ m = merge([{'lang': 'x', 'bits': 10, 'fewest_ops': 5, 'part8': .1}, {'lang': 'x'
 assert abs(2**-m['x']['bits'] - (2**-10+2**-12)/2) < 1e-9 and m['x']['fewest_ops'] == 4 and m['y']['bits'] == m['y']['fewest_ops'] == 99
 m = merge([{'lang': l, 'bits': 9, 'fewest_ops': o, 'cores_file': 'k'} for l, o in (('a', 7), ('b', -1))], [{'lang': 'a', 'fewest_ops': 6, 'cores_file': 'k'}])
 assert m['a']['fewest_ops'] == m['b']['fewest_ops'] == 6      # density cannot change the shortest copier
+m = merge([{'lang': 'x', 'bits': b, 'fewest_ops': 1} for b in (-.01, .01)]); assert m['x']['bits'] < .02, m      # a noisy estimate just above certainty is not 'no copier' (-1)
 from gate2 import disagree, error
 S = {'short_rare': {'fewest_ops': 3, 'bits': 30}, 'long_likely': {'fewest_ops': 6, 'bits': 20}, 'long_rare': {'fewest_ops': 6, 'bits': 35}}
 assert disagree(S, dict.fromkeys(S, .1)) == [('short_rare', 'long_likely')] and disagree(S, dict.fromkeys(S, 5)) == []
