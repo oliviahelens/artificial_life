@@ -87,3 +87,6 @@
 {"lang": "inv_mine_pair", "before": 2, "fewest_ops": 2, "cores_at_fewest": 1, "tried": 4406632064, "example": "12 21", "cores_file": "41b5095781", "machine": "BLOCK HALFJ RB h1=0 rule=1 B=64", "code": "6947bdc9e5ae"}
 {"lang": "inv_tight_two", "before": 2, "fewest_ops": 2, "cores_at_fewest": 1, "tried": 6387494336, "example": "11 24", "cores_file": "7712c008e5", "machine": "BACK CPADV h1=64 L=1", "code": "6947bdc9e5ae"}
 {"lang": "inv_two_routes", "before": 1, "fewest_ops": 1, "cores_at_fewest": 2, "tried": 4997671296, "example": "9", "cores_file": "411daa3b24", "machine": "CPADV LB RB h1=64 rule=0", "code": "6947bdc9e5ae"}
+{"lang": "inv_noisy_three", "before": 3, "fewest_ops": 3, "cores_at_fewest": 2, "tried": 4407510784, "example": "5 11 10", "cores_file": "660dae22ca", "machine": "CPADV DEC INC LB NOT RB h1=64 rule=0", "code": "6947bdc9e5ae"}
+{"lang": "inv_ladder", "before": 5, "fewest_ops": 5, "cores_at_fewest": 1, "tried": 4388043712, "example": "11 11 11 11 11", "cores_file": "9a3b9a6f6d", "machine": "CPADV h1=64", "code": "6947bdc9e5ae"}
+{"lang": "inv_brickwork", "before": 7, "fewest_ops": 7, "cores_at_fewest": 4, "tried": 344054656, "example": "21 15 13 21 15 13 21", "cores_file": "107bf71ae7", "machine": "BLOCK H0F H1F h1=64 J=4 B=4", "code": "6947bdc9e5ae"}
