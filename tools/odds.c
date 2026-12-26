@@ -10,8 +10,8 @@
    score: plain drawing cannot reach rare copiers, so plant cores in random programs and correct for it exactly. A planting picks a core, a way
      to place it (anywhere, or bunched) and a filler (uniform bytes, or tilted towards inert ones). For any program x the ratio
      (chance of x by planting) / (chance of x by uniform drawing) is a sum over all cores, placements and fillers that could have made it;
-     the average of 1/ratio over copiers estimates the chance for a uniform program. At least one program in ten is drawn plainly, which covers copiers
-     with no known core; in op-heavy languages, where most copiers are messy, nearly all are. Early rounds learn new cores and shift effort to the plantings that matter; only the last round counts.
+     the average of 1/ratio over copiers estimates the chance for a uniform program. Some programs are drawn plainly, which covers copiers with no
+     known core; plain drawing gets four fifths of the computing time. In op-heavy languages most copiers are messy and only plain drawing finds them. Early rounds learn new cores and shift effort to the plantings that matter; only the last round counts.
    Output: bits = -log2(chance) (H2) and rel_se, its relative standard error; plain_copiers = how many copiers came from the plain draws.
    fewest_ops = shortest core (H1; exact up to searched_to, otherwise an upper bound), cores_at_fewest = how many.
    part8/16/32 = chance that one meeting of a random program leaves >= 8/16/32 matching bytes of itself in both halves (H3 candidates). */
@@ -25,7 +25,7 @@
 static const double TILT[NS]={0,.8,0,.8};
 static u8 by[NOPS][256];static int nb[NOPS];static double pr[NOPS],fill[NS][2]; /* fill[s][byte is an op] = filler chance / (1/256) */
 typedef struct{int k;u8 o[ML];double w,a[NS],r[NS];}Core; /* w = expected number of times the core occurs in a random program */
-static Core co[MC];static int nc=0;static double apl=1,rpl=0;
+static Core co[MC];static int nc=0;static double apl=1,tpl=0,tco=0;static long npl=0,nco=0; /* share, time and number of plain and planted draws */
 static double U(){return (rnd()>>11)*0x1p-53;}
 static int ri(int n){return (rnd()>>32)*(u64)n>>32;}
 static u8 byteof(int o){return by[o][ri(nb[o])];}
@@ -71,12 +71,12 @@ int main(int c,char**v){lang(v[2]);seed(1000+atoll(v[3]));int ops[NOPS],nop=0,fu
  printf("{\"lang\":\"%.*s\",\"seed\":%s,\"part8\":%.3g,\"part16\":%.3g,\"part32\":%.3g,\"part_draws\":%ld",(int)strcspn(b,"."),b,v[3],part[0]/(double)np,part[1]/(double)np,part[2]/(double)np,np);
  double S=0,S2=0;long n=0,ok=0,pl=0;int nc0=nc;
  for(int round=0;round<7;round++){int last=round==6;nc0=nc;double wz=0,rz=0;for(int i=0;i<nc;i++){wz+=co[i].w;for(int s=0;s<NS;s++)rz+=co[i].r[s];}
-  {double x=rpl/(rz+rpl+1e-300);apl=!nc?1:!round?.3:x<.1?.1:x>.9?.9:x;rpl=0;}for(int i=0;i<nc;i++)for(int s=0;s<NS;s++){double prior=co[i].w/wz/NS*.8+.2/nc/NS;co[i].a[s]=(1-apl)*(rz>0?(last?.9:.7)*co[i].r[s]/rz+(last?.1:.3)*prior:prior);co[i].r[s]=0;}
+  if(nc)apl=!last?.2:4*(tco/nco)/(4*tco/nco+tpl/npl);tpl=tco=npl=nco=0;for(int i=0;i<nc;i++)for(int s=0;s<NS;s++){double prior=co[i].w/wz/NS*.8+.2/nc/NS;co[i].a[s]=(1-apl)*(rz>0?(last?.9:.7)*co[i].r[s]/rz+(last?.1:.3)*prior:prior);co[i].r[s]=0;}
   S=S2=n=ok=pl=0;double t1=secs();
-  for(;;n++){if(!(n&255)){double e=secs()-t1,p=n?S/n:0;if(!last?(e>most/16||ok>=600):(e>most||(ok>=400&&sqrt((S2/n-p*p)/n)<.04*p)))break;}
-   u8 x[H];double u=U();Core*t=0;int s=0;if(u>=apl){u-=apl;int i=0;for(;;){if(u<co[i].a[s])break;u-=co[i].a[s];if(++s==NS){s=0;if(++i==nc0){i=nc0-1;break;}}}t=co+i;}plant(x,t,s);int w=passes6(x);if(!w)continue;
+  for(;;n++){if(!(n&255)){double e=secs()-t1,p=n?S/n:0;if(!last?(e>most/16||ok>=600):(e>most||(ok>=400&&e>most/4&&sqrt((S2/n-p*p)/n)<.04*p)))break;}
+   u8 x[H];double u=U();Core*t=0;int s=0;if(u>=apl){u-=apl;int i=0;for(;;){if(u<co[i].a[s])break;u-=co[i].a[s];if(++s==NS){s=0;if(++i==nc0){i=nc0-1;break;}}}t=co+i;}static double tm;if(!n)tm=secs();plant(x,t,s);if(t)nco++;else npl++;int w=passes6(x);if(!w&&!last){double e=secs();*(t?&tco:&tpl)+=e-tm;tm=e;}if(!w)continue;
    static double q[MC][NS];double den=apl;for(int i=0;i<nc0;i++){int in=within(x,co+i);for(int s=0;s<NS;s++)den+=q[i][s]=in?co[i].a[s]*dens(x,co+i,s):0;}
-   double r=w/den;S+=r;S2+=r*r;ok++;pl+=!t;if(!last){rpl+=r*apl/den;for(int i=0;i<nc0;i++)for(int s=0;s<NS;s++)co[i].r[s]+=r*q[i][s]/den;if(ok%3==0&&nc<MC)learn(x);}}}
+   double r=w/den;S+=r;S2+=r*r;ok++;pl+=!t;if(!last){double e=secs();*(t?&tco:&tpl)+=e-tm;for(int i=0;i<nc0;i++)for(int s=0;s<NS;s++)co[i].r[s]+=r*q[i][s]/den;if(ok%3==0&&nc<MC)learn(x);tm=secs();}}}
  double p=S/n,se=p>0?sqrt((S2/n-p*p)/n)/p:0;int f=99,at=0,bi=0;for(int i=0;i<nc;i++){if(co[i].k<f){f=co[i].k;at=0;bi=i;}at+=co[i].k==f;}
- printf(",\"bits\":%.2f,\"rel_se\":%.3f,\"draws\":%ld,\"copiers\":%ld,\"plain_copiers\":%ld,\"cores\":%d,\"searched_to\":%d,\"fewest_ops\":%d,\"cores_at_fewest\":%d,\"example\":\"",p>0?-log2(p):-1,se,n,ok,pl,nc,full,nc?f:-1,at);
+ printf(",\"bits\":%.2f,\"rel_se\":%.3f,\"draws\":%ld,\"copiers\":%ld,\"plain_copiers\":%ld,\"plain_share\":%.3f,\"cores\":%d,\"searched_to\":%d,\"fewest_ops\":%d,\"cores_at_fewest\":%d,\"example\":\"",p>0?-log2(p):-1,se,n,ok,pl,apl,nc,full,nc?f:-1,at);
  if(nc)for(int i=0;i<f;i++)printf("%s%d",i?" ":"",co[bi].o[i]);puts("\"}");}
