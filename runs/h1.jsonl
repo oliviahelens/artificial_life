@@ -117,11 +117,11 @@
 {"lang": "inv_salmon", "cores_file": "e051e7ed66", "fewest_ops": 9, "example": "13 9 15 26 15 26 2 4 10", "passes": 100, "layouts": 0, "checked": true, "own": 9, "pooled": 9}
 {"lang": "inv_second_seat", "cores_file": "80e0062f57", "fewest_ops": 3, "example": "9 17 10", "passes": 100, "layouts": 1, "checked": true, "own": 3, "pooled": 3}
 {"lang": "inv_short_ride", "cores_file": "a51235da9b", "fewest_ops": 4, "example": "9 9 11 10", "passes": 100, "layouts": 10, "checked": true, "own": 4, "pooled": 4}
-{"lang": "inv_stairs8", "cores_file": "a7f31ed12f", "fewest_ops": 4, "example": "21 13 15 21", "passes": 83, "layouts": 1003000, "checked": true, "own": 3, "pooled": 3}
+{"lang": "inv_stairs8", "cores_file": "a7f31ed12f", "fewest_ops": 2, "example": "21 15", "passes": 100, "layouts": 189861, "checked": true, "own": 3, "pooled": 2}
 {"lang": "inv_stub", "cores_file": "49d617f45a", "fewest_ops": -1, "example": "", "passes": 0, "layouts": 0, "checked": false, "own": -1, "pooled": -1}
 {"lang": "inv_tight_two", "cores_file": "7712c008e5", "fewest_ops": 2, "example": "11 24", "passes": 100, "layouts": 0, "checked": true, "own": 2, "pooled": 2}
 {"lang": "inv_two_routes", "cores_file": "411daa3b24", "fewest_ops": 1, "example": "9", "passes": 54, "layouts": 1, "checked": true, "own": 1, "pooled": 1}
-{"lang": "inv_two_way_street", "cores_file": "4dfb3aac37", "fewest_ops": 6, "example": "11 11 11 11 11 11", "passes": 95, "layouts": 0, "checked": true, "own": 6, "pooled": 6}
+{"lang": "inv_two_way_street", "cores_file": "4dfb3aac37", "fewest_ops": 5, "example": "11 11 11 11 11", "passes": 51, "layouts": 282, "checked": true, "own": 6, "pooled": 5}
 {"lang": "inv_xor_forge", "cores_file": "2556334ce5", "fewest_ops": 9, "example": "13 9 15 26 15 26 2 4 10", "passes": 100, "layouts": 0, "checked": true, "own": 9, "pooled": 9}
 {"lang": "inv_zebra", "cores_file": "3f09d5cdd8", "fewest_ops": 5, "example": "9 7 13 15 10", "passes": 96, "layouts": 167, "checked": true, "own": 5, "pooled": 5}
 {"lang": "jump_16_1", "cores_file": "67cb5cc4be", "fewest_ops": 6, "example": "15 9 1 3 8 10", "passes": 100, "layouts": 0, "checked": true, "own": 6, "pooled": 6}
