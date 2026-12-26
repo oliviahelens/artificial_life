@@ -28,4 +28,7 @@ S = {'short_rare': {'fewest_ops': 3, 'bits': 30}, 'long_likely': {'fewest_ops': 
 assert disagree(S, dict.fromkeys(S, .1)) == [('short_rare', 'long_likely')] and disagree(S, dict.fromkeys(S, 5)) == []
 assert abs(error([{'bits': 10, 'rel_se': .1}]*2)-1.4427*.1/2**.5) < 1e-6 and error([{'bits': 10, 'rel_se': .1}, {'bits': 14, 'rel_se': .1}]) > 1
 assert [when(dict(takeover_epoch=e, takeover_held=h)) for e, h in ((900, 1), (15900, 0), (-1, 0))] == [900, -1, -1]
+assert when(dict(takeover_epoch=900, takeover_held=0, ignited_epoch=950), 'ignited_epoch') == 950
+Z = only(W1 := {('a', 'b'): 3, ('b', 'a'): 1, ('a', 'c'): 4, ('c', 'a'): 0}, lambda a, b: {a, b} == {'a', 'b'}); assert Z == {('a', 'b'): 3, ('b', 'a'): 1, ('a', 'c'): 0, ('c', 'a'): 0}, Z
+x = dict(bits=20, settle=.25, moved8=.0156); assert abs(waiting(x)-(20+2-math.log2(.031))) < 1e-9 and waiting(dict(x, bits=99)) == 99 and waiting(dict(x, moved8=.2)) < waiting(x) < waiting(dict(x, settle=.1))
 print('analysis tests passed')
