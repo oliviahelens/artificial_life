@@ -20,4 +20,5 @@ from gate2 import disagree, error
 S = {'short_rare': {'fewest_ops': 3, 'bits': 30}, 'long_likely': {'fewest_ops': 6, 'bits': 20}, 'long_rare': {'fewest_ops': 6, 'bits': 35}}
 assert disagree(S, dict.fromkeys(S, .1)) == [('short_rare', 'long_likely')] and disagree(S, dict.fromkeys(S, 5)) == []
 assert abs(error([{'bits': 10, 'rel_se': .1}]*2)-1.4427*.1/2**.5) < 1e-6 and error([{'bits': 10, 'rel_se': .1}, {'bits': 14, 'rel_se': .1}]) > 1
+assert [when(dict(takeover_epoch=e, takeover_held=h)) for e, h in ((900, 1), (15900, 0), (-1, 0))] == [900, -1, -1]
 print('analysis tests passed')

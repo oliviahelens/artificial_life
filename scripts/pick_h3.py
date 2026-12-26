@@ -5,7 +5,7 @@ import argparse, math, sys
 from collections import defaultdict
 from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from analyze import load, merge, pair_table, concordance, boot
+from analyze import load, merge, pair_table, concordance, boot, when
 R = Path(__file__).resolve().parent.parent
 lg = lambda p: -math.log2(p) if p > 0 else 99.
 def candidates():
@@ -30,11 +30,11 @@ if __name__ == '__main__':
     a = argparse.ArgumentParser(); a.add_argument('--scores', required=True); a.add_argument('--h1'); a.add_argument('--runs', required=True); a = a.parse_args()
     held = {x for l in open(R/'langs/heldout.txt') if not l.startswith('#') for x in l.split()}
     S = merge(load(a.scores), load(a.h1) if a.h1 else ()); times = defaultdict(list); runs = load(a.runs); assert len({(r['engine'], r['epochs'], r['log2n']) for r in runs}) == 1, 'mixed runs'
-    for r in runs: times[r['lang'].split('/')[-1]].append(r['takeover_epoch'])
+    for r in runs: times[r['lang'].split('/')[-1]].append(when(r))
     fam = {l: S[l]['family'] for l in times}; assert not held & set(fam.values()), 'held-out runs in the training log'
     L, W = pair_table(times, None); C = candidates(); V = {n: {l: f(S[l]) for l in L} for n, f in C.items()}
     base = {'H1 fewest ops': {l: S[l]['fewest_ops'] for l in L}, 'H2 bits': {l: S[l]['bits'] for l in L}}
-    print(len(L), 'languages,', len(runs), 'runs,', sum(r['takeover_epoch'] > 0 for r in runs), 'takeovers')
+    print(len(L), 'languages,', len(runs), 'runs,', sum(when(r) > 0 for r in runs), 'takeovers')
     for n, v in sorted({**base, **V}.items(), key=lambda q: -concordance(q[1], L, W)): print(f'  {concordance(v, L, W):.3f}  {n}')
     best = max(V, key=lambda n: concordance(V[n], L, W)); print('pick:', best); num = defaultdict(float); den = 0
     for f in sorted(set(fam.values())):

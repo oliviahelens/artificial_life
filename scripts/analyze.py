@@ -5,6 +5,9 @@ Intervals: 95%, resampling languages, not runs."""
 import argparse, json, math, random
 from collections import defaultdict
 def load(path): return [json.loads(l) for l in open(path)]
+def when(run):
+    """Takeover epoch, or -1. One in the last 256 epochs was never seen to last (takeover_held 0), so it is not counted."""
+    return run['takeover_epoch'] if run.get('takeover_held', 1) else -1
 def merge(rows, h1=()):
     """One row per language from several scoring seeds: chances are averaged (so bits comes from the mean chance).
     fewest_ops does not depend on op density, so it is the smallest found in any language with the same ops and header (same cores_file), h1 rows included."""
@@ -57,6 +60,6 @@ if __name__ == '__main__':
     S = merge(load(a.scores), load(a.h1) if a.h1 else ()); times = defaultdict(list); runs = load(a.runs); assert len({(r['engine'], r['epochs'], r['log2n']) for r in runs}) == 1, 'mixed runs'
     for r in runs:
         l = r['lang'].split('/')[-1]
-        if l in S and (not a.families or S[l]['family'] in a.families): times[l].append(r['takeover_epoch'])
+        if l in S and (not a.families or S[l]['family'] in a.families): times[l].append(when(r))
     L, W = pair_table(times, None); print(len(L), 'languages,', sum(map(len, times.values())), 'runs,', sum(t > 0 for v in times.values() for t in v), 'takeovers')
     for k, v in boot({k: {l: f(S[l]) for l in L} for k, f in SCORES.items()}, L, W).items(): print(f'{k:16} C {v[0]:.3f} ({v[1]:.3f}-{v[2]:.3f})   lead over H1 {v[3]:+.3f} ({v[4]:+.3f} to {v[5]:+.3f})')
