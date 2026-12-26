@@ -1,0 +1,2 @@
+24 0
+# BLOCK h1=64 B=10 | searched all to 24 ops: 0 cores; op-rich mixes: +0; edits: +0; 5 s

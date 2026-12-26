@@ -1,0 +1,2 @@
+24 0
+# CPADV h1=1 | searched all to 24 ops: 0 cores; op-rich mixes: +0; edits: +0; 9 s

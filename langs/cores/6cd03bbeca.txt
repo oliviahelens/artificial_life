@@ -1,0 +1,2 @@
+10 0
+# H0I H1I LB RB SWAP h1=16 rule=3 | searched all to 10 ops: 0 cores; op-rich mixes: +0; edits: +0; 272 s

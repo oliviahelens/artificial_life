@@ -1,0 +1,2 @@
+8 0
+# H0F H0I H1F H1I LB RB XOR h1=0 rule=3 J=64 | searched all to 8 ops: 0 cores; op-rich mixes: +0; edits: +0; 107 s

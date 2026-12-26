@@ -1,0 +1,2 @@
+11 0
+# CP01 H0IP H1IP HALFJ h1=0 | searched all to 11 ops: 0 cores; op-rich mixes: +0; edits: +0; 41 s

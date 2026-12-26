@@ -1,0 +1,9 @@
+14 7
+3 9 11 10
+3 11 9 11
+3 9 11 11
+11 11 11 11 11 11 11 11 11 11 11 9
+2 9 11
+4 9 11 11 11
+4 11 9 11 11
+# CPADV LB RB h1=64 rule=3 | searched all to 14 ops: 4 cores; op-rich mixes: +3; edits: +0; 4 s
