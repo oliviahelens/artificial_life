@@ -1,4 +1,4 @@
-"""Phase 2 gate: on how many language pairs do H1 (fewest ops) and H2 (bits) disagree? python3 scripts/gate2.py runs/phase2_scores.jsonl [runs/phase2_h1.jsonl]
+"""Phase 2 gate: on how many language pairs do H1 (fewest ops) and H2 (bits) disagree? python3 scripts/gate2.py runs/phase2_scores.jsonl [runs/phase2_h1.jsonl ...]
 A pair counts only if one language has the shorter copier but the other has the likelier one, by more than 1 bit and more than 2 standard errors."""
 import csv, math, sys
 from collections import Counter, defaultdict
@@ -14,7 +14,7 @@ def disagree(S, err, gap=1.):
     """(a, b): a has the shorter copier, b the likelier one."""
     return [(a, b) for a in S for b in S if S[a]['fewest_ops'] < S[b]['fewest_ops'] and S[a]['bits']-S[b]['bits'] > max(gap, 2*math.hypot(err[a], err[b]))]
 if __name__ == '__main__':
-    R = Path(__file__).resolve().parent.parent; rows = load(sys.argv[1]); h1 = load(sys.argv[2]) if len(sys.argv) > 2 else (); by = defaultdict(list)
+    R = Path(__file__).resolve().parent.parent; rows = load(sys.argv[1]); h1 = load(*sys.argv[2:]); by = defaultdict(list)
     for r in rows: by[r['lang']].append(r)
     A = merge(rows, h1); none = sorted(l for l in A if A[l]['bits'] >= 99); S = {l: x for l, x in A.items() if l not in none}; err = {l: error([r for r in by[l] if scored(r)]) for l in S}
     print(len(A), 'languages scored;', 'no known copier:', len(none), *none); D = disagree(S, err); fam = lambda l: S[l]['family']

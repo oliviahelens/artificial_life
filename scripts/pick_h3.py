@@ -27,9 +27,9 @@ def sub(L, W, fam, f):
     return {k: (v if f in (fam[k[0]], fam[k[1]]) else 0) for k, v in W.items()}
 def drop(L, fam, f): return [l for l in L if fam[l] != f]
 if __name__ == '__main__':
-    a = argparse.ArgumentParser(); a.add_argument('--scores', required=True); a.add_argument('--h1'); a.add_argument('--runs', required=True); a = a.parse_args()
+    a = argparse.ArgumentParser(); a.add_argument('--scores', required=True); a.add_argument('--h1', nargs='*', default=[]); a.add_argument('--runs', required=True); a = a.parse_args()
     held = {x for l in open(R/'langs/heldout.txt') if not l.startswith('#') for x in l.split()}
-    S = merge(load(a.scores), load(a.h1) if a.h1 else ()); times = defaultdict(list); runs = load(a.runs); assert len({(r['engine'], r['epochs'], r['log2n']) for r in runs}) == 1, 'mixed runs'
+    S = merge(load(a.scores), load(*a.h1)); times = defaultdict(list); runs = load(a.runs); assert len({(r['engine'], r['epochs'], r['log2n']) for r in runs}) == 1, 'mixed runs'
     for r in runs: times[r['lang'].split('/')[-1]].append(when(r))
     fam = {l: S[l]['family'] for l in times}; assert not held & set(fam.values()), 'held-out runs in the training log'
     L, W = pair_table(times, None); C = candidates(); V = {n: {l: f(S[l]) for l in L} for n, f in C.items()}

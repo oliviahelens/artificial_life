@@ -4,7 +4,7 @@ Concordance C: over all pairs of runs from two different languages where it is k
 Intervals resample languages, not runs. The main ones are 97.5%, because two scores each get a chance to beat H1, and draw languages that share their ops and header together."""
 import argparse, json, math, random
 from collections import defaultdict
-def load(path): return [json.loads(l) for l in open(path)]
+def load(*paths): return [json.loads(l) for p in paths for l in open(p)]
 def when(run):
     """Takeover epoch, or -1. One in the last 256 epochs was never seen to last (takeover_held 0), so it is not counted."""
     return run['takeover_epoch'] if run.get('takeover_held', 1) else -1
@@ -63,8 +63,8 @@ def boot(scores, L, W, n=2000, seed=1, group=None, level=.95):
 SCORES = {'H1 fewest ops': lambda x: x['fewest_ops'], 'H2 bits': lambda x: x['bits'],
           'H3 part8': lambda x: -x['part8'], 'H3 part16': lambda x: -x['part16'], 'H3 part32': lambda x: -x['part32']}
 if __name__ == '__main__':
-    a = argparse.ArgumentParser(); a.add_argument('--scores', required=True); a.add_argument('--h1', help='log of score.py --shorten'); a.add_argument('--runs', required=True); a.add_argument('--families', nargs='*'); a = a.parse_args()
-    S = merge(load(a.scores), load(a.h1) if a.h1 else ()); times = defaultdict(list); runs = load(a.runs); assert len({(r['engine'], r['epochs'], r['log2n']) for r in runs}) == 1, 'mixed runs'
+    a = argparse.ArgumentParser(); a.add_argument('--scores', required=True); a.add_argument('--h1', nargs='*', default=[], help='logs of score.py --shorten'); a.add_argument('--runs', required=True); a.add_argument('--families', nargs='*'); a = a.parse_args()
+    S = merge(load(a.scores), load(*a.h1)); times = defaultdict(list); runs = load(a.runs); assert len({(r['engine'], r['epochs'], r['log2n']) for r in runs}) == 1, 'mixed runs'
     for r in runs:
         l = r['lang'].split('/')[-1]
         if l in S and (not a.families or S[l]['family'] in a.families): times[l].append(when(r))
