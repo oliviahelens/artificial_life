@@ -1,7 +1,7 @@
 """Which score best ranks languages by how soon copiers take over? python3 scripts/analyze.py --scores S.jsonl --runs R.jsonl [--families ...]
 Concordance C: over all pairs of runs from two different languages where it is known which took over first, how often does the score call it?
 0.5 = coin toss, 1 = perfect; a tied score counts half. Runs with no takeover are treated as 'later than the last epoch'.
-Intervals: 95%, resampling languages, not runs."""
+Intervals resample languages, not runs. The main ones are 97.5%, because two scores each get a chance to beat H1, and draw languages that share their ops and header together."""
 import argparse, json, math, random
 from collections import defaultdict
 def load(path): return [json.loads(l) for l in open(path)]
@@ -44,7 +44,7 @@ def concordance(score, L, W, weight=None):
             d = score[b]-score[a]; x, y = W[a, b], W[b, a]
             good += w*((x if d > 0 else y) if d else (x+y)/2); tot += w*(x+y)
     return good/tot if tot else float('nan')
-def boot(scores, L, W, n=2000, seed=1, group=None):
+def boot(scores, L, W, n=2000, seed=1, group=None, level=.95):
     """Concordance of every score, and of its lead over the first one, with intervals from the same resamples.
     group: language -> label; languages with the same label are then drawn together (for languages that share their ops and header)."""
     rng = random.Random(seed); names = list(scores); draws = []; G = defaultdict(list)
@@ -55,7 +55,7 @@ def boot(scores, L, W, n=2000, seed=1, group=None):
         for g in rng.choices(G, k=len(G)):
             for l in g: w[l] += 1
         draws.append([concordance(scores[k], L, W, w) for k in names])
-    q = lambda v: (sorted(v)[int(.025*n)], sorted(v)[int(.975*n)]); out = {}
+    t = (1-level)/2; q = lambda v: (sorted(v)[int(t*n)], sorted(v)[min(n-1, int((1-t)*n))]); out = {}
     for i, k in enumerate(names):
         c = concordance(scores[k], L, W); c0 = concordance(scores[names[0]], L, W)
         out[k] = (c, *q([d[i] for d in draws]), c-c0, *q([d[i]-d[0] for d in draws]))
@@ -70,6 +70,6 @@ if __name__ == '__main__':
         if l in S and (not a.families or S[l]['family'] in a.families): times[l].append(when(r))
     L, W = pair_table(times, None); print(len(L), 'languages,', sum(map(len, times.values())), 'runs,', sum(t > 0 for v in times.values() for t in v), 'takeovers')
     V = {k: {l: f(S[l]) for l in L} for k, f in SCORES.items()}; twin = {l: S[l]['cores_file'] for l in L}
-    for title, g in (('resampling languages', None), (f'resampling groups of languages with the same ops and header ({len(set(twin.values()))} groups)', twin)):
-      print(title)
-      for k, v in boot(V, L, W, group=g).items(): print(f'{k:16} C {v[0]:.3f} ({v[1]:.3f}-{v[2]:.3f})   lead over H1 {v[3]:+.3f} ({v[4]:+.3f} to {v[5]:+.3f})')
+    for title, g, level in (('97.5% intervals, near-identical languages drawn together (main)', twin, .975), ('95% intervals, same draws', twin, .95), ('95% intervals, languages drawn one by one', None, .95)):
+        print(title+(f', {len(set(twin.values()))} groups' if g else ''))
+        for k, v in boot(V, L, W, group=g, level=level).items(): print(f'  {k:16} C {v[0]:.3f} ({v[1]:.3f}-{v[2]:.3f})   lead over H1 {v[3]:+.3f} ({v[4]:+.3f} to {v[5]:+.3f})')
