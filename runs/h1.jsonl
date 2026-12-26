@@ -1,244 +1,244 @@
-{"lang": "arith_add_2", "cores_file": "9b3ff9d1b7", "fewest_ops": 7, "example": "9 8 3 3 2 7 10", "own": 7, "pooled": 7}
-{"lang": "arith_add_4", "cores_file": "9b3ff9d1b7", "fewest_ops": 7, "example": "9 8 3 3 2 7 10", "own": 7, "pooled": 7}
-{"lang": "arith_add_8", "cores_file": "9b3ff9d1b7", "fewest_ops": 7, "example": "9 8 3 3 2 7 10", "own": 7, "pooled": 7}
-{"lang": "arith_dec_2", "cores_file": "538a69735d", "fewest_ops": 7, "example": "9 8 3 3 2 7 10", "own": 7, "pooled": 7}
-{"lang": "arith_dec_4", "cores_file": "538a69735d", "fewest_ops": 7, "example": "9 8 3 3 2 7 10", "own": 7, "pooled": 7}
-{"lang": "arith_dec_8", "cores_file": "538a69735d", "fewest_ops": 7, "example": "9 8 3 3 2 7 10", "own": 7, "pooled": 7}
-{"lang": "arith_inc_2", "cores_file": "e8d58fcb81", "fewest_ops": 7, "example": "9 7 1 4 1 8 10", "own": 7, "pooled": 7}
-{"lang": "arith_inc_4", "cores_file": "e8d58fcb81", "fewest_ops": 7, "example": "9 7 1 4 1 8 10", "own": 7, "pooled": 7}
-{"lang": "arith_inc_8", "cores_file": "e8d58fcb81", "fewest_ops": 7, "example": "9 7 1 4 1 8 10", "own": 7, "pooled": 7}
-{"lang": "arith_none_2", "cores_file": "a226ac1656", "fewest_ops": 7, "example": "9 8 3 3 2 7 10", "own": 7, "pooled": 7}
-{"lang": "arith_none_4", "cores_file": "a226ac1656", "fewest_ops": 7, "example": "9 8 3 3 2 7 10", "own": 7, "pooled": 7}
-{"lang": "arith_none_8", "cores_file": "a226ac1656", "fewest_ops": 7, "example": "9 8 3 3 2 7 10", "own": 7, "pooled": 7}
-{"lang": "arith_not_2", "cores_file": "51875c3d8f", "fewest_ops": 7, "example": "9 8 2 3 3 7 10", "own": 7, "pooled": 7}
-{"lang": "arith_not_4", "cores_file": "51875c3d8f", "fewest_ops": 7, "example": "9 8 2 3 3 7 10", "own": 7, "pooled": 7}
-{"lang": "arith_not_8", "cores_file": "51875c3d8f", "fewest_ops": 7, "example": "9 8 2 3 3 7 10", "own": 7, "pooled": 7}
-{"lang": "arith_xor_2", "cores_file": "f309c5fb89", "fewest_ops": 7, "example": "9 8 3 3 2 7 10", "own": 7, "pooled": 7}
-{"lang": "arith_xor_4", "cores_file": "f309c5fb89", "fewest_ops": 7, "example": "9 8 3 3 2 7 10", "own": 7, "pooled": 7}
-{"lang": "arith_xor_8", "cores_file": "f309c5fb89", "fewest_ops": 7, "example": "9 8 3 3 2 7 10", "own": 7, "pooled": 7}
-{"lang": "copy_01_1", "cores_file": "e1718bd50f", "fewest_ops": 9, "example": "9 7 2 3 10 7 2 3 9", "own": 9, "pooled": 9}
-{"lang": "copy_01_2", "cores_file": "e1718bd50f", "fewest_ops": 9, "example": "9 7 2 3 10 7 2 3 9", "own": 9, "pooled": 9}
-{"lang": "copy_01_4", "cores_file": "e1718bd50f", "fewest_ops": 9, "example": "9 7 2 3 10 7 2 3 9", "own": 9, "pooled": 9}
-{"lang": "copy_10_1", "cores_file": "8b7bbe3905", "fewest_ops": 9, "example": "9 4 1 8 10 8 3 2 9", "own": 9, "pooled": 9}
-{"lang": "copy_10_2", "cores_file": "8b7bbe3905", "fewest_ops": 9, "example": "9 4 1 8 10 8 3 2 9", "own": 9, "pooled": 9}
-{"lang": "copy_10_4", "cores_file": "8b7bbe3905", "fewest_ops": 9, "example": "9 4 1 8 10 8 3 2 9", "own": 9, "pooled": 9}
-{"lang": "copy_adv10_1", "cores_file": "2aa7ce2ce0", "fewest_ops": 8, "example": "9 2 10 2 9 19 5 10", "own": 9, "pooled": 7}
-{"lang": "copy_adv10_2", "cores_file": "2aa7ce2ce0", "fewest_ops": 8, "example": "9 2 10 2 9 19 5 10", "own": 9, "pooled": 7}
-{"lang": "copy_adv10_4", "cores_file": "2aa7ce2ce0", "fewest_ops": 8, "example": "9 2 10 2 9 19 5 10", "own": 9, "pooled": 7}
-{"lang": "copy_adv_1", "cores_file": "999a786fe9", "fewest_ops": 7, "example": "9 2 10 11 9 11 10", "own": 7, "pooled": 7}
-{"lang": "copy_adv_2", "cores_file": "999a786fe9", "fewest_ops": 7, "example": "9 2 10 11 9 11 10", "own": 9, "pooled": 7}
-{"lang": "copy_adv_4", "cores_file": "999a786fe9", "fewest_ops": 9, "example": "9 3 11 3 10 3 11 3 9", "own": 9, "pooled": 7}
-{"lang": "copy_block16_1", "cores_file": "3413c8f623", "fewest_ops": 4, "example": "9 2 21 10", "own": 4, "pooled": 4}
-{"lang": "copy_block16_2", "cores_file": "3413c8f623", "fewest_ops": 4, "example": "9 2 10 21", "own": 4, "pooled": 4}
-{"lang": "copy_block16_4", "cores_file": "3413c8f623", "fewest_ops": 6, "example": "9 21 2 6 10 10", "own": 6, "pooled": 4}
-{"lang": "copy_block4_1", "cores_file": "f0b6abaf72", "fewest_ops": 9, "example": "9 1 4 21 10 4 1 21 9", "own": 9, "pooled": 9}
-{"lang": "copy_block4_2", "cores_file": "f0b6abaf72", "fewest_ops": 9, "example": "9 21 4 1 10 21 4 1 9", "own": 10, "pooled": 9}
-{"lang": "copy_block4_4", "cores_file": "f0b6abaf72", "fewest_ops": 9, "example": "9 21 4 1 10 21 4 1 9", "own": 10, "pooled": 9}
-{"lang": "copy_mir_1", "cores_file": "a404c3aaae", "fewest_ops": 5, "example": "9 18 10 18 9", "own": 5, "pooled": 5}
-{"lang": "copy_mir_2", "cores_file": "a404c3aaae", "fewest_ops": 5, "example": "9 18 10 18 9", "own": 5, "pooled": 5}
-{"lang": "copy_mir_4", "cores_file": "a404c3aaae", "fewest_ops": 5, "example": "9 18 10 18 9", "own": 5, "pooled": 5}
-{"lang": "copy_ret_1", "cores_file": "f8122f7a94", "fewest_ops": 8, "example": "9 3 2 10 17 9 17 10", "own": 8, "pooled": 8}
-{"lang": "copy_ret_2", "cores_file": "f8122f7a94", "fewest_ops": 8, "example": "9 2 10 2 9 17 17 10", "own": 8, "pooled": 8}
-{"lang": "copy_ret_4", "cores_file": "f8122f7a94", "fewest_ops": 8, "example": "9 3 2 10 17 9 17 10", "own": 8, "pooled": 8}
-{"lang": "copy_swap_1", "cores_file": "08a2b17854", "fewest_ops": -1, "example": "", "own": -1, "pooled": -1}
-{"lang": "copy_swap_2", "cores_file": "08a2b17854", "fewest_ops": -1, "example": "", "own": -1, "pooled": -1}
-{"lang": "copy_swap_4", "cores_file": "08a2b17854", "fewest_ops": -1, "example": "", "own": -1, "pooled": -1}
-{"lang": "dens_1", "cores_file": "b38217e1f3", "fewest_ops": 7, "example": "9 7 1 4 1 8 10", "own": 7, "pooled": 7}
-{"lang": "dens_10", "cores_file": "b38217e1f3", "fewest_ops": 7, "example": "9 7 1 4 1 8 10", "own": 7, "pooled": 7}
-{"lang": "dens_12", "cores_file": "b38217e1f3", "fewest_ops": 7, "example": "9 7 1 4 1 8 10", "own": 7, "pooled": 7}
-{"lang": "dens_16", "cores_file": "b38217e1f3", "fewest_ops": 7, "example": "9 7 1 4 1 8 10", "own": 7, "pooled": 7}
-{"lang": "dens_2", "cores_file": "b38217e1f3", "fewest_ops": 7, "example": "9 7 1 4 1 8 10", "own": 7, "pooled": 7}
-{"lang": "dens_20", "cores_file": "b38217e1f3", "fewest_ops": 7, "example": "9 7 1 4 1 8 10", "own": 7, "pooled": 7}
-{"lang": "dens_24", "cores_file": "b38217e1f3", "fewest_ops": 7, "example": "9 7 1 1 4 8 10", "own": 7, "pooled": 7}
-{"lang": "dens_3", "cores_file": "b38217e1f3", "fewest_ops": 7, "example": "9 7 1 4 1 8 10", "own": 7, "pooled": 7}
-{"lang": "dens_4", "cores_file": "b38217e1f3", "fewest_ops": 7, "example": "9 7 1 4 1 8 10", "own": 7, "pooled": 7}
-{"lang": "dens_5", "cores_file": "b38217e1f3", "fewest_ops": 7, "example": "9 7 1 4 1 8 10", "own": 7, "pooled": 7}
-{"lang": "dens_6", "cores_file": "b38217e1f3", "fewest_ops": 7, "example": "9 7 1 4 1 8 10", "own": 7, "pooled": 7}
-{"lang": "dens_8", "cores_file": "b38217e1f3", "fewest_ops": 7, "example": "9 7 1 4 1 8 10", "own": 7, "pooled": 7}
-{"lang": "head_16_1", "cores_file": "2d54bab96e", "fewest_ops": 5, "example": "9 8 3 1 10", "own": 5, "pooled": 5}
-{"lang": "head_16_2", "cores_file": "2d54bab96e", "fewest_ops": 5, "example": "9 8 3 1 10", "own": 5, "pooled": 5}
-{"lang": "head_16_4", "cores_file": "2d54bab96e", "fewest_ops": 5, "example": "9 8 3 1 10", "own": 5, "pooled": 5}
-{"lang": "head_32_1", "cores_file": "f9648412a9", "fewest_ops": 5, "example": "9 7 4 2 10", "own": 5, "pooled": 5}
-{"lang": "head_32_2", "cores_file": "f9648412a9", "fewest_ops": 5, "example": "9 7 4 2 10", "own": 5, "pooled": 5}
-{"lang": "head_32_4", "cores_file": "f9648412a9", "fewest_ops": 5, "example": "9 7 4 2 10", "own": 5, "pooled": 5}
-{"lang": "head_48_1", "cores_file": "e1d4525fdf", "fewest_ops": 5, "example": "9 8 3 1 10", "own": 5, "pooled": 5}
-{"lang": "head_48_2", "cores_file": "e1d4525fdf", "fewest_ops": 5, "example": "9 8 3 1 10", "own": 5, "pooled": 5}
-{"lang": "head_48_4", "cores_file": "e1d4525fdf", "fewest_ops": 5, "example": "9 8 3 1 10", "own": 5, "pooled": 5}
-{"lang": "head_4_1", "cores_file": "bcfaf740b1", "fewest_ops": 7, "example": "9 8 3 2 3 7 10", "own": 7, "pooled": 7}
-{"lang": "head_4_2", "cores_file": "bcfaf740b1", "fewest_ops": 7, "example": "9 8 3 3 2 7 10", "own": 8, "pooled": 7}
-{"lang": "head_4_4", "cores_file": "bcfaf740b1", "fewest_ops": 7, "example": "9 8 1 1 4 10 7", "own": 7, "pooled": 7}
-{"lang": "head_60_1", "cores_file": "7d788ff6e9", "fewest_ops": 5, "example": "9 1 3 8 10", "own": 5, "pooled": 5}
-{"lang": "head_60_2", "cores_file": "7d788ff6e9", "fewest_ops": 5, "example": "9 3 1 8 10", "own": 5, "pooled": 5}
-{"lang": "head_60_4", "cores_file": "7d788ff6e9", "fewest_ops": 5, "example": "9 1 3 8 10", "own": 5, "pooled": 5}
-{"lang": "head_64_1", "cores_file": "984da2df4b", "fewest_ops": 5, "example": "9 8 3 1 10", "own": 5, "pooled": 5}
-{"lang": "head_64_2", "cores_file": "984da2df4b", "fewest_ops": 5, "example": "9 8 3 1 10", "own": 5, "pooled": 5}
-{"lang": "head_64_4", "cores_file": "984da2df4b", "fewest_ops": 5, "example": "9 8 3 1 10", "own": 5, "pooled": 5}
-{"lang": "head_68_1", "cores_file": "b8c9623a7c", "fewest_ops": 6, "example": "9 9 4 7 2 10", "own": 6, "pooled": 6}
-{"lang": "head_68_2", "cores_file": "b8c9623a7c", "fewest_ops": 6, "example": "9 9 4 2 7 10", "own": 6, "pooled": 6}
-{"lang": "head_68_4", "cores_file": "b8c9623a7c", "fewest_ops": 6, "example": "9 9 4 7 2 10", "own": 6, "pooled": 6}
-{"lang": "head_96_1", "cores_file": "6a50311610", "fewest_ops": 5, "example": "9 8 3 1 10", "own": 5, "pooled": 5}
-{"lang": "head_96_2", "cores_file": "6a50311610", "fewest_ops": 5, "example": "9 8 3 1 10", "own": 5, "pooled": 5}
-{"lang": "head_96_4", "cores_file": "6a50311610", "fewest_ops": 5, "example": "9 8 3 1 10", "own": 5, "pooled": 5}
-{"lang": "inv_add_forge", "cores_file": "575aaa3930", "fewest_ops": 8, "example": "13 9 5 10 25 4 2 24", "own": 8, "pooled": 8}
-{"lang": "inv_all_or_nothing", "cores_file": "3d3564bcd7", "fewest_ops": 1, "example": "12", "own": 1, "pooled": 1}
-{"lang": "inv_anchor", "cores_file": "af680e2611", "fewest_ops": 4, "example": "23 9 19 10", "own": 4, "pooled": 4}
-{"lang": "inv_borrowed_floor", "cores_file": "06bd6b936d", "fewest_ops": 1, "example": "24", "own": 1, "pooled": 1}
-{"lang": "inv_brickwork", "cores_file": "107bf71ae7", "fewest_ops": 7, "example": "21 15 13 21 13 15 21", "own": 7, "pooled": 7}
-{"lang": "inv_compass", "cores_file": "90505007f2", "fewest_ops": 3, "example": "12 11 24", "own": 3, "pooled": 3}
-{"lang": "inv_confetti", "cores_file": "e172d5265a", "fewest_ops": -1, "example": "", "own": -1, "pooled": -1}
-{"lang": "inv_conveyor", "cores_file": "0eb01e958b", "fewest_ops": 12, "example": "21 21 21 21 21 21 21 21 21 21 21 21", "own": 12, "pooled": 8}
-{"lang": "inv_crystal", "cores_file": "bae970b75c", "fewest_ops": 4, "example": "21 21 21 21", "own": 4, "pooled": 1}
-{"lang": "inv_disguise", "cores_file": "6870c4df38", "fewest_ops": 6, "example": "12 9 7 4 2 10", "own": 6, "pooled": 6}
-{"lang": "inv_domino", "cores_file": "0289c1434d", "fewest_ops": 12, "example": "11 11 11 11 11 11 11 11 11 11 11 11", "own": 12, "pooled": 12}
-{"lang": "inv_doorstep", "cores_file": "c54825ec3e", "fewest_ops": 3, "example": "11 9 11", "own": 3, "pooled": 3}
-{"lang": "inv_drifter", "cores_file": "aef6efe352", "fewest_ops": 5, "example": "12 11 9 11 10", "own": 5, "pooled": 5}
-{"lang": "inv_fallow", "cores_file": "b688cea157", "fewest_ops": -1, "example": "", "own": -1, "pooled": -1}
-{"lang": "inv_fenced_ladder", "cores_file": "7953003e86", "fewest_ops": 12, "example": "11 11 11 11 11 11 11 11 11 11 11 11", "own": 12, "pooled": 12}
-{"lang": "inv_flood", "cores_file": "9a3b9a6f6d", "fewest_ops": 5, "example": "11 11 11 11 11", "own": 5, "pooled": 5}
-{"lang": "inv_frozen_draft", "cores_file": "7f87e5ce13", "fewest_ops": 2, "example": "9 11", "own": 2, "pooled": 2}
-{"lang": "inv_half_is_enough", "cores_file": "2491479218", "fewest_ops": 1, "example": "21", "own": 1, "pooled": 1}
-{"lang": "inv_jostled_four", "cores_file": "9a43f32790", "fewest_ops": 4, "example": "12 9 11 10", "own": 4, "pooled": 4}
-{"lang": "inv_ladder", "cores_file": "9a3b9a6f6d", "fewest_ops": 5, "example": "11 11 11 11 11", "own": 5, "pooled": 5}
-{"lang": "inv_locked_ladder", "cores_file": "0e39e7ca27", "fewest_ops": 13, "example": "12 11 11 11 11 11 11 11 11 11 11 11 11", "own": 13, "pooled": 13}
-{"lang": "inv_long_walk", "cores_file": "d1d5b30d74", "fewest_ops": 4, "example": "9 9 11 10", "own": 4, "pooled": 4}
-{"lang": "inv_loose_three", "cores_file": "411daa3b24", "fewest_ops": 3, "example": "9 11 10", "own": 3, "pooled": 1}
-{"lang": "inv_many_long", "cores_file": "5b9b275c9b", "fewest_ops": 6, "example": "12 9 7 4 2 10", "own": 6, "pooled": 6}
-{"lang": "inv_mine_pair", "cores_file": "41b5095781", "fewest_ops": 2, "example": "12 21", "own": 2, "pooled": 2}
-{"lang": "inv_mule", "cores_file": "76e65d6cd6", "fewest_ops": 3, "example": "18 24 18", "own": 3, "pooled": 3}
-{"lang": "inv_musical_chairs", "cores_file": "d144d431f0", "fewest_ops": -1, "example": "", "own": -1, "pooled": -1}
-{"lang": "inv_needle", "cores_file": "62c401ef91", "fewest_ops": 1, "example": "21", "own": 1, "pooled": 1}
-{"lang": "inv_noisy_three", "cores_file": "660dae22ca", "fewest_ops": 3, "example": "5 11 10", "own": 3, "pooled": 3}
-{"lang": "inv_one_legged", "cores_file": "6027e9ce48", "fewest_ops": 7, "example": "9 7 30 2 30 2 10", "own": 7, "pooled": 6}
-{"lang": "inv_one_long", "cores_file": "aaf4312e14", "fewest_ops": 6, "example": "12 9 7 4 2 10", "own": 6, "pooled": 6}
-{"lang": "inv_one_step_up", "cores_file": "c564a38882", "fewest_ops": 1, "example": "11", "own": 2, "pooled": 1}
-{"lang": "inv_origami", "cores_file": "f2da55ea33", "fewest_ops": 5, "example": "9 18 4 4 10", "own": 5, "pooled": 5}
-{"lang": "inv_palindrome", "cores_file": "861a11fd7a", "fewest_ops": 1, "example": "9", "own": 1, "pooled": 1}
-{"lang": "inv_rare_key", "cores_file": "999c1fa6ca", "fewest_ops": 4, "example": "12 9 11 10", "own": 4, "pooled": 4}
-{"lang": "inv_salmon", "cores_file": "e051e7ed66", "fewest_ops": 9, "example": "13 9 15 26 15 26 4 2 10", "own": 9, "pooled": 9}
-{"lang": "inv_second_seat", "cores_file": "80e0062f57", "fewest_ops": 3, "example": "9 17 10", "own": 3, "pooled": 3}
-{"lang": "inv_short_ride", "cores_file": "a51235da9b", "fewest_ops": 4, "example": "15 9 11 10", "own": 4, "pooled": 4}
-{"lang": "inv_stairs8", "cores_file": "a7f31ed12f", "fewest_ops": 3, "example": "21 15 13", "own": 3, "pooled": 3}
-{"lang": "inv_stub", "cores_file": "49d617f45a", "fewest_ops": -1, "example": "", "own": -1, "pooled": -1}
-{"lang": "inv_tight_two", "cores_file": "7712c008e5", "fewest_ops": 2, "example": "11 24", "own": 2, "pooled": 2}
-{"lang": "inv_two_routes", "cores_file": "411daa3b24", "fewest_ops": 1, "example": "11", "own": 1, "pooled": 1}
-{"lang": "inv_two_way_street", "cores_file": "4dfb3aac37", "fewest_ops": 6, "example": "11 11 11 11 11 11", "own": 6, "pooled": 6}
-{"lang": "inv_xor_forge", "cores_file": "2556334ce5", "fewest_ops": 9, "example": "13 9 15 26 15 26 4 2 10", "own": 9, "pooled": 9}
-{"lang": "inv_zebra", "cores_file": "3f09d5cdd8", "fewest_ops": 5, "example": "9 7 13 15 10", "own": 5, "pooled": 5}
-{"lang": "jump_16_1", "cores_file": "67cb5cc4be", "fewest_ops": 6, "example": "15 9 7 4 2 10", "own": 6, "pooled": 6}
-{"lang": "jump_16_2", "cores_file": "67cb5cc4be", "fewest_ops": 6, "example": "15 9 7 4 2 10", "own": 6, "pooled": 6}
-{"lang": "jump_16_4", "cores_file": "67cb5cc4be", "fewest_ops": 6, "example": "15 9 7 4 2 10", "own": 6, "pooled": 6}
-{"lang": "jump_2_1", "cores_file": "fe2576b8e3", "fewest_ops": 6, "example": "9 8 2 16 7 10", "own": 6, "pooled": 6}
-{"lang": "jump_2_2", "cores_file": "fe2576b8e3", "fewest_ops": 6, "example": "9 8 2 16 7 10", "own": 6, "pooled": 6}
-{"lang": "jump_2_4", "cores_file": "fe2576b8e3", "fewest_ops": 6, "example": "9 8 2 16 7 10", "own": 6, "pooled": 6}
-{"lang": "jump_32_1", "cores_file": "44994011ca", "fewest_ops": 6, "example": "15 9 3 8 1 10", "own": 6, "pooled": 6}
-{"lang": "jump_32_2", "cores_file": "44994011ca", "fewest_ops": 6, "example": "15 9 3 8 1 10", "own": 6, "pooled": 6}
-{"lang": "jump_32_4", "cores_file": "44994011ca", "fewest_ops": 6, "example": "15 9 3 8 1 10", "own": 6, "pooled": 6}
-{"lang": "jump_4_1", "cores_file": "4ad5a0286c", "fewest_ops": 6, "example": "9 8 16 2 7 10", "own": 6, "pooled": 6}
-{"lang": "jump_4_2", "cores_file": "4ad5a0286c", "fewest_ops": 6, "example": "9 8 16 2 7 10", "own": 6, "pooled": 6}
-{"lang": "jump_4_4", "cores_file": "4ad5a0286c", "fewest_ops": 6, "example": "9 8 16 2 7 10", "own": 6, "pooled": 6}
-{"lang": "jump_64_1", "cores_file": "f43fe876e6", "fewest_ops": 6, "example": "15 9 8 3 1 10", "own": 6, "pooled": 6}
-{"lang": "jump_64_2", "cores_file": "f43fe876e6", "fewest_ops": 6, "example": "15 9 8 3 1 10", "own": 6, "pooled": 6}
-{"lang": "jump_64_4", "cores_file": "f43fe876e6", "fewest_ops": 6, "example": "15 9 8 3 1 10", "own": 6, "pooled": 6}
-{"lang": "jump_8_1", "cores_file": "c4fdbfef5c", "fewest_ops": 7, "example": "15 15 9 7 2 4 10", "own": 7, "pooled": 7}
-{"lang": "jump_8_2", "cores_file": "c4fdbfef5c", "fewest_ops": 7, "example": "15 15 9 3 1 8 10", "own": 7, "pooled": 7}
-{"lang": "jump_8_4", "cores_file": "c4fdbfef5c", "fewest_ops": 7, "example": "9 8 4 1 1 10 7", "own": 7, "pooled": 7}
-{"lang": "jumpboth_32_1", "cores_file": "747b8f2af2", "fewest_ops": 6, "example": "15 9 7 4 2 10", "own": 6, "pooled": 6}
-{"lang": "jumpboth_32_2", "cores_file": "747b8f2af2", "fewest_ops": 6, "example": "15 9 7 4 2 10", "own": 6, "pooled": 6}
-{"lang": "jumpboth_8_1", "cores_file": "a7ddce06e4", "fewest_ops": 7, "example": "9 8 2 3 3 7 10", "own": 7, "pooled": 7}
-{"lang": "jumpboth_8_2", "cores_file": "a7ddce06e4", "fewest_ops": 7, "example": "9 8 2 3 3 7 10", "own": 7, "pooled": 7}
-{"lang": "loop_always_1", "cores_file": "24aa0248ec", "fewest_ops": 7, "example": "9 7 1 1 4 8 10", "own": 7, "pooled": 7}
-{"lang": "loop_always_2", "cores_file": "24aa0248ec", "fewest_ops": 7, "example": "9 1 4 8 1 10 7", "own": 7, "pooled": 7}
-{"lang": "loop_always_4", "cores_file": "24aa0248ec", "fewest_ops": 7, "example": "9 1 1 8 4 10 7", "own": 7, "pooled": 7}
-{"lang": "loop_always_8", "cores_file": "24aa0248ec", "fewest_ops": 7, "example": "9 8 3 2 3 7 10", "own": 7, "pooled": 7}
-{"lang": "loop_back3_2", "cores_file": "8f211bb211", "fewest_ops": 7, "example": "7 2 3 24 7 4 1", "own": 7, "pooled": 7}
-{"lang": "loop_back3_4", "cores_file": "8f211bb211", "fewest_ops": 7, "example": "7 2 3 24 7 4 1", "own": 7, "pooled": 7}
-{"lang": "loop_back5_2", "cores_file": "4df0ccb030", "fewest_ops": 6, "example": "8 3 3 2 7 24", "own": 6, "pooled": 6}
-{"lang": "loop_back5_4", "cores_file": "4df0ccb030", "fewest_ops": 6, "example": "8 3 3 2 7 24", "own": 6, "pooled": 6}
-{"lang": "loop_back8_2", "cores_file": "1606802e65", "fewest_ops": 6, "example": "8 3 3 2 7 24", "own": 6, "pooled": 6}
-{"lang": "loop_back8_4", "cores_file": "1606802e65", "fewest_ops": 6, "example": "8 3 3 2 7 24", "own": 6, "pooled": 6}
-{"lang": "loop_differ_1", "cores_file": "c004c37988", "fewest_ops": 9, "example": "10 3 8 2 9 2 8 3 10", "own": 9, "pooled": 9}
-{"lang": "loop_differ_2", "cores_file": "c004c37988", "fewest_ops": 9, "example": "10 2 7 3 9 3 8 2 10", "own": 9, "pooled": 9}
-{"lang": "loop_differ_4", "cores_file": "c004c37988", "fewest_ops": 9, "example": "10 2 7 3 9 3 7 2 10", "own": 9, "pooled": 9}
-{"lang": "loop_differ_8", "cores_file": "c004c37988", "fewest_ops": 9, "example": "4 1 8 6 9 1 8 4 10", "own": 9, "pooled": 9}
-{"lang": "loop_h1_1", "cores_file": "4693b78f07", "fewest_ops": 7, "example": "9 2 3 3 7 8 10", "own": 7, "pooled": 7}
-{"lang": "loop_h1_2", "cores_file": "4693b78f07", "fewest_ops": 7, "example": "9 4 1 1 8 10 7", "own": 7, "pooled": 7}
-{"lang": "loop_h1_4", "cores_file": "4693b78f07", "fewest_ops": 7, "example": "9 2 3 3 7 10 8", "own": 7, "pooled": 7}
-{"lang": "loop_h1_8", "cores_file": "4693b78f07", "fewest_ops": 7, "example": "9 1 1 4 8 10 7", "own": 7, "pooled": 7}
-{"lang": "loop_head_1", "cores_file": "b46e18a7eb", "fewest_ops": 8, "example": "4 1 8 9 8 4 1 10", "own": 8, "pooled": 8}
-{"lang": "loop_head_2", "cores_file": "b46e18a7eb", "fewest_ops": 8, "example": "4 1 8 9 8 4 1 10", "own": 8, "pooled": 8}
-{"lang": "loop_head_4", "cores_file": "b46e18a7eb", "fewest_ops": 8, "example": "4 1 8 9 8 4 1 10", "own": 8, "pooled": 8}
-{"lang": "loop_head_8", "cores_file": "b46e18a7eb", "fewest_ops": 8, "example": "4 1 8 9 8 4 1 10", "own": 8, "pooled": 8}
-{"lang": "mix_00", "cores_file": "dfa018c0c7", "fewest_ops": 8, "example": "9 2 10 3 17 9 17 10", "own": 8, "pooled": 8}
-{"lang": "mix_01", "cores_file": "9fc1ce7979", "fewest_ops": 3, "example": "9 11 10", "own": 3, "pooled": 3}
-{"lang": "mix_02", "cores_file": "f848ddc3d1", "fewest_ops": 3, "example": "18 24 18", "own": 3, "pooled": 3}
-{"lang": "mix_03", "cores_file": "0e9dd7e8bb", "fewest_ops": 6, "example": "2 9 4 21 2 10", "own": 6, "pooled": 5}
-{"lang": "mix_04", "cores_file": "be21c8c81c", "fewest_ops": 3, "example": "9 19 10", "own": 3, "pooled": 3}
-{"lang": "mix_05", "cores_file": "10dff409a5", "fewest_ops": 4, "example": "4 2 21 24", "own": 4, "pooled": 4}
-{"lang": "mix_06", "cores_file": "b241e7d889", "fewest_ops": 4, "example": "30 9 17 10", "own": 4, "pooled": 4}
-{"lang": "mix_07", "cores_file": "b0dae22bc4", "fewest_ops": 2, "example": "17 24", "own": 2, "pooled": 2}
-{"lang": "mix_08", "cores_file": "db3fabb3af", "fewest_ops": -1, "example": "", "own": -1, "pooled": -1}
-{"lang": "mix_09", "cores_file": "d4fbc0e24b", "fewest_ops": 3, "example": "9 11 10", "own": 3, "pooled": 3}
-{"lang": "mix_10", "cores_file": "bc54e7bca6", "fewest_ops": 5, "example": "9 18 10 18 9", "own": 5, "pooled": 5}
-{"lang": "mix_11", "cores_file": "e370c428e4", "fewest_ops": 6, "example": "11 1 1 1 8 24", "own": 6, "pooled": 6}
-{"lang": "mix_12", "cores_file": "83539a3888", "fewest_ops": -1, "example": "", "own": -1, "pooled": -1}
-{"lang": "mix_13", "cores_file": "4a2ba356fb", "fewest_ops": 3, "example": "27 11 10", "own": 3, "pooled": 3}
-{"lang": "mix_14", "cores_file": "05880b39f0", "fewest_ops": 3, "example": "18 24 18", "own": 3, "pooled": 3}
-{"lang": "mix_15", "cores_file": "86e0363478", "fewest_ops": -1, "example": "", "own": -1, "pooled": -1}
-{"lang": "mix_16", "cores_file": "c1b6aa512c", "fewest_ops": 5, "example": "15 13 9 17 10", "own": 5, "pooled": 5}
-{"lang": "mix_17", "cores_file": "8be3cb2fbb", "fewest_ops": 6, "example": "23 19 9 19 10 24", "own": 6, "pooled": 6}
-{"lang": "mix_18", "cores_file": "c679e4ef98", "fewest_ops": 8, "example": "10 3 23 3 1 9 17 10", "own": 8, "pooled": 7}
-{"lang": "mix_19", "cores_file": "3033b97590", "fewest_ops": 3, "example": "19 7 24", "own": 3, "pooled": 3}
-{"lang": "mix_20", "cores_file": "fbbcab590f", "fewest_ops": 2, "example": "17 24", "own": 2, "pooled": 2}
-{"lang": "mix_21", "cores_file": "32057c8a23", "fewest_ops": 4, "example": "23 9 19 10", "own": 4, "pooled": 4}
-{"lang": "mix_22", "cores_file": "17d1459d50", "fewest_ops": 6, "example": "13 9 3 1 21 10", "own": 6, "pooled": 6}
-{"lang": "mix_23", "cores_file": "add93ff325", "fewest_ops": -1, "example": "", "own": -1, "pooled": -1}
-{"lang": "mix_24", "cores_file": "33deb4947b", "fewest_ops": 4, "example": "16 9 11 10", "own": 4, "pooled": 4}
-{"lang": "mix_25", "cores_file": "114b1dd1ab", "fewest_ops": -1, "example": "", "own": -1, "pooled": -1}
-{"lang": "mix_26", "cores_file": "f549bbc964", "fewest_ops": 5, "example": "9 18 4 4 10", "own": 5, "pooled": 5}
-{"lang": "mix_27", "cores_file": "33dda084dc", "fewest_ops": 4, "example": "21 4 2 24", "own": 4, "pooled": 4}
-{"lang": "mix_28", "cores_file": "893ee91236", "fewest_ops": 3, "example": "18 24 18", "own": 3, "pooled": 3}
-{"lang": "mix_29", "cores_file": "0cb4cf963d", "fewest_ops": 4, "example": "30 9 17 10", "own": 4, "pooled": 4}
-{"lang": "mix_30", "cores_file": "996035f543", "fewest_ops": 7, "example": "2 17 2 24 17 2 2", "own": 7, "pooled": 7}
-{"lang": "mix_31", "cores_file": "53a9a6a46a", "fewest_ops": 3, "example": "9 19 10", "own": 3, "pooled": 3}
-{"lang": "mix_32", "cores_file": "8db9f471eb", "fewest_ops": 5, "example": "9 18 4 4 10", "own": 5, "pooled": 5}
-{"lang": "mix_33", "cores_file": "cbda6b9efd", "fewest_ops": 4, "example": "30 9 19 10", "own": 4, "pooled": 4}
-{"lang": "mix_34", "cores_file": "cd05161a64", "fewest_ops": 5, "example": "9 18 10 18 9", "own": 5, "pooled": 5}
-{"lang": "mix_35", "cores_file": "04d2c5028b", "fewest_ops": 5, "example": "29 12 9 17 10", "own": 5, "pooled": 5}
-{"lang": "mix_36", "cores_file": "d86cd9913c", "fewest_ops": 4, "example": "9 11 8 10", "own": 4, "pooled": 4}
-{"lang": "mix_37", "cores_file": "6cd03bbeca", "fewest_ops": -1, "example": "", "own": -1, "pooled": -1}
-{"lang": "mix_38", "cores_file": "d08c1c2e6b", "fewest_ops": 3, "example": "18 24 18", "own": 3, "pooled": 3}
-{"lang": "mix_39", "cores_file": "20e7104114", "fewest_ops": -1, "example": "", "own": -1, "pooled": -1}
-{"lang": "set_bothip_1", "cores_file": "df2dc3ef9b", "fewest_ops": 6, "example": "22 9 7 2 4 10", "own": 6, "pooled": 6}
-{"lang": "set_bothip_2", "cores_file": "df2dc3ef9b", "fewest_ops": 6, "example": "23 9 8 2 4 10", "own": 7, "pooled": 6}
-{"lang": "set_bothip_4", "cores_file": "df2dc3ef9b", "fewest_ops": 7, "example": "9 8 1 1 4 10 7", "own": 7, "pooled": 6}
-{"lang": "set_exchange_1", "cores_file": "276e2be04b", "fewest_ops": 7, "example": "9 8 3 3 2 7 10", "own": 9, "pooled": 7}
-{"lang": "set_exchange_2", "cores_file": "276e2be04b", "fewest_ops": 7, "example": "9 3 3 2 7 10 8", "own": 7, "pooled": 7}
-{"lang": "set_exchange_4", "cores_file": "276e2be04b", "fewest_ops": 7, "example": "9 8 4 1 1 10 7", "own": 7, "pooled": 7}
-{"lang": "set_h0ip_1", "cores_file": "84ddffa80d", "fewest_ops": 6, "example": "22 9 4 7 2 10", "own": 6, "pooled": 6}
-{"lang": "set_h0ip_2", "cores_file": "84ddffa80d", "fewest_ops": 6, "example": "22 9 4 7 2 10", "own": 6, "pooled": 6}
-{"lang": "set_h0ip_4", "cores_file": "84ddffa80d", "fewest_ops": 6, "example": "22 9 7 2 4 10", "own": 7, "pooled": 6}
-{"lang": "set_h1ip_1", "cores_file": "8b760a1dc0", "fewest_ops": 6, "example": "23 9 2 8 4 10", "own": 6, "pooled": 6}
-{"lang": "set_h1ip_2", "cores_file": "8b760a1dc0", "fewest_ops": 6, "example": "23 9 2 8 4 10", "own": 6, "pooled": 6}
-{"lang": "set_h1ip_4", "cores_file": "8b760a1dc0", "fewest_ops": 6, "example": "23 9 8 4 2 10", "own": 7, "pooled": 6}
-{"lang": "set_reset64_1", "cores_file": "0108282f09", "fewest_ops": 5, "example": "9 8 3 1 10", "own": 5, "pooled": 5}
-{"lang": "set_reset64_2", "cores_file": "0108282f09", "fewest_ops": 5, "example": "9 8 3 1 10", "own": 5, "pooled": 5}
-{"lang": "set_reset64_4", "cores_file": "0108282f09", "fewest_ops": 5, "example": "9 8 3 1 10", "own": 5, "pooled": 5}
-{"lang": "set_reset_1", "cores_file": "ad1770ef78", "fewest_ops": 7, "example": "9 2 3 8 10 28 10", "own": 7, "pooled": 7}
-{"lang": "set_reset_2", "cores_file": "ad1770ef78", "fewest_ops": 7, "example": "9 1 1 4 8 7 10", "own": 7, "pooled": 7}
-{"lang": "set_reset_4", "cores_file": "ad1770ef78", "fewest_ops": 7, "example": "9 3 3 2 7 10 8", "own": 7, "pooled": 7}
-{"lang": "skew_arith_16", "cores_file": "b38217e1f3", "fewest_ops": 7, "example": "9 7 1 4 1 8 10", "own": 7, "pooled": 7}
-{"lang": "skew_arith_32", "cores_file": "b38217e1f3", "fewest_ops": 7, "example": "9 7 1 4 1 8 10", "own": 7, "pooled": 7}
-{"lang": "skew_arith_4", "cores_file": "b38217e1f3", "fewest_ops": 7, "example": "9 7 1 4 1 8 10", "own": 7, "pooled": 7}
-{"lang": "skew_arith_8", "cores_file": "b38217e1f3", "fewest_ops": 7, "example": "9 7 1 4 1 8 10", "own": 7, "pooled": 7}
-{"lang": "skew_copy_16", "cores_file": "b38217e1f3", "fewest_ops": 7, "example": "9 7 1 4 1 8 10", "own": 7, "pooled": 7}
-{"lang": "skew_copy_32", "cores_file": "b38217e1f3", "fewest_ops": 7, "example": "9 7 1 4 1 8 10", "own": 7, "pooled": 7}
-{"lang": "skew_copy_4", "cores_file": "b38217e1f3", "fewest_ops": 7, "example": "9 7 1 4 1 8 10", "own": 7, "pooled": 7}
-{"lang": "skew_copy_8", "cores_file": "b38217e1f3", "fewest_ops": 7, "example": "9 7 1 4 1 8 10", "own": 7, "pooled": 7}
-{"lang": "skew_heads_16", "cores_file": "b38217e1f3", "fewest_ops": 7, "example": "9 7 1 4 1 8 10", "own": 7, "pooled": 7}
-{"lang": "skew_heads_32", "cores_file": "b38217e1f3", "fewest_ops": 7, "example": "9 7 1 4 1 8 10", "own": 7, "pooled": 7}
-{"lang": "skew_heads_4", "cores_file": "b38217e1f3", "fewest_ops": 7, "example": "9 7 1 4 1 8 10", "own": 7, "pooled": 7}
-{"lang": "skew_heads_8", "cores_file": "b38217e1f3", "fewest_ops": 7, "example": "9 7 1 4 1 8 10", "own": 7, "pooled": 7}
-{"lang": "skew_loop_16", "cores_file": "b38217e1f3", "fewest_ops": 7, "example": "9 7 1 4 1 8 10", "own": 7, "pooled": 7}
-{"lang": "skew_loop_32", "cores_file": "b38217e1f3", "fewest_ops": 7, "example": "9 7 1 4 1 8 10", "own": 7, "pooled": 7}
-{"lang": "skew_loop_4", "cores_file": "b38217e1f3", "fewest_ops": 7, "example": "9 7 1 4 1 8 10", "own": 7, "pooled": 7}
-{"lang": "skew_loop_8", "cores_file": "b38217e1f3", "fewest_ops": 7, "example": "9 7 1 4 1 8 10", "own": 7, "pooled": 7}
+{"lang": "arith_add_2", "cores_file": "9b3ff9d1b7", "fewest_ops": 7, "example": "9 3 3 2 7 10 8", "passes": 100, "layouts": 15779, "checked": true, "own": 7, "pooled": 7}
+{"lang": "arith_add_4", "cores_file": "9b3ff9d1b7", "fewest_ops": 7, "example": "9 7 1 1 4 8 10", "passes": 100, "layouts": 24004, "checked": true, "own": 7, "pooled": 7}
+{"lang": "arith_add_8", "cores_file": "9b3ff9d1b7", "fewest_ops": 7, "example": "9 2 3 3 7 8 10", "passes": 100, "layouts": 11588, "checked": true, "own": 7, "pooled": 7}
+{"lang": "arith_dec_2", "cores_file": "538a69735d", "fewest_ops": 7, "example": "9 3 2 3 7 8 10", "passes": 86, "layouts": 8096, "checked": true, "own": 7, "pooled": 7}
+{"lang": "arith_dec_4", "cores_file": "538a69735d", "fewest_ops": 7, "example": "9 7 1 1 4 8 10", "passes": 100, "layouts": 21016, "checked": true, "own": 7, "pooled": 7}
+{"lang": "arith_dec_8", "cores_file": "538a69735d", "fewest_ops": 7, "example": "9 7 1 1 4 8 10", "passes": 100, "layouts": 21010, "checked": true, "own": 7, "pooled": 7}
+{"lang": "arith_inc_2", "cores_file": "e8d58fcb81", "fewest_ops": 7, "example": "6 7 1 1 4 8 10", "passes": 100, "layouts": 754, "checked": true, "own": 7, "pooled": 7}
+{"lang": "arith_inc_4", "cores_file": "e8d58fcb81", "fewest_ops": 7, "example": "6 7 1 1 4 8 10", "passes": 100, "layouts": 1411, "checked": true, "own": 7, "pooled": 7}
+{"lang": "arith_inc_8", "cores_file": "e8d58fcb81", "fewest_ops": 7, "example": "6 7 1 1 4 8 10", "passes": 100, "layouts": 484, "checked": true, "own": 7, "pooled": 7}
+{"lang": "arith_none_2", "cores_file": "a226ac1656", "fewest_ops": 7, "example": "9 7 1 1 4 8 10", "passes": 100, "layouts": 24046, "checked": true, "own": 7, "pooled": 7}
+{"lang": "arith_none_4", "cores_file": "a226ac1656", "fewest_ops": 7, "example": "9 4 1 1 8 10 7", "passes": 100, "layouts": 23015, "checked": true, "own": 7, "pooled": 7}
+{"lang": "arith_none_8", "cores_file": "a226ac1656", "fewest_ops": 7, "example": "9 7 1 1 4 8 10", "passes": 100, "layouts": 24028, "checked": true, "own": 7, "pooled": 7}
+{"lang": "arith_not_2", "cores_file": "51875c3d8f", "fewest_ops": 7, "example": "9 7 1 1 4 8 10", "passes": 100, "layouts": 21019, "checked": true, "own": 7, "pooled": 7}
+{"lang": "arith_not_4", "cores_file": "51875c3d8f", "fewest_ops": 7, "example": "9 7 1 1 4 8 10", "passes": 100, "layouts": 21040, "checked": true, "own": 7, "pooled": 7}
+{"lang": "arith_not_8", "cores_file": "51875c3d8f", "fewest_ops": 7, "example": "9 1 1 8 4 10 7", "passes": 100, "layouts": 3989, "checked": true, "own": 7, "pooled": 7}
+{"lang": "arith_xor_2", "cores_file": "f309c5fb89", "fewest_ops": 7, "example": "9 7 1 1 4 8 10", "passes": 100, "layouts": 21013, "checked": true, "own": 7, "pooled": 7}
+{"lang": "arith_xor_4", "cores_file": "f309c5fb89", "fewest_ops": 7, "example": "9 2 3 3 7 10 8", "passes": 100, "layouts": 6365, "checked": true, "own": 7, "pooled": 7}
+{"lang": "arith_xor_8", "cores_file": "f309c5fb89", "fewest_ops": 7, "example": "9 2 3 3 7 10 8", "passes": 100, "layouts": 6590, "checked": true, "own": 7, "pooled": 7}
+{"lang": "copy_01_1", "cores_file": "e1718bd50f", "fewest_ops": 9, "example": "6 3 7 2 10 2 3 7 9", "passes": 100, "layouts": 566, "checked": true, "own": 9, "pooled": 9}
+{"lang": "copy_01_2", "cores_file": "e1718bd50f", "fewest_ops": 9, "example": "6 3 7 2 10 2 3 7 9", "passes": 98, "layouts": 46, "checked": true, "own": 9, "pooled": 9}
+{"lang": "copy_01_4", "cores_file": "e1718bd50f", "fewest_ops": 9, "example": "6 3 7 2 10 2 3 7 9", "passes": 88, "layouts": 3, "checked": true, "own": 9, "pooled": 9}
+{"lang": "copy_10_1", "cores_file": "8b7bbe3905", "fewest_ops": 9, "example": "9 1 4 8 10 1 4 8 9", "passes": 100, "layouts": 1, "checked": true, "own": 9, "pooled": 9}
+{"lang": "copy_10_2", "cores_file": "8b7bbe3905", "fewest_ops": 9, "example": "9 1 4 8 10 1 4 8 9", "passes": 100, "layouts": 1, "checked": true, "own": 9, "pooled": 9}
+{"lang": "copy_10_4", "cores_file": "8b7bbe3905", "fewest_ops": 9, "example": "9 1 4 8 10 1 4 8 9", "passes": 100, "layouts": 1, "checked": true, "own": 9, "pooled": 9}
+{"lang": "copy_adv10_1", "cores_file": "2aa7ce2ce0", "fewest_ops": 7, "example": "9 1 10 2 9 19 10", "passes": 100, "layouts": 2077, "checked": true, "own": 9, "pooled": 7}
+{"lang": "copy_adv10_2", "cores_file": "2aa7ce2ce0", "fewest_ops": 7, "example": "9 1 10 2 9 19 10", "passes": 98, "layouts": 253, "checked": true, "own": 9, "pooled": 7}
+{"lang": "copy_adv10_4", "cores_file": "2aa7ce2ce0", "fewest_ops": 7, "example": "9 1 10 2 9 19 10", "passes": 100, "layouts": 725, "checked": true, "own": 9, "pooled": 7}
+{"lang": "copy_adv_1", "cores_file": "999a786fe9", "fewest_ops": 7, "example": "9 2 10 11 9 11 10", "passes": 89, "layouts": 218, "checked": true, "own": 7, "pooled": 7}
+{"lang": "copy_adv_2", "cores_file": "999a786fe9", "fewest_ops": 7, "example": "9 2 10 11 9 11 10", "passes": 66, "layouts": 89, "checked": true, "own": 9, "pooled": 7}
+{"lang": "copy_adv_4", "cores_file": "999a786fe9", "fewest_ops": 9, "example": "6 3 11 3 10 3 3 11 9", "passes": 100, "layouts": 2006009, "checked": true, "own": 9, "pooled": 7}
+{"lang": "copy_block16_1", "cores_file": "3413c8f623", "fewest_ops": 4, "example": "9 2 10 21", "passes": 96, "layouts": 349, "checked": true, "own": 4, "pooled": 4}
+{"lang": "copy_block16_2", "cores_file": "3413c8f623", "fewest_ops": 4, "example": "9 21 2 10", "passes": 91, "layouts": 6769, "checked": true, "own": 4, "pooled": 4}
+{"lang": "copy_block16_4", "cores_file": "3413c8f623", "fewest_ops": 5, "example": "9 21 2 10 9", "passes": 74, "layouts": 3035065, "checked": true, "own": 6, "pooled": 4}
+{"lang": "copy_block4_1", "cores_file": "f0b6abaf72", "fewest_ops": 9, "example": "9 1 4 21 10 1 4 21 9", "passes": 99, "layouts": 1, "checked": true, "own": 9, "pooled": 9}
+{"lang": "copy_block4_2", "cores_file": "f0b6abaf72", "fewest_ops": 9, "example": "9 1 4 21 10 1 4 21 9", "passes": 89, "layouts": 1, "checked": true, "own": 10, "pooled": 9}
+{"lang": "copy_block4_4", "cores_file": "f0b6abaf72", "fewest_ops": 9, "example": "9 1 4 21 10 1 4 21 9", "passes": 50, "layouts": 2321, "checked": true, "own": 10, "pooled": 9}
+{"lang": "copy_mir_1", "cores_file": "a404c3aaae", "fewest_ops": 5, "example": "9 18 10 18 9", "passes": 100, "layouts": 1, "checked": true, "own": 5, "pooled": 5}
+{"lang": "copy_mir_2", "cores_file": "a404c3aaae", "fewest_ops": 5, "example": "9 18 10 18 9", "passes": 100, "layouts": 1, "checked": true, "own": 5, "pooled": 5}
+{"lang": "copy_mir_4", "cores_file": "a404c3aaae", "fewest_ops": 5, "example": "9 18 10 18 9", "passes": 100, "layouts": 1, "checked": true, "own": 5, "pooled": 5}
+{"lang": "copy_ret_1", "cores_file": "f8122f7a94", "fewest_ops": 8, "example": "3 9 2 10 17 9 17 10", "passes": 100, "layouts": 330, "checked": true, "own": 8, "pooled": 8}
+{"lang": "copy_ret_2", "cores_file": "f8122f7a94", "fewest_ops": 8, "example": "3 9 2 10 17 9 17 10", "passes": 100, "layouts": 652, "checked": true, "own": 8, "pooled": 8}
+{"lang": "copy_ret_4", "cores_file": "f8122f7a94", "fewest_ops": 8, "example": "3 9 2 10 17 9 17 10", "passes": 91, "layouts": 163, "checked": true, "own": 8, "pooled": 8}
+{"lang": "copy_swap_1", "cores_file": "08a2b17854", "fewest_ops": -1, "example": "", "passes": 0, "layouts": 0, "checked": false, "own": -1, "pooled": -1}
+{"lang": "copy_swap_2", "cores_file": "08a2b17854", "fewest_ops": -1, "example": "", "passes": 0, "layouts": 0, "checked": false, "own": -1, "pooled": -1}
+{"lang": "copy_swap_4", "cores_file": "08a2b17854", "fewest_ops": -1, "example": "", "passes": 0, "layouts": 0, "checked": false, "own": -1, "pooled": -1}
+{"lang": "dens_1", "cores_file": "b38217e1f3", "fewest_ops": 7, "example": "9 7 1 1 4 8 10", "passes": 100, "layouts": 54010, "checked": true, "own": 7, "pooled": 7}
+{"lang": "dens_10", "cores_file": "b38217e1f3", "fewest_ops": 7, "example": "9 1 1 5 4 8 10", "passes": 100, "layouts": 15226, "checked": true, "own": 7, "pooled": 7}
+{"lang": "dens_12", "cores_file": "b38217e1f3", "fewest_ops": 7, "example": "9 1 1 5 4 8 10", "passes": 100, "layouts": 15382, "checked": true, "own": 7, "pooled": 7}
+{"lang": "dens_16", "cores_file": "b38217e1f3", "fewest_ops": 7, "example": "9 1 4 1 6 8 10", "passes": 100, "layouts": 22648, "checked": true, "own": 7, "pooled": 7}
+{"lang": "dens_2", "cores_file": "b38217e1f3", "fewest_ops": 7, "example": "9 7 1 1 4 8 10", "passes": 100, "layouts": 54022, "checked": true, "own": 7, "pooled": 7}
+{"lang": "dens_20", "cores_file": "b38217e1f3", "fewest_ops": 7, "example": "9 7 1 1 4 8 10", "passes": 100, "layouts": 54094, "checked": true, "own": 7, "pooled": 7}
+{"lang": "dens_24", "cores_file": "b38217e1f3", "fewest_ops": 7, "example": "9 7 1 1 4 8 10", "passes": 100, "layouts": 54139, "checked": true, "own": 7, "pooled": 7}
+{"lang": "dens_3", "cores_file": "b38217e1f3", "fewest_ops": 7, "example": "9 2 3 3 7 10 8", "passes": 100, "layouts": 32951, "checked": true, "own": 7, "pooled": 7}
+{"lang": "dens_4", "cores_file": "b38217e1f3", "fewest_ops": 7, "example": "9 7 1 1 4 8 10", "passes": 100, "layouts": 54040, "checked": true, "own": 7, "pooled": 7}
+{"lang": "dens_5", "cores_file": "b38217e1f3", "fewest_ops": 7, "example": "9 1 1 4 8 10 7", "passes": 100, "layouts": 14489, "checked": true, "own": 7, "pooled": 7}
+{"lang": "dens_6", "cores_file": "b38217e1f3", "fewest_ops": 7, "example": "9 7 1 1 4 8 10", "passes": 100, "layouts": 54004, "checked": true, "own": 7, "pooled": 7}
+{"lang": "dens_8", "cores_file": "b38217e1f3", "fewest_ops": 7, "example": "9 5 3 2 3 7 10", "passes": 100, "layouts": 50725, "checked": true, "own": 7, "pooled": 7}
+{"lang": "head_16_1", "cores_file": "2d54bab96e", "fewest_ops": 5, "example": "8 1 3 10 9", "passes": 94, "layouts": 6331, "checked": true, "own": 5, "pooled": 5}
+{"lang": "head_16_2", "cores_file": "2d54bab96e", "fewest_ops": 5, "example": "8 1 3 10 9", "passes": 94, "layouts": 6166, "checked": true, "own": 5, "pooled": 5}
+{"lang": "head_16_4", "cores_file": "2d54bab96e", "fewest_ops": 5, "example": "6 7 4 2 10", "passes": 100, "layouts": 3373, "checked": true, "own": 5, "pooled": 5}
+{"lang": "head_32_1", "cores_file": "f9648412a9", "fewest_ops": 5, "example": "5 7 2 4 10", "passes": 100, "layouts": 3391, "checked": true, "own": 5, "pooled": 5}
+{"lang": "head_32_2", "cores_file": "f9648412a9", "fewest_ops": 5, "example": "2 6 4 7 10", "passes": 100, "layouts": 859, "checked": true, "own": 5, "pooled": 5}
+{"lang": "head_32_4", "cores_file": "f9648412a9", "fewest_ops": 5, "example": "2 6 4 7 10", "passes": 100, "layouts": 2765, "checked": true, "own": 5, "pooled": 5}
+{"lang": "head_48_1", "cores_file": "e1d4525fdf", "fewest_ops": 5, "example": "8 1 3 10 9", "passes": 96, "layouts": 3224, "checked": true, "own": 5, "pooled": 5}
+{"lang": "head_48_2", "cores_file": "e1d4525fdf", "fewest_ops": 5, "example": "8 1 3 10 9", "passes": 99, "layouts": 5582, "checked": true, "own": 5, "pooled": 5}
+{"lang": "head_48_4", "cores_file": "e1d4525fdf", "fewest_ops": 5, "example": "5 3 1 8 10", "passes": 100, "layouts": 1841, "checked": true, "own": 5, "pooled": 5}
+{"lang": "head_4_1", "cores_file": "bcfaf740b1", "fewest_ops": 7, "example": "9 8 3 2 3 7 10", "passes": 100, "layouts": 9052, "checked": true, "own": 7, "pooled": 7}
+{"lang": "head_4_2", "cores_file": "bcfaf740b1", "fewest_ops": 7, "example": "9 8 3 2 3 7 10", "passes": 100, "layouts": 9064, "checked": true, "own": 8, "pooled": 7}
+{"lang": "head_4_4", "cores_file": "bcfaf740b1", "fewest_ops": 7, "example": "9 8 3 2 3 7 10", "passes": 100, "layouts": 9091, "checked": true, "own": 7, "pooled": 7}
+{"lang": "head_60_1", "cores_file": "7d788ff6e9", "fewest_ops": 5, "example": "9 8 3 1 10", "passes": 99, "layouts": 17486, "checked": true, "own": 5, "pooled": 5}
+{"lang": "head_60_2", "cores_file": "7d788ff6e9", "fewest_ops": 5, "example": "9 1 3 8 10", "passes": 100, "layouts": 7070, "checked": true, "own": 5, "pooled": 5}
+{"lang": "head_60_4", "cores_file": "7d788ff6e9", "fewest_ops": 5, "example": "9 8 3 1 10", "passes": 99, "layouts": 15125, "checked": true, "own": 5, "pooled": 5}
+{"lang": "head_64_1", "cores_file": "984da2df4b", "fewest_ops": 5, "example": "5 7 2 4 10", "passes": 100, "layouts": 527, "checked": true, "own": 5, "pooled": 5}
+{"lang": "head_64_2", "cores_file": "984da2df4b", "fewest_ops": 5, "example": "5 7 2 4 10", "passes": 100, "layouts": 2761, "checked": true, "own": 5, "pooled": 5}
+{"lang": "head_64_4", "cores_file": "984da2df4b", "fewest_ops": 5, "example": "5 7 2 4 10", "passes": 98, "layouts": 962, "checked": true, "own": 5, "pooled": 5}
+{"lang": "head_68_1", "cores_file": "b8c9623a7c", "fewest_ops": 6, "example": "2 9 3 7 1 10", "passes": 73, "layouts": 361, "checked": true, "own": 6, "pooled": 6}
+{"lang": "head_68_2", "cores_file": "b8c9623a7c", "fewest_ops": 6, "example": "2 9 3 7 1 10", "passes": 69, "layouts": 836, "checked": true, "own": 6, "pooled": 6}
+{"lang": "head_68_4", "cores_file": "b8c9623a7c", "fewest_ops": 6, "example": "9 9 4 2 7 10", "passes": 69, "layouts": 3215, "checked": true, "own": 6, "pooled": 6}
+{"lang": "head_96_1", "cores_file": "6a50311610", "fewest_ops": 5, "example": "9 1 3 7 10", "passes": 100, "layouts": 4, "checked": true, "own": 5, "pooled": 5}
+{"lang": "head_96_2", "cores_file": "6a50311610", "fewest_ops": 5, "example": "9 1 3 7 10", "passes": 51, "layouts": 106, "checked": true, "own": 5, "pooled": 5}
+{"lang": "head_96_4", "cores_file": "6a50311610", "fewest_ops": 5, "example": "9 1 3 8 10", "passes": 100, "layouts": 3008, "checked": true, "own": 5, "pooled": 5}
+{"lang": "inv_add_forge", "cores_file": "575aaa3930", "fewest_ops": 8, "example": "13 2 4 9 5 10 25 24", "passes": 61, "layouts": 7, "checked": true, "own": 8, "pooled": 8}
+{"lang": "inv_all_or_nothing", "cores_file": "3d3564bcd7", "fewest_ops": 1, "example": "12", "passes": 52, "layouts": 6197, "checked": true, "own": 1, "pooled": 1}
+{"lang": "inv_anchor", "cores_file": "af680e2611", "fewest_ops": 4, "example": "23 9 19 10", "passes": 98, "layouts": 0, "checked": true, "own": 4, "pooled": 4}
+{"lang": "inv_borrowed_floor", "cores_file": "06bd6b936d", "fewest_ops": 1, "example": "24", "passes": 75, "layouts": 112, "checked": true, "own": 1, "pooled": 1}
+{"lang": "inv_brickwork", "cores_file": "107bf71ae7", "fewest_ops": 7, "example": "21 13 15 21 13 15 21", "passes": 59, "layouts": 6, "checked": true, "own": 7, "pooled": 7}
+{"lang": "inv_compass", "cores_file": "90505007f2", "fewest_ops": 3, "example": "12 11 24", "passes": 100, "layouts": 0, "checked": true, "own": 3, "pooled": 3}
+{"lang": "inv_confetti", "cores_file": "e172d5265a", "fewest_ops": -1, "example": "", "passes": 0, "layouts": 0, "checked": false, "own": -1, "pooled": -1}
+{"lang": "inv_conveyor", "cores_file": "0eb01e958b", "fewest_ops": 8, "example": "21 21 21 21 21 21 21 21", "passes": 100, "layouts": 108503, "checked": true, "own": 12, "pooled": 8}
+{"lang": "inv_crystal", "cores_file": "bae970b75c", "fewest_ops": 1, "example": "21", "passes": 100, "layouts": 12342, "checked": true, "own": 4, "pooled": 1}
+{"lang": "inv_disguise", "cores_file": "6870c4df38", "fewest_ops": 6, "example": "12 9 2 4 7 10", "passes": 100, "layouts": 1, "checked": true, "own": 6, "pooled": 6}
+{"lang": "inv_domino", "cores_file": "0289c1434d", "fewest_ops": 12, "example": "11 11 11 11 11 11 11 11 11 11 11 11", "passes": 0, "layouts": 1003000, "checked": false, "own": 12, "pooled": 12}
+{"lang": "inv_doorstep", "cores_file": "c54825ec3e", "fewest_ops": 3, "example": "11 9 11", "passes": 94, "layouts": 0, "checked": true, "own": 3, "pooled": 3}
+{"lang": "inv_drifter", "cores_file": "aef6efe352", "fewest_ops": 5, "example": "10 11 12 9 11", "passes": 100, "layouts": 11, "checked": true, "own": 5, "pooled": 5}
+{"lang": "inv_fallow", "cores_file": "b688cea157", "fewest_ops": -1, "example": "", "passes": 0, "layouts": 0, "checked": false, "own": -1, "pooled": -1}
+{"lang": "inv_fenced_ladder", "cores_file": "7953003e86", "fewest_ops": 12, "example": "11 11 11 11 11 11 11 11 11 11 11 11", "passes": 100, "layouts": 0, "checked": true, "own": 12, "pooled": 12}
+{"lang": "inv_flood", "cores_file": "9a3b9a6f6d", "fewest_ops": 5, "example": "11 11 11 11 11", "passes": 100, "layouts": 0, "checked": true, "own": 5, "pooled": 5}
+{"lang": "inv_frozen_draft", "cores_file": "7f87e5ce13", "fewest_ops": 3, "example": "9 11 10", "passes": 100, "layouts": 1003000, "checked": true, "own": 2, "pooled": 2}
+{"lang": "inv_half_is_enough", "cores_file": "2491479218", "fewest_ops": 1, "example": "21", "passes": 90, "layouts": 0, "checked": true, "own": 1, "pooled": 1}
+{"lang": "inv_jostled_four", "cores_file": "9a43f32790", "fewest_ops": 4, "example": "12 9 11 10", "passes": 100, "layouts": 0, "checked": true, "own": 4, "pooled": 4}
+{"lang": "inv_ladder", "cores_file": "9a3b9a6f6d", "fewest_ops": 5, "example": "11 11 11 11 11", "passes": 98, "layouts": 3, "checked": true, "own": 5, "pooled": 5}
+{"lang": "inv_locked_ladder", "cores_file": "0e39e7ca27", "fewest_ops": 13, "example": "12 11 11 11 11 11 11 11 11 11 11 11 11", "passes": 80, "layouts": 0, "checked": true, "own": 13, "pooled": 13}
+{"lang": "inv_long_walk", "cores_file": "d1d5b30d74", "fewest_ops": 4, "example": "9 9 11 10", "passes": 100, "layouts": 37, "checked": true, "own": 4, "pooled": 4}
+{"lang": "inv_loose_three", "cores_file": "411daa3b24", "fewest_ops": 3, "example": "9 11 10", "passes": 100, "layouts": 4012000, "checked": true, "own": 3, "pooled": 1}
+{"lang": "inv_many_long", "cores_file": "5b9b275c9b", "fewest_ops": 6, "example": "12 9 2 4 7 10", "passes": 91, "layouts": 1, "checked": true, "own": 6, "pooled": 6}
+{"lang": "inv_mine_pair", "cores_file": "41b5095781", "fewest_ops": 2, "example": "12 21", "passes": 100, "layouts": 0, "checked": true, "own": 2, "pooled": 2}
+{"lang": "inv_mule", "cores_file": "76e65d6cd6", "fewest_ops": 3, "example": "18 24 18", "passes": 100, "layouts": 0, "checked": true, "own": 3, "pooled": 3}
+{"lang": "inv_musical_chairs", "cores_file": "d144d431f0", "fewest_ops": -1, "example": "", "passes": 0, "layouts": 0, "checked": false, "own": -1, "pooled": -1}
+{"lang": "inv_needle", "cores_file": "62c401ef91", "fewest_ops": 1, "example": "21", "passes": 100, "layouts": 0, "checked": true, "own": 1, "pooled": 1}
+{"lang": "inv_noisy_three", "cores_file": "660dae22ca", "fewest_ops": 3, "example": "5 11 10", "passes": 100, "layouts": 51, "checked": true, "own": 3, "pooled": 3}
+{"lang": "inv_one_legged", "cores_file": "6027e9ce48", "fewest_ops": 6, "example": "9 7 2 30 2 10", "passes": 88, "layouts": 198632, "checked": true, "own": 7, "pooled": 6}
+{"lang": "inv_one_long", "cores_file": "aaf4312e14", "fewest_ops": 6, "example": "12 9 2 4 7 10", "passes": 99, "layouts": 1, "checked": true, "own": 6, "pooled": 6}
+{"lang": "inv_one_step_up", "cores_file": "c564a38882", "fewest_ops": 2, "example": "11 11", "passes": 53, "layouts": 1003036, "checked": true, "own": 2, "pooled": 1}
+{"lang": "inv_origami", "cores_file": "f2da55ea33", "fewest_ops": 5, "example": "9 18 4 4 10", "passes": 100, "layouts": 0, "checked": true, "own": 5, "pooled": 5}
+{"lang": "inv_palindrome", "cores_file": "861a11fd7a", "fewest_ops": 1, "example": "9", "passes": 73, "layouts": 1, "checked": true, "own": 1, "pooled": 1}
+{"lang": "inv_rare_key", "cores_file": "999c1fa6ca", "fewest_ops": 4, "example": "12 9 11 10", "passes": 100, "layouts": 0, "checked": true, "own": 4, "pooled": 4}
+{"lang": "inv_salmon", "cores_file": "e051e7ed66", "fewest_ops": 9, "example": "13 9 15 26 15 26 2 4 10", "passes": 100, "layouts": 0, "checked": true, "own": 9, "pooled": 9}
+{"lang": "inv_second_seat", "cores_file": "80e0062f57", "fewest_ops": 3, "example": "9 17 10", "passes": 100, "layouts": 1, "checked": true, "own": 3, "pooled": 3}
+{"lang": "inv_short_ride", "cores_file": "a51235da9b", "fewest_ops": 4, "example": "9 9 11 10", "passes": 100, "layouts": 10, "checked": true, "own": 4, "pooled": 4}
+{"lang": "inv_stairs8", "cores_file": "a7f31ed12f", "fewest_ops": 4, "example": "21 13 15 21", "passes": 83, "layouts": 1003000, "checked": true, "own": 3, "pooled": 3}
+{"lang": "inv_stub", "cores_file": "49d617f45a", "fewest_ops": -1, "example": "", "passes": 0, "layouts": 0, "checked": false, "own": -1, "pooled": -1}
+{"lang": "inv_tight_two", "cores_file": "7712c008e5", "fewest_ops": 2, "example": "11 24", "passes": 100, "layouts": 0, "checked": true, "own": 2, "pooled": 2}
+{"lang": "inv_two_routes", "cores_file": "411daa3b24", "fewest_ops": 1, "example": "9", "passes": 54, "layouts": 1, "checked": true, "own": 1, "pooled": 1}
+{"lang": "inv_two_way_street", "cores_file": "4dfb3aac37", "fewest_ops": 6, "example": "11 11 11 11 11 11", "passes": 95, "layouts": 0, "checked": true, "own": 6, "pooled": 6}
+{"lang": "inv_xor_forge", "cores_file": "2556334ce5", "fewest_ops": 9, "example": "13 9 15 26 15 26 2 4 10", "passes": 100, "layouts": 0, "checked": true, "own": 9, "pooled": 9}
+{"lang": "inv_zebra", "cores_file": "3f09d5cdd8", "fewest_ops": 5, "example": "9 7 13 15 10", "passes": 96, "layouts": 167, "checked": true, "own": 5, "pooled": 5}
+{"lang": "jump_16_1", "cores_file": "67cb5cc4be", "fewest_ops": 6, "example": "15 9 1 3 8 10", "passes": 100, "layouts": 0, "checked": true, "own": 6, "pooled": 6}
+{"lang": "jump_16_2", "cores_file": "67cb5cc4be", "fewest_ops": 6, "example": "15 9 1 3 8 10", "passes": 100, "layouts": 0, "checked": true, "own": 6, "pooled": 6}
+{"lang": "jump_16_4", "cores_file": "67cb5cc4be", "fewest_ops": 6, "example": "15 9 1 3 8 10", "passes": 100, "layouts": 0, "checked": true, "own": 6, "pooled": 6}
+{"lang": "jump_2_1", "cores_file": "fe2576b8e3", "fewest_ops": 6, "example": "9 7 16 2 10 8", "passes": 100, "layouts": 6521, "checked": true, "own": 6, "pooled": 6}
+{"lang": "jump_2_2", "cores_file": "fe2576b8e3", "fewest_ops": 6, "example": "9 8 2 16 7 10", "passes": 100, "layouts": 9000, "checked": true, "own": 6, "pooled": 6}
+{"lang": "jump_2_4", "cores_file": "fe2576b8e3", "fewest_ops": 6, "example": "9 8 2 16 7 10", "passes": 100, "layouts": 9000, "checked": true, "own": 6, "pooled": 6}
+{"lang": "jump_32_1", "cores_file": "44994011ca", "fewest_ops": 6, "example": "15 9 1 3 8 10", "passes": 100, "layouts": 0, "checked": true, "own": 6, "pooled": 6}
+{"lang": "jump_32_2", "cores_file": "44994011ca", "fewest_ops": 6, "example": "15 9 1 3 8 10", "passes": 100, "layouts": 0, "checked": true, "own": 6, "pooled": 6}
+{"lang": "jump_32_4", "cores_file": "44994011ca", "fewest_ops": 6, "example": "15 9 1 3 8 10", "passes": 100, "layouts": 0, "checked": true, "own": 6, "pooled": 6}
+{"lang": "jump_4_1", "cores_file": "4ad5a0286c", "fewest_ops": 6, "example": "9 2 16 7 8 10", "passes": 100, "layouts": 3097, "checked": true, "own": 6, "pooled": 6}
+{"lang": "jump_4_2", "cores_file": "4ad5a0286c", "fewest_ops": 6, "example": "9 2 16 7 8 10", "passes": 100, "layouts": 3202, "checked": true, "own": 6, "pooled": 6}
+{"lang": "jump_4_4", "cores_file": "4ad5a0286c", "fewest_ops": 6, "example": "9 2 16 7 8 10", "passes": 100, "layouts": 3082, "checked": true, "own": 6, "pooled": 6}
+{"lang": "jump_64_1", "cores_file": "f43fe876e6", "fewest_ops": 6, "example": "9 2 7 15 3 10", "passes": 100, "layouts": 7, "checked": true, "own": 6, "pooled": 6}
+{"lang": "jump_64_2", "cores_file": "f43fe876e6", "fewest_ops": 6, "example": "9 2 7 15 3 10", "passes": 96, "layouts": 19, "checked": true, "own": 6, "pooled": 6}
+{"lang": "jump_64_4", "cores_file": "f43fe876e6", "fewest_ops": 6, "example": "9 2 7 15 3 10", "passes": 50, "layouts": 40, "checked": true, "own": 6, "pooled": 6}
+{"lang": "jump_8_1", "cores_file": "c4fdbfef5c", "fewest_ops": 7, "example": "9 7 1 1 4 8 10", "passes": 100, "layouts": 49, "checked": true, "own": 7, "pooled": 7}
+{"lang": "jump_8_2", "cores_file": "c4fdbfef5c", "fewest_ops": 7, "example": "9 7 1 1 4 8 10", "passes": 100, "layouts": 46, "checked": true, "own": 7, "pooled": 7}
+{"lang": "jump_8_4", "cores_file": "c4fdbfef5c", "fewest_ops": 7, "example": "9 7 1 1 4 8 10", "passes": 100, "layouts": 49, "checked": true, "own": 7, "pooled": 7}
+{"lang": "jumpboth_32_1", "cores_file": "747b8f2af2", "fewest_ops": 6, "example": "13 9 1 3 7 10", "passes": 100, "layouts": 3000, "checked": true, "own": 6, "pooled": 6}
+{"lang": "jumpboth_32_2", "cores_file": "747b8f2af2", "fewest_ops": 6, "example": "13 9 1 3 7 10", "passes": 100, "layouts": 3000, "checked": true, "own": 6, "pooled": 6}
+{"lang": "jumpboth_8_1", "cores_file": "a7ddce06e4", "fewest_ops": 7, "example": "9 8 2 3 3 7 10", "passes": 100, "layouts": 6037, "checked": true, "own": 7, "pooled": 7}
+{"lang": "jumpboth_8_2", "cores_file": "a7ddce06e4", "fewest_ops": 7, "example": "9 8 2 3 3 7 10", "passes": 100, "layouts": 6049, "checked": true, "own": 7, "pooled": 7}
+{"lang": "loop_always_1", "cores_file": "24aa0248ec", "fewest_ops": 7, "example": "9 1 1 8 4 10 7", "passes": 100, "layouts": 713, "checked": true, "own": 7, "pooled": 7}
+{"lang": "loop_always_2", "cores_file": "24aa0248ec", "fewest_ops": 7, "example": "9 7 1 1 4 8 10", "passes": 100, "layouts": 27001, "checked": true, "own": 7, "pooled": 7}
+{"lang": "loop_always_4", "cores_file": "24aa0248ec", "fewest_ops": 7, "example": "9 6 3 2 3 7 10", "passes": 100, "layouts": 26455, "checked": true, "own": 7, "pooled": 7}
+{"lang": "loop_always_8", "cores_file": "24aa0248ec", "fewest_ops": 7, "example": "9 1 4 1 8 7 10", "passes": 100, "layouts": 4103, "checked": true, "own": 7, "pooled": 7}
+{"lang": "loop_back3_2", "cores_file": "8f211bb211", "fewest_ops": 7, "example": "1 4 7 24 1 4 8", "passes": 98, "layouts": 1, "checked": true, "own": 7, "pooled": 7}
+{"lang": "loop_back3_4", "cores_file": "8f211bb211", "fewest_ops": 7, "example": "1 4 7 24 1 4 8", "passes": 72, "layouts": 16, "checked": true, "own": 7, "pooled": 7}
+{"lang": "loop_back5_2", "cores_file": "4df0ccb030", "fewest_ops": 6, "example": "7 1 1 4 8 24", "passes": 100, "layouts": 15000, "checked": true, "own": 6, "pooled": 6}
+{"lang": "loop_back5_4", "cores_file": "4df0ccb030", "fewest_ops": 6, "example": "6 1 1 4 8 24", "passes": 100, "layouts": 9003, "checked": true, "own": 6, "pooled": 6}
+{"lang": "loop_back8_2", "cores_file": "1606802e65", "fewest_ops": 6, "example": "7 1 1 4 8 24", "passes": 100, "layouts": 15007, "checked": true, "own": 6, "pooled": 6}
+{"lang": "loop_back8_4", "cores_file": "1606802e65", "fewest_ops": 6, "example": "7 1 1 4 8 24", "passes": 100, "layouts": 15001, "checked": true, "own": 6, "pooled": 6}
+{"lang": "loop_differ_1", "cores_file": "c004c37988", "fewest_ops": 9, "example": "1 4 8 5 9 1 8 4 10", "passes": 100, "layouts": 980, "checked": true, "own": 9, "pooled": 9}
+{"lang": "loop_differ_2", "cores_file": "c004c37988", "fewest_ops": 9, "example": "1 4 8 5 9 1 8 4 10", "passes": 100, "layouts": 320, "checked": true, "own": 9, "pooled": 9}
+{"lang": "loop_differ_4", "cores_file": "c004c37988", "fewest_ops": 9, "example": "1 4 8 5 9 1 8 4 10", "passes": 100, "layouts": 127, "checked": true, "own": 9, "pooled": 9}
+{"lang": "loop_differ_8", "cores_file": "c004c37988", "fewest_ops": 9, "example": "1 4 8 5 9 1 8 4 10", "passes": 53, "layouts": 71, "checked": true, "own": 9, "pooled": 9}
+{"lang": "loop_h1_1", "cores_file": "4693b78f07", "fewest_ops": 7, "example": "9 7 1 1 4 8 10", "passes": 100, "layouts": 18076, "checked": true, "own": 7, "pooled": 7}
+{"lang": "loop_h1_2", "cores_file": "4693b78f07", "fewest_ops": 7, "example": "9 3 3 2 7 10 8", "passes": 100, "layouts": 13982, "checked": true, "own": 7, "pooled": 7}
+{"lang": "loop_h1_4", "cores_file": "4693b78f07", "fewest_ops": 7, "example": "9 7 1 1 4 8 10", "passes": 100, "layouts": 18007, "checked": true, "own": 7, "pooled": 7}
+{"lang": "loop_h1_8", "cores_file": "4693b78f07", "fewest_ops": 7, "example": "9 1 1 4 8 10 7", "passes": 100, "layouts": 3401, "checked": true, "own": 7, "pooled": 7}
+{"lang": "loop_head_1", "cores_file": "b46e18a7eb", "fewest_ops": 8, "example": "1 4 8 9 1 4 8 10", "passes": 97, "layouts": 188, "checked": true, "own": 8, "pooled": 8}
+{"lang": "loop_head_2", "cores_file": "b46e18a7eb", "fewest_ops": 8, "example": "1 4 8 9 1 4 8 10", "passes": 51, "layouts": 7, "checked": true, "own": 8, "pooled": 8}
+{"lang": "loop_head_4", "cores_file": "b46e18a7eb", "fewest_ops": 8, "example": "1 4 8 9 1 4 8 10", "passes": 68, "layouts": 1, "checked": true, "own": 8, "pooled": 8}
+{"lang": "loop_head_8", "cores_file": "b46e18a7eb", "fewest_ops": 8, "example": "1 4 8 9 1 4 8 10", "passes": 63, "layouts": 4, "checked": true, "own": 8, "pooled": 8}
+{"lang": "mix_00", "cores_file": "dfa018c0c7", "fewest_ops": 8, "example": "3 9 2 2 17 10 17 9", "passes": 100, "layouts": 87, "checked": true, "own": 8, "pooled": 8}
+{"lang": "mix_01", "cores_file": "9fc1ce7979", "fewest_ops": 3, "example": "5 11 10", "passes": 97, "layouts": 47, "checked": true, "own": 3, "pooled": 3}
+{"lang": "mix_02", "cores_file": "f848ddc3d1", "fewest_ops": 3, "example": "18 24 18", "passes": 100, "layouts": 3001, "checked": true, "own": 3, "pooled": 3}
+{"lang": "mix_03", "cores_file": "0e9dd7e8bb", "fewest_ops": 5, "example": "27 9 4 7 2", "passes": 100, "layouts": 16588, "checked": true, "own": 6, "pooled": 5}
+{"lang": "mix_04", "cores_file": "be21c8c81c", "fewest_ops": 3, "example": "9 19 10", "passes": 69, "layouts": 1493, "checked": true, "own": 3, "pooled": 3}
+{"lang": "mix_05", "cores_file": "10dff409a5", "fewest_ops": 4, "example": "4 2 21 24", "passes": 94, "layouts": 13, "checked": true, "own": 4, "pooled": 4}
+{"lang": "mix_06", "cores_file": "b241e7d889", "fewest_ops": 4, "example": "30 9 17 10", "passes": 76, "layouts": 182, "checked": true, "own": 4, "pooled": 4}
+{"lang": "mix_07", "cores_file": "b0dae22bc4", "fewest_ops": 2, "example": "17 24", "passes": 73, "layouts": 20, "checked": true, "own": 2, "pooled": 2}
+{"lang": "mix_08", "cores_file": "db3fabb3af", "fewest_ops": -1, "example": "", "passes": 0, "layouts": 0, "checked": false, "own": -1, "pooled": -1}
+{"lang": "mix_09", "cores_file": "d4fbc0e24b", "fewest_ops": 3, "example": "9 11 10", "passes": 67, "layouts": 72, "checked": true, "own": 3, "pooled": 3}
+{"lang": "mix_10", "cores_file": "bc54e7bca6", "fewest_ops": 5, "example": "9 1 18 1 10", "passes": 59, "layouts": 2702, "checked": true, "own": 5, "pooled": 5}
+{"lang": "mix_11", "cores_file": "e370c428e4", "fewest_ops": 6, "example": "11 1 1 1 8 24", "passes": 100, "layouts": 103, "checked": true, "own": 6, "pooled": 6}
+{"lang": "mix_12", "cores_file": "83539a3888", "fewest_ops": -1, "example": "", "passes": 0, "layouts": 0, "checked": false, "own": -1, "pooled": -1}
+{"lang": "mix_13", "cores_file": "4a2ba356fb", "fewest_ops": 3, "example": "9 11 10", "passes": 100, "layouts": 0, "checked": true, "own": 3, "pooled": 3}
+{"lang": "mix_14", "cores_file": "05880b39f0", "fewest_ops": 3, "example": "18 24 18", "passes": 100, "layouts": 1, "checked": true, "own": 3, "pooled": 3}
+{"lang": "mix_15", "cores_file": "86e0363478", "fewest_ops": -1, "example": "", "passes": 0, "layouts": 0, "checked": false, "own": -1, "pooled": -1}
+{"lang": "mix_16", "cores_file": "c1b6aa512c", "fewest_ops": 5, "example": "13 15 9 17 10", "passes": 100, "layouts": 6000, "checked": true, "own": 5, "pooled": 5}
+{"lang": "mix_17", "cores_file": "8be3cb2fbb", "fewest_ops": 6, "example": "23 19 9 19 10 24", "passes": 0, "layouts": 1003000, "checked": false, "own": 6, "pooled": 6}
+{"lang": "mix_18", "cores_file": "c679e4ef98", "fewest_ops": 7, "example": "1 23 3 3 9 17 10", "passes": 53, "layouts": 42136, "checked": true, "own": 8, "pooled": 7}
+{"lang": "mix_19", "cores_file": "3033b97590", "fewest_ops": 3, "example": "7 19 24", "passes": 100, "layouts": 1, "checked": true, "own": 3, "pooled": 3}
+{"lang": "mix_20", "cores_file": "fbbcab590f", "fewest_ops": 2, "example": "17 24", "passes": 100, "layouts": 4, "checked": true, "own": 2, "pooled": 2}
+{"lang": "mix_21", "cores_file": "32057c8a23", "fewest_ops": 4, "example": "23 9 19 10", "passes": 75, "layouts": 3, "checked": true, "own": 4, "pooled": 4}
+{"lang": "mix_22", "cores_file": "17d1459d50", "fewest_ops": 6, "example": "13 9 1 3 21 10", "passes": 100, "layouts": 1, "checked": true, "own": 6, "pooled": 6}
+{"lang": "mix_23", "cores_file": "add93ff325", "fewest_ops": -1, "example": "", "passes": 0, "layouts": 0, "checked": false, "own": -1, "pooled": -1}
+{"lang": "mix_24", "cores_file": "33deb4947b", "fewest_ops": 4, "example": "16 9 11 10", "passes": 100, "layouts": 3000, "checked": true, "own": 4, "pooled": 4}
+{"lang": "mix_25", "cores_file": "114b1dd1ab", "fewest_ops": -1, "example": "", "passes": 0, "layouts": 0, "checked": false, "own": -1, "pooled": -1}
+{"lang": "mix_26", "cores_file": "f549bbc964", "fewest_ops": 5, "example": "9 18 4 4 10", "passes": 100, "layouts": 0, "checked": true, "own": 5, "pooled": 5}
+{"lang": "mix_27", "cores_file": "33dda084dc", "fewest_ops": 4, "example": "2 4 21 24", "passes": 100, "layouts": 10, "checked": true, "own": 4, "pooled": 4}
+{"lang": "mix_28", "cores_file": "893ee91236", "fewest_ops": 3, "example": "18 24 18", "passes": 100, "layouts": 4, "checked": true, "own": 3, "pooled": 3}
+{"lang": "mix_29", "cores_file": "0cb4cf963d", "fewest_ops": 4, "example": "30 9 17 10", "passes": 71, "layouts": 47, "checked": true, "own": 4, "pooled": 4}
+{"lang": "mix_30", "cores_file": "996035f543", "fewest_ops": 7, "example": "2 2 17 24 2 17 2", "passes": 100, "layouts": 1, "checked": true, "own": 7, "pooled": 7}
+{"lang": "mix_31", "cores_file": "53a9a6a46a", "fewest_ops": 3, "example": "9 19 10", "passes": 92, "layouts": 16, "checked": true, "own": 3, "pooled": 3}
+{"lang": "mix_32", "cores_file": "8db9f471eb", "fewest_ops": 5, "example": "9 4 18 4 10", "passes": 100, "layouts": 6, "checked": true, "own": 5, "pooled": 5}
+{"lang": "mix_33", "cores_file": "cbda6b9efd", "fewest_ops": 4, "example": "10 11 9 11", "passes": 100, "layouts": 0, "checked": true, "own": 4, "pooled": 4}
+{"lang": "mix_34", "cores_file": "cd05161a64", "fewest_ops": 5, "example": "6 18 10 18 9", "passes": 100, "layouts": 1394, "checked": true, "own": 5, "pooled": 5}
+{"lang": "mix_35", "cores_file": "04d2c5028b", "fewest_ops": 5, "example": "29 12 9 17 10", "passes": 85, "layouts": 10, "checked": true, "own": 5, "pooled": 5}
+{"lang": "mix_36", "cores_file": "d86cd9913c", "fewest_ops": 4, "example": "9 8 11 10", "passes": 99, "layouts": 109, "checked": true, "own": 4, "pooled": 4}
+{"lang": "mix_37", "cores_file": "6cd03bbeca", "fewest_ops": -1, "example": "", "passes": 0, "layouts": 0, "checked": false, "own": -1, "pooled": -1}
+{"lang": "mix_38", "cores_file": "d08c1c2e6b", "fewest_ops": 3, "example": "18 24 18", "passes": 100, "layouts": 1, "checked": true, "own": 3, "pooled": 3}
+{"lang": "mix_39", "cores_file": "20e7104114", "fewest_ops": -1, "example": "", "passes": 0, "layouts": 0, "checked": false, "own": -1, "pooled": -1}
+{"lang": "set_bothip_1", "cores_file": "df2dc3ef9b", "fewest_ops": 6, "example": "22 9 4 7 2 10", "passes": 96, "layouts": 0, "checked": true, "own": 6, "pooled": 6}
+{"lang": "set_bothip_2", "cores_file": "df2dc3ef9b", "fewest_ops": 6, "example": "22 9 4 7 2 10", "passes": 70, "layouts": 9, "checked": true, "own": 7, "pooled": 6}
+{"lang": "set_bothip_4", "cores_file": "df2dc3ef9b", "fewest_ops": 7, "example": "9 7 4 1 1 8 10", "passes": 100, "layouts": 5021052, "checked": true, "own": 7, "pooled": 6}
+{"lang": "set_exchange_1", "cores_file": "276e2be04b", "fewest_ops": 7, "example": "6 7 1 1 4 8 10", "passes": 100, "layouts": 2278, "checked": true, "own": 9, "pooled": 7}
+{"lang": "set_exchange_2", "cores_file": "276e2be04b", "fewest_ops": 7, "example": "9 7 1 1 4 8 10", "passes": 100, "layouts": 15019, "checked": true, "own": 7, "pooled": 7}
+{"lang": "set_exchange_4", "cores_file": "276e2be04b", "fewest_ops": 7, "example": "6 7 1 1 4 8 10", "passes": 100, "layouts": 2404, "checked": true, "own": 7, "pooled": 7}
+{"lang": "set_h0ip_1", "cores_file": "84ddffa80d", "fewest_ops": 6, "example": "22 9 1 3 8 10", "passes": 56, "layouts": 20, "checked": true, "own": 6, "pooled": 6}
+{"lang": "set_h0ip_2", "cores_file": "84ddffa80d", "fewest_ops": 6, "example": "22 9 1 3 8 10", "passes": 63, "layouts": 22, "checked": true, "own": 6, "pooled": 6}
+{"lang": "set_h0ip_4", "cores_file": "84ddffa80d", "fewest_ops": 6, "example": "22 9 4 7 2 10", "passes": 54, "layouts": 6021, "checked": true, "own": 7, "pooled": 6}
+{"lang": "set_h1ip_1", "cores_file": "8b760a1dc0", "fewest_ops": 6, "example": "23 9 1 3 7 10", "passes": 59, "layouts": 17, "checked": true, "own": 6, "pooled": 6}
+{"lang": "set_h1ip_2", "cores_file": "8b760a1dc0", "fewest_ops": 6, "example": "23 9 1 3 7 10", "passes": 84, "layouts": 311, "checked": true, "own": 6, "pooled": 6}
+{"lang": "set_h1ip_4", "cores_file": "8b760a1dc0", "fewest_ops": 6, "example": "23 9 2 8 4 10", "passes": 62, "layouts": 3018, "checked": true, "own": 7, "pooled": 6}
+{"lang": "set_reset64_1", "cores_file": "0108282f09", "fewest_ops": 5, "example": "1 3 7 10 9", "passes": 99, "layouts": 74, "checked": true, "own": 5, "pooled": 5}
+{"lang": "set_reset64_2", "cores_file": "0108282f09", "fewest_ops": 5, "example": "1 3 7 10 9", "passes": 71, "layouts": 77, "checked": true, "own": 5, "pooled": 5}
+{"lang": "set_reset64_4", "cores_file": "0108282f09", "fewest_ops": 5, "example": "9 1 3 7 10", "passes": 58, "layouts": 3001, "checked": true, "own": 5, "pooled": 5}
+{"lang": "set_reset_1", "cores_file": "ad1770ef78", "fewest_ops": 7, "example": "9 2 3 8 10 28 10", "passes": 100, "layouts": 6424, "checked": true, "own": 7, "pooled": 7}
+{"lang": "set_reset_2", "cores_file": "ad1770ef78", "fewest_ops": 7, "example": "9 2 3 8 10 28 10", "passes": 98, "layouts": 6604, "checked": true, "own": 7, "pooled": 7}
+{"lang": "set_reset_4", "cores_file": "ad1770ef78", "fewest_ops": 7, "example": "9 1 4 1 8 10 7", "passes": 100, "layouts": 3296, "checked": true, "own": 7, "pooled": 7}
+{"lang": "skew_arith_16", "cores_file": "b38217e1f3", "fewest_ops": 7, "example": "9 7 1 1 4 8 10", "passes": 100, "layouts": 54016, "checked": true, "own": 7, "pooled": 7}
+{"lang": "skew_arith_32", "cores_file": "b38217e1f3", "fewest_ops": 7, "example": "9 7 1 1 4 8 10", "passes": 100, "layouts": 54064, "checked": true, "own": 7, "pooled": 7}
+{"lang": "skew_arith_4", "cores_file": "b38217e1f3", "fewest_ops": 7, "example": "9 7 1 1 4 8 10", "passes": 100, "layouts": 54010, "checked": true, "own": 7, "pooled": 7}
+{"lang": "skew_arith_8", "cores_file": "b38217e1f3", "fewest_ops": 7, "example": "9 2 3 3 7 8 10", "passes": 93, "layouts": 28838, "checked": true, "own": 7, "pooled": 7}
+{"lang": "skew_copy_16", "cores_file": "b38217e1f3", "fewest_ops": 7, "example": "9 1 1 5 4 8 10", "passes": 100, "layouts": 15043, "checked": true, "own": 7, "pooled": 7}
+{"lang": "skew_copy_32", "cores_file": "b38217e1f3", "fewest_ops": 7, "example": "9 1 1 5 4 8 10", "passes": 100, "layouts": 15121, "checked": true, "own": 7, "pooled": 7}
+{"lang": "skew_copy_4", "cores_file": "b38217e1f3", "fewest_ops": 7, "example": "9 1 1 8 4 10 7", "passes": 100, "layouts": 20873, "checked": true, "own": 7, "pooled": 7}
+{"lang": "skew_copy_8", "cores_file": "b38217e1f3", "fewest_ops": 7, "example": "9 1 1 5 4 8 10", "passes": 100, "layouts": 15025, "checked": true, "own": 7, "pooled": 7}
+{"lang": "skew_heads_16", "cores_file": "b38217e1f3", "fewest_ops": 7, "example": "9 7 1 1 4 8 10", "passes": 95, "layouts": 54013, "checked": true, "own": 7, "pooled": 7}
+{"lang": "skew_heads_32", "cores_file": "b38217e1f3", "fewest_ops": 7, "example": "9 7 1 1 4 8 10", "passes": 100, "layouts": 54025, "checked": true, "own": 7, "pooled": 7}
+{"lang": "skew_heads_4", "cores_file": "b38217e1f3", "fewest_ops": 7, "example": "9 2 3 3 7 10 8", "passes": 100, "layouts": 30236, "checked": true, "own": 7, "pooled": 7}
+{"lang": "skew_heads_8", "cores_file": "b38217e1f3", "fewest_ops": 7, "example": "9 7 1 1 4 8 10", "passes": 100, "layouts": 54001, "checked": true, "own": 7, "pooled": 7}
+{"lang": "skew_loop_16", "cores_file": "b38217e1f3", "fewest_ops": 7, "example": "1 4 8 9 1 8 4", "passes": 77, "layouts": 17, "checked": true, "own": 7, "pooled": 7}
+{"lang": "skew_loop_32", "cores_file": "b38217e1f3", "fewest_ops": 7, "example": "1 4 8 9 1 8 4", "passes": 50, "layouts": 17, "checked": true, "own": 7, "pooled": 7}
+{"lang": "skew_loop_4", "cores_file": "b38217e1f3", "fewest_ops": 7, "example": "9 1 1 4 8 10 7", "passes": 100, "layouts": 13748, "checked": true, "own": 7, "pooled": 7}
+{"lang": "skew_loop_8", "cores_file": "b38217e1f3", "fewest_ops": 7, "example": "1 4 8 9 1 8 4", "passes": 64, "layouts": 193, "checked": true, "own": 7, "pooled": 7}
