@@ -1,0 +1,9 @@
+{"lang": "set_reset64_4", "cores_file": "0108282f09", "tried_to": 4, "fewest_ops": -1, "example": "", "short_cores": [], "layouts": 12643224}
+{"lang": "inv_domino", "cores_file": "0289c1434d", "tried_to": 5, "fewest_ops": -1, "example": "", "short_cores": [], "layouts": 500000}
+{"lang": "mix_35", "cores_file": "04d2c5028b", "tried_to": 4, "fewest_ops": -1, "example": "", "short_cores": [], "layouts": 13547226}
+{"lang": "mix_14", "cores_file": "05880b39f0", "tried_to": 2, "fewest_ops": -1, "example": "", "short_cores": [], "layouts": 5010708}
+{"lang": "copy_swap_4", "cores_file": "08a2b17854", "tried_to": 5, "fewest_ops": -1, "example": "", "short_cores": [], "layouts": 12974738}
+{"lang": "mix_29", "cores_file": "0cb4cf963d", "tried_to": 3, "fewest_ops": -1, "example": "", "short_cores": [], "layouts": 11758497}
+{"lang": "inv_locked_ladder", "cores_file": "0e39e7ca27", "tried_to": 5, "fewest_ops": -1, "example": "", "short_cores": [], "layouts": 5700000}
+{"lang": "mix_03", "cores_file": "0e9dd7e8bb", "tried_to": 4, "fewest_ops": -1, "example": "", "short_cores": [], "layouts": 17288535}
+{"lang": "inv_conveyor", "cores_file": "0eb01e958b", "tried_to": 5, "fewest_ops": -1, "example": "", "short_cores": [], "layouts": 500000}
