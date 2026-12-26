@@ -1,4 +1,5 @@
-# Families held out until the prereg tag exists. Chosen 26 December 2026, before any of the 244 languages was scored or run in a soup:
+# Families held out until the prereg tag exists. Chosen 26 December 2026, before any of the 244 languages was run in a soup
+# (about a dozen had been scored while testing tools/odds.c, held-out ones among them; scoring runs no soup):
 # the four families with no close relative among the 14 pilot languages (whose soups had already been seen).
 skew
 head_set
