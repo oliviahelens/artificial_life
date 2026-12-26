@@ -8,6 +8,9 @@ def load(path): return [json.loads(l) for l in open(path)]
 def when(run):
     """Takeover epoch, or -1. One in the last 256 epochs was never seen to last (takeover_held 0), so it is not counted."""
     return run['takeover_epoch'] if run.get('takeover_held', 1) else -1
+def scored(r):
+    """False if this run found no copier. The marker is exactly -1; a sure thing can come out as -0.01. fewest_ops can be known even so, from another run."""
+    return r['bits'] > -.9
 def merge(rows, h1=()):
     """One row per language from several scoring seeds: chances are averaged (so bits comes from the mean chance).
     fewest_ops does not depend on op density, so it is the smallest found in any language with the same ops and header (same cores_file), h1 rows included."""
@@ -18,7 +21,7 @@ def merge(rows, h1=()):
     for r in rows: by[r['lang']].append(r)
     out = {}
     for l, v in by.items():
-        x = dict(v[0]); p = [min(1, 2**-r['bits']) if r['fewest_ops'] > 0 else 0 for r in v]; m = sum(p)/len(p)
+        x = dict(v[0]); p = [min(1, 2**-r['bits']) if scored(r) else 0 for r in v]; m = sum(p)/len(p)
         x['bits'] = -math.log2(m) if m else 99; x['fewest_ops'] = few[x.get('cores_file', l)]      # 99: no copier known
         for k in ('part8', 'part16', 'part32', 'clear1', 'clear2', 'change1', 'moved8', 'litter', 'settle', 'robust', 'half'):
             if k in x: x[k] = sum(r[k] for r in v)/len(v)

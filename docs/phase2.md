@@ -6,24 +6,24 @@
 
 | Requirement | Result |
 |---|---|
-| H1 and H2 disagree on at least 60 language pairs | **Pass.** 3,549 of 26,335 pairs: one language has the shorter copier, the other the likelier one, by more than 1 bit and 2 standard errors. 323 of these are inside one family. |
-| ...with room for error in the scores | **Pass.** 1,558 pairs are left if the gap must be 6 bits (64 times likelier), 1,036 at 8 bits. |
-| ...where it matters | 1,400 pairs between two training languages, 660 between two held-out ones. |
+| H1 and H2 disagree on at least 60 language pairs | **Pass.** 3,646 of 26,335 pairs: one language has the shorter copier, the other the likelier one, by more than 1 bit and 2 standard errors. 338 of these are inside one family. |
+| ...with room for error in the scores | **Pass.** 1,555 pairs are left if the gap must be 6 bits (64 times likelier), 1,044 at 8 bits. |
+| ...where it matters | 1,445 pairs between two training languages, 671 between two held-out ones. |
 
-No soup has been run on any held-out language. Six training languages match ones already run in Phases 0 and 1 (dens_1, dens_2, dens_4, head_64_1, loop_always_1, copy_01_1 are bff, dense2, dense4, half_start, always_loop, one_copy). Numbers are from two scoring seeds per language.
+No soup has been run on any held-out language. Six training languages match ones already run in Phases 0 and 1 (dens_1, dens_2, dens_4, head_64_1, loop_always_1, copy_01_1 are bff, dense2, dense4, half_start, always_loop, one_copy). Numbers are from two scoring seeds per language, plus two more for the 54 whose first two scores differed by over 1 bit.
 
 ## The languages
 
 244 languages in 10 families. Six are for training (125 languages): density, head start, copy style, loop rule, arithmetic, jump. Four are held out (119): skewed density, head sets, random mixtures, and 45 invented freely by agents.
 
 - **No known copier: 14** (three swap-only languages, four invented, seven mixtures). For swap-only this is expected, since swapping never adds a copy. For the others it means none was found.
-- **Improbability runs from 0 to 68 bits, but not evenly:** 129 of 230 languages sit between 16 and 28 bits. PLAN.md asked for an even spread.
-- **3,313 pairs have equally short copiers but differ by more than 3 bits.** These are the cleanest test of H2.
+- **Improbability runs from 0 to 69 bits, but not evenly:** 127 of 230 languages sit between 16 and 28 bits. PLAN.md asked for an even spread.
+- **3,293 pairs have equally short copiers but differ by more than 3 bits.** These are the cleanest test of H2.
 - **H1 and H2 are still related:** rank correlation 0.68 overall, 0.42 in the training families, 0.79 in the held-out ones. The held-out test therefore has less power to separate them than the training one.
 
 ## How the scores are made
 
-- **H1, fewest ops:** exhaustive search for short copiers, then a random search for still shorter ones, pooled over languages that differ only in op density. It is an upper bound: the search missed at least two shorter copiers that turned up later.
+- **H1, fewest ops:** exhaustive search for short copiers, then a random search for still shorter ones, pooled over languages that differ only in op density. It is an upper bound: later searches found shorter copiers than the first one for at least 4 of 128 op sets.
 - **H2, bits:** −log2 of the chance that a random program copies itself. Two methods are combined: planting known copiers in random programs, and growing copiers in stages from random ones. A copier must pass the copy test, then again in 2 of 3 repeats.
 
 **Check against plain random drawing**, for languages common enough to test that way (hits in brackets):
@@ -32,17 +32,17 @@ No soup has been run on any held-out language. Six training languages match ones
 |---|---|---|
 | dens_24 | 18.2 | 18.1 (91) |
 | dens_8 | 18.4 | 18.5 (115) |
-| mix_05 | 20.3 | 20.6 (66) |
+| mix_05 | 20.6 | 20.6 (66) |
 | dens_4 | 20.8 | 20.7 (14) |
 | dens_3 | 22.7 | 22.0 (18) |
 
-**Repeatability**, two seeds: median difference 0.1 bits below 16 bits, 0.4 at 16-24, 0.8 at 24-32, 1.4 at 32-40. The worst cases are 3-6 bits, and 11 for inv_conveyor. The error each run claims for itself is too small, so I use the spread between seeds.
+**Repeatability**, first two seeds: median difference 0.1 bits below 16 bits, 0.4 at 16-24, 0.8 at 24-32, 1.4 at 32-40. The worst cases are 3-6 bits, and 11 for inv_conveyor. The error each run claims for itself is too small, so I use the spread between seeds.
 
 ## What went wrong
 
 - **The first estimator was wrong and its scores were thrown away.** It put dens_3 at 27.4 bits when plain drawing gives 22, because it missed messy copiers. I stopped it at 103 of 488 scores and rebuilt it.
 - **Some scraps passed the copy test by luck**, about 1 time in 50, and were common enough to swamp the count. Hence the repeats.
-- **An estimate just above certainty was read as "no copier"** (one language). Fixed.
+- **An estimate just above certainty was read as "no copier"** (one language), and my first fix then read some failed runs as certainty. Both are fixed and tested; no reported figure was affected.
 
 ## Limits
 
