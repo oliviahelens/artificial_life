@@ -12,6 +12,10 @@ rng = random.Random(3); q = {f'l{i}': rng.random() for i in range(40)}
 t = {l: [(e if (e := 2**rng.gauss(20*x, 2)) < 16000 else -1) for _ in range(10)] for l, x in q.items()}; L, W = pair_table(t, None)
 b = boot({'noise': {l: rng.random() for l in L}, 'true': q}, L, W, n=300)
 assert .4 < b['noise'][0] < .6 and b['true'][0] > .9 and b['true'][4] > .2, b
+# five copies of every language add nothing new: drawing the copies together must give a much wider interval than pretending they are independent
+L5 = [f'{l}_{i}' for l in list(q)[:12] for i in range(5)]; t5 = {l: t[l.rsplit('_', 1)[0]] for l in L5}; o = lambda l: l.rsplit('_', 1)[0]; A, B = pair_table(t5, None); z = {l: rng.random() for l in q}
+sc = {'noise': {l: z[o(l)] for l in A}, 'true': {l: q[o(l)] for l in A}}; one, two = boot(sc, A, B, n=200), boot(sc, A, B, n=200, group={l: o(l) for l in A})
+assert two['noise'][2]-two['noise'][1] > 1.4*(one['noise'][2]-one['noise'][1]) and one['noise'][0] == two['noise'][0], (one, two)
 m = merge([{'lang': 'x', 'bits': 10, 'fewest_ops': 5, 'part8': .1}, {'lang': 'x', 'bits': 12, 'fewest_ops': 4, 'part8': .3}, {'lang': 'y', 'bits': -1, 'fewest_ops': -1, 'part8': 0}])
 assert abs(2**-m['x']['bits'] - (2**-10+2**-12)/2) < 1e-9 and m['x']['fewest_ops'] == 4 and m['y']['bits'] == m['y']['fewest_ops'] == 99
 m = merge([{'lang': l, 'bits': 9, 'fewest_ops': o, 'cores_file': 'k'} for l, o in (('a', 7), ('b', -1))], [{'lang': 'a', 'fewest_ops': 6, 'cores_file': 'k'}])

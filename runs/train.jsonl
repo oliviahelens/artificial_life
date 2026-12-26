@@ -1,0 +1,1 @@
+{"lang": "families/head_64_2", "lang_sha": "2e21a68ac97b", "seed": 2, "epochs": 16000, "log2n": 14, "engine": "939bce3d93f9", "takeover_epoch": 24, "takeover_held": 1, "ignited_epoch": 40, "appeared_epoch": 32, "entropy_epoch": 32, "last_epoch": 288, "entropy": 4.6471, "copy_share": 0.992, "copy_share0": 0.0, "passed_on": 0.9998, "steps": 2104163257, "sec": 21.7}

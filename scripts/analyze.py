@@ -41,12 +41,16 @@ def concordance(score, L, W, weight=None):
             d = score[b]-score[a]; x, y = W[a, b], W[b, a]
             good += w*((x if d > 0 else y) if d else (x+y)/2); tot += w*(x+y)
     return good/tot if tot else float('nan')
-def boot(scores, L, W, n=2000, seed=1):
-    """Concordance of every score, and of its lead over the first one, with intervals from the same resamples."""
-    rng = random.Random(seed); names = list(scores); draws = []
+def boot(scores, L, W, n=2000, seed=1, group=None):
+    """Concordance of every score, and of its lead over the first one, with intervals from the same resamples.
+    group: language -> label; languages with the same label are then drawn together (for languages that share their ops and header)."""
+    rng = random.Random(seed); names = list(scores); draws = []; G = defaultdict(list)
+    for l in L: G[group[l] if group else l].append(l)
+    G = list(G.values())
     for _ in range(n):
         w = defaultdict(int)
-        for l in rng.choices(L, k=len(L)): w[l] += 1
+        for g in rng.choices(G, k=len(G)):
+            for l in g: w[l] += 1
         draws.append([concordance(scores[k], L, W, w) for k in names])
     q = lambda v: (sorted(v)[int(.025*n)], sorted(v)[int(.975*n)]); out = {}
     for i, k in enumerate(names):
@@ -62,4 +66,7 @@ if __name__ == '__main__':
         l = r['lang'].split('/')[-1]
         if l in S and (not a.families or S[l]['family'] in a.families): times[l].append(when(r))
     L, W = pair_table(times, None); print(len(L), 'languages,', sum(map(len, times.values())), 'runs,', sum(t > 0 for v in times.values() for t in v), 'takeovers')
-    for k, v in boot({k: {l: f(S[l]) for l in L} for k, f in SCORES.items()}, L, W).items(): print(f'{k:16} C {v[0]:.3f} ({v[1]:.3f}-{v[2]:.3f})   lead over H1 {v[3]:+.3f} ({v[4]:+.3f} to {v[5]:+.3f})')
+    V = {k: {l: f(S[l]) for l in L} for k, f in SCORES.items()}; twin = {l: S[l]['cores_file'] for l in L}
+    for title, g in (('resampling languages', None), (f'resampling groups of languages with the same ops and header ({len(set(twin.values()))} groups)', twin)):
+      print(title)
+      for k, v in boot(V, L, W, group=g).items(): print(f'{k:16} C {v[0]:.3f} ({v[1]:.3f}-{v[2]:.3f})   lead over H1 {v[3]:+.3f} ({v[4]:+.3f} to {v[5]:+.3f})')
