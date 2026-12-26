@@ -1,0 +1,2 @@
+6 0
+# BACK DEC H0B H0D H0I H0IP H1D H1I H1Z NOT SWAP h1=64 J=16 L=6 | searched all to 6 ops: 0 cores; op-rich mixes: +0; edits: +0; 35 s

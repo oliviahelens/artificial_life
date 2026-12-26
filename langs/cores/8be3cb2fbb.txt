@@ -1,0 +1,2 @@
+7 0
+# BACK CP10 CP10A H1B H1D H1I H1IP LB RB h1=64 rule=0 J=4 L=10 | searched all to 7 ops: 0 cores; op-rich mixes: +0; edits: +0; 72 s

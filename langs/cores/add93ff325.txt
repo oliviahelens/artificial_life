@@ -1,0 +1,2 @@
+8 0
+# BACK CP10 H0I H1D H1F INC XOR h1=16 J=2 L=10 | searched all to 8 ops: 0 cores; op-rich mixes: +0; edits: +0; 263 s

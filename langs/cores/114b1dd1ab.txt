@@ -1,0 +1,2 @@
+7 0
+# H0I H1D H1I H1Z LB RB SWAP XCH h1=0 rule=0 | searched all to 7 ops: 0 cores; op-rich mixes: +0; edits: +0; 37 s

@@ -1,0 +1,2 @@
+7 0
+# ADD BACK BLOCK H1D H1I HALFJ INC LB RB h1=16 rule=2 B=4 L=3 | searched all to 7 ops: 0 cores; op-rich mixes: +0; edits: +0; 85 s

@@ -1,0 +1,5 @@
+14 3
+2 12 21
+6 12 12 12 12 12 21
+4 12 12 12 21
+# BLOCK HALFJ RB h1=0 rule=1 B=64 | searched all to 14 ops: 1 cores; op-rich mixes: +2; edits: +0; 2 s

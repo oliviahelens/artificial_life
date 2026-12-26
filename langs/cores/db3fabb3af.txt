@@ -1,0 +1,2 @@
+7 0
+# H0D H0I H1B H1I LB NOT RB SWAP XCH h1=96 rule=3 J=32 | searched all to 7 ops: 0 cores; op-rich mixes: +0; edits: +0; 66 s
