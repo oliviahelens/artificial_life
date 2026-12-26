@@ -8,7 +8,7 @@ Can we tell from an instruction set alone how soon self-copying programs will ta
 
 | Score | What it measures | How it is computed |
 |---|---|---|
-| **H1, length** | Fewest working instructions in any program that copies itself | Exhaustive then random search, pooled over languages that share instructions and head start |
+| **H1, length** | Fewest working instructions in any program that copies itself | Exhaustive then random search (`scripts/h1.py`), no soup |
 | **H2, improbability** | −log2 of the chance that a random program copies itself | `tools/odds.c`, no soup |
 | **H3, waiting time** | H2 − log2(chance that one copier founds a family) − log2(0.0154 + share of programs that receive at least 8 bytes from their partner in one meeting). The founding chance is taken as at least 0.001. | `waiting()` in `scripts/analyze.py`, no soup |
 
@@ -23,7 +23,7 @@ Can we tell from an instruction set alone how soon self-copying programs will ta
 
 - **Outcome: takeover.** At least half the programs hold 8 or more bytes that came from one ancestor and were copied twice or more in the last 32 epochs, or at least 25% of programs pass the copy test, and it is still going 256 epochs later. One that starts in the last 256 epochs does not count. A soup without one counts as "later than 16,000", not "never".
 - **Scores:** `runs/phase2_scores.jsonl` (H2, H3) and `runs/h1.jsonl` (H1). Eleven held-out languages have no known copier; all three scores put them last, tied.
-- **Missing soups:** none are expected, since a rerun with the same seed gives the same soup. If one cannot be finished after three tries, it is named and the analysis runs without it.
+- **Missing soups:** none are expected, since a rerun with the same seed gives the same soup. If one cannot be finished, I say so and ask Olivia before analysing anything.
 
 ## Main test
 
@@ -57,7 +57,6 @@ Per-language chances are in `docs/predictions.csv`. They come from a model fitte
 - **Totals do not separate the theories.** Only the ranking does.
 - **These counts can miss by a lot.** When one training family was left out, the count predicted from H2 was off by up to MISS.
 - **Power:** if H2 is right to the extent the training soups suggest, the main test finds it in about POWER of simulated sweeps. If length is right, it wrongly favours H2 in FALSE. The simulation assumes H1 is measured without error.
-
 - **Expected misses.** `inv_stub` copies only its first 10 bytes, so no score sees a copier (that takes 12), yet those fragments should spread and count as a takeover. The same could happen in the other languages of check B: `inv_brickwork`, `inv_conveyor`, `inv_crystal`, `inv_flood`, `inv_half_is_enough`, `inv_long_walk`, `inv_musical_chairs`, `inv_one_step_up`, `inv_palindrome`, `inv_stairs8`, `inv_two_routes`, `inv_two_way_street`, `mix_01`, `mix_02`, `mix_05`, `mix_29`.
 
 ## Secondary results, 95% intervals, reported whatever they show
@@ -70,7 +69,7 @@ Per-language chances are in `docs/predictions.csv`. They come from a model fitte
 6. Two other outcomes: first check with 25%, and with 5%, of programs copying themselves. Soups stop some time after a takeover and count as unknown from then on.
 7. H3 against H2.
 8. **H2 against a back-of-envelope version of it:** ops in the shortest copier × log2(256 / byte codes per op). In training this scored 0.772 against 0.799 for H2, and the gap could be chance (−0.011 to +0.088). So if H2 beats length but not this, the honest summary is "length plus how common the instructions are", and counting every possible copier added nothing we could show.
-9. Predicted against observed number of takeovers per family.
+9. Predicted against observed number of takeovers per family (`scripts/predict.py --observed runs/heldout.jsonl`).
 
 ## Larger soups
 

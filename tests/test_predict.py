@@ -12,4 +12,6 @@ assert abs(chance(true, x, c).mean()-(~np.isnan(t)).mean()) < .03 and chance(tru
 n = 60; a, b = rng.uniform(10, 40, n), rng.uniform(10, 40, n); none = np.zeros(n, bool); g = list(range(n))
 u, C, k = power(('B', true), {'A': a, 'B': b}, none, g, c, sims=30, draws=200); assert u['B'][0] > .95 and C['B'] > .85 and .4 < C['A'] < .6, (u, C)
 u, C, k = power(('A', true), {'A': a, 'B': b}, none, g, c, sims=30, draws=200); assert u['B'] == (0, 1), u
+ks, o = compare([dict(language='a', family='x', chance_H1='.5'), dict(language='b', family='y', chance_H1='.1')], [dict(lang='f/a', takeover_epoch=e) for e in (5, -1)]+[dict(lang='f/b', takeover_epoch=9, takeover_held=0)])
+assert ks == ['chance_H1'] and o == [('x', 2, 1, 1.), ('y', 1, 0, .1), ('all', 3, 1, 1.1)], o
 print('prediction tests passed')

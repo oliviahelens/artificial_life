@@ -1,5 +1,6 @@
 """Turn scores into numbers that can be wrong: how many soups of each language should see a takeover, and when. Needs numpy.
-python3 scripts/predict.py --scores S.jsonl --h1 H.jsonl ... --runs train.jsonl [--out docs/predictions.csv] [--power]
+python3 scripts/predict.py --scores S.jsonl --h1 runs/h1.jsonl --runs runs/train.jsonl [--out docs/predictions.csv] [--power]
+python3 scripts/predict.py --observed runs/heldout.jsonl      compares docs/predictions.csv with what happened
 Model, fitted to the training runs for each score on its own: log2(takeover epoch) = a + b*score + noise between languages + noise between runs; a run past the
 last epoch only counts as 'later than that'. Languages with no known copier are predicted never to take over.
 First it leaves out one training family at a time, to show how far such predictions miss. --power simulates the held-out test."""
@@ -54,8 +55,19 @@ def power(M, X, none, groups, c, runs=10, sims=200, draws=400, seed=5):
         den = ((w@W)*w).sum(1); c_ = {k: ((w@(W*D[k]))*w).sum(1)/den for k in names}; C.append([(W*D[k]).sum()/W.sum() for k in names])
         for k in names[1:]: lo, hi = np.quantile(c_[k]-c_[names[0]], [.0125, .9875]); up[k] += lo > 0; down[k] += hi < 0
     return {k: (up[k]/sims, down[k]/sims) for k in names[1:]}, dict(zip(names, np.mean(C, 0).round(3))), (int(np.mean(count)), int(np.quantile(count, .025)), int(np.quantile(count, .975)))
+def compare(table, runs):
+    """Rows (family, soups, seen, then expected takeovers for each score) and one for all; table: rows of docs/predictions.csv."""
+    hit = defaultdict(int); n = defaultdict(int)
+    for r in runs: l = r['lang'].split('/')[-1]; n[l] += 1; hit[l] += when(r) > 0
+    ks = [k for k in table[0] if k.startswith('chance_')]; F = sorted({r['family'] for r in table}); out = []
+    for f in [*F, 'all']: T = [r for r in table if f in (r['family'], 'all')]; out.append((f, sum(n[r['language']] for r in T), sum(hit[r['language']] for r in T), *(sum(float(r[k])*n[r['language']] for r in T) for k in ks)))
+    return ks, out
 if __name__ == '__main__':
-    a = argparse.ArgumentParser(); a.add_argument('--scores', required=True); a.add_argument('--h1', nargs='*', default=[]); a.add_argument('--runs', required=True); a.add_argument('--out'); a.add_argument('--power', action='store_true'); a = a.parse_args()
+    a = argparse.ArgumentParser(); a.add_argument('--observed'); a.add_argument('--scores'); a.add_argument('--h1', nargs='*', default=[]); a.add_argument('--runs'); a.add_argument('--out'); a.add_argument('--power', action='store_true'); a = a.parse_args()
+    if a.observed:
+        ks, out = compare(list(csv.DictReader(open(R/'docs/predictions.csv'))), load(a.observed)); print('family, soups, takeovers seen |', *(k[7:] for k in ks))
+        for f, n, h, *e in out: print(f'  {f:11} {n:4} {h:4} |', *(f'{x:.0f}' for x in e))
+        raise SystemExit
     held = {x for l in open(R/'langs/heldout.txt') if not l.startswith('#') for x in l.split()}
     S = merge(load(a.scores), load(*a.h1)); runs = load(a.runs); assert len({(r['engine'], r['epochs'], r['log2n']) for r in runs}) == 1, 'mixed runs'; c = math.log2(runs[0]['epochs']); T = defaultdict(list)
     for r in runs: T[r['lang'].split('/')[-1]].append(when(r))
