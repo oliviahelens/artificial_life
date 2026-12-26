@@ -23,7 +23,7 @@ No soup has been run on any held-out language. Six training languages match ones
 
 ## How the scores are made
 
-- **H1, fewest ops:** exhaustive search for short copiers, then a random search for still shorter ones, pooled over languages that differ only in op density. It is an upper bound: later searches found shorter copiers than the first one for at least 4 of 128 op sets.
+- **H1, fewest ops:** exhaustive search for short copiers, then a random search for still shorter ones, pooled over languages that differ only in op density. It is an upper bound. Of 128 op sets, later work found a shorter copier than the first search for 7, found one where the first search had none for 9, and threw out the first search's shortest find as unreliable for 4. A last search of one minute each improved 3 of 128. A longer one will run before predictions are locked, because a badly measured H1 would give H2 an unfair lead.
 - **H2, bits:** −log2 of the chance that a random program copies itself. Two methods are combined: planting known copiers in random programs, and growing copiers in stages from random ones. A copier must pass the copy test, then again in 2 of 3 repeats.
 
 **Check against plain random drawing**, for languages common enough to test that way (hits in brackets):
