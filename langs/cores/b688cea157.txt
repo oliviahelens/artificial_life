@@ -1,0 +1,2 @@
+10 0
+# H0I H1I LB RB XOR h1=64 rule=2 | searched all to 10 ops: 0 cores; op-rich mixes: +0; edits: +0; 224 s
