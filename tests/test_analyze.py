@@ -1,0 +1,17 @@
+"""python3 tests/test_analyze.py (1 s)"""
+import random, sys
+from pathlib import Path
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent/'scripts'))
+from analyze import *
+# by hand: a beats b in 3 of 4 run pairs and loses none (none vs none is unknown); c never takes over
+t = {'a': [10, 20], 'b': [15, -1], 'c': [-1, -1]}; L, W = pair_table(t, None)
+assert (W['a', 'b'], W['b', 'a'], W['a', 'c'], W['c', 'a'], W['b', 'c']) == (3, 1, 4, 0, 2), W
+assert concordance({'a': 1, 'b': 2, 'c': 3}, L, W) == 9/10 and concordance({'a': 3, 'b': 2, 'c': 1}, L, W) == 1/10 and concordance({'a': 0, 'b': 0, 'c': 0}, L, W) == .5
+# 40 made-up languages whose takeover times follow a known quality: the true score must win, noise must sit at 0.5, and the interval must exclude 0
+rng = random.Random(3); q = {f'l{i}': rng.random() for i in range(40)}
+t = {l: [(e if (e := 2**rng.gauss(20*x, 2)) < 16000 else -1) for _ in range(10)] for l, x in q.items()}; L, W = pair_table(t, None)
+b = boot({'noise': {l: rng.random() for l in L}, 'true': q}, L, W, n=300)
+assert .4 < b['noise'][0] < .6 and b['true'][0] > .9 and b['true'][4] > .2, b
+m = merge([{'lang': 'x', 'bits': 10, 'fewest_ops': 5, 'part8': .1}, {'lang': 'x', 'bits': 12, 'fewest_ops': 4, 'part8': .3}, {'lang': 'y', 'bits': -1, 'fewest_ops': -1, 'part8': 0}])
+assert abs(2**-m['x']['bits'] - (2**-10+2**-12)/2) < 1e-9 and m['x']['fewest_ops'] == 4 and m['y']['bits'] == m['y']['fewest_ops'] == 99
+print('analysis tests passed')

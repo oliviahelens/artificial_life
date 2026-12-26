@@ -1,0 +1,6 @@
+# Families held out until the prereg tag exists. Chosen 26 December 2026, before any of the 244 languages was scored or run in a soup:
+# the four families with no close relative among the 14 pilot languages (whose soups had already been seen).
+skew
+head_set
+mixture
+invented

@@ -12,6 +12,8 @@
      (chance of x by planting) / (chance of x by uniform drawing) is a sum over all cores, placements and fillers that could have made it;
      the average of 1/ratio over copiers estimates the chance for a uniform program. Some programs are drawn plainly, which covers copiers with no
      known core; plain drawing gets four fifths of the computing time. In op-heavy languages most copiers are messy and only plain drawing finds them. Early rounds learn new cores and shift effort to the plantings that matter; only the last round counts.
+     odds steps <lang> <seed> <corefile> [max seconds, default 60]           score, then describe the copiers it found and how much random programs
+                                                                             change each other; adds the H3 candidates listed above steps()
    Output: bits = -log2(chance) (H2) and rel_se, its relative standard error; plain_copiers = how many copiers came from the plain draws.
    fewest_ops = shortest core (H1; exact up to searched_to, otherwise an upper bound), cores_at_fewest = how many.
    part8/16/32 = chance that one meeting of a random program leaves >= 8/16/32 matching bytes of itself in both halves (H3 candidates). */
@@ -54,6 +56,29 @@ static void try(u8*o,int k,int way){u8 x[H],y[H];for(int i=0;i<H;i++)x[i]=byteof
 static void explore(int n,int*ops,int nop){for(int z=0;z<n&&nc;z++){int a=ri(nc),b=ri(nc);Core*t=(co[a].k<co[b].k||(co[a].k==co[b].k&&z&1))?co+a:co+b;u8 o[ML+2];int k=t->k;memcpy(o,t->o,k);
   for(int e=1+ri(2);e--;){int m=ri(5),i=ri(k);if(m==0)o[i]=ops[ri(nop)];else if(m==1&&k>2){memmove(o+i,o+i+1,k-i-1);k--;}else if(m==2&&k<ML){memmove(o+i+1,o+i,k-i);o[i]=ops[ri(nop)];k++;}else if(m==3&&i+1<k){u8 u=o[i];o[i]=o[i+1];o[i+1]=u;}else if(m==4)for(int j=0;j<k/2;j++){u8 u=o[j];o[j]=o[k-1-j];o[k-1-j]=u;}}
   if(!stale(o,k,1))for(int w=0;w<3;w++)try(o,k,w);}}
+/* Weighted copiers from the last round, so that a draw from the pool is a draw from all random programs that copy themselves. */
+#define PO 20000
+static u8 pool[PO][H];static double pw[PO];static int npo=0;
+static u8*pick(double tot){double u=U()*tot;int i=0;while(i<npo-1&&u>=pw[i])u-=pw[i++];return pool[i];}
+/* one meeting of P with random food in seat pos; how many halves (0-2) then match ancestor A, and which */
+static int litter(u8*P,u8*A,int pos,u8 out[2][H]){u8 t[T];for(int i=0;i<T;i+=8){u64 r=rnd();memcpy(t+i,&r,8);}u8 food[H];memcpy(food,t+(1-pos)*H,H);memcpy(t+pos*H,P,H);run(t);int n=0;
+ for(int h=0;h<2;h++){if(h!=pos&&match(t+h*H,food)>H-12)continue;if(like(t+h*H,A)>=TH)memcpy(out[n++],t+h*H,H);}return n;}
+/* H3 candidates.
+   change1, moved8  share of programs that one random meeting changes at all / that receive >= 8 bytes from their partner
+   line8, line6     share of random programs that found a lasting family (as in the copy test) if a match needs only 8 or 6 bytes
+   litter           halves that match a copier after it meets random food: 2 = perfect, 1 = breaks even
+   settle           chance that one copier among random programs founds a growing family (reaches 32 before it dies out)
+   robust           share of a copier's one-byte mutants that still copy themselves
+   half             share of its other one-byte mutants that still copy >= 8 bytes: broken copiers that keep going */
+static void steps(double most){double t0=secs(),tot=0;for(int i=0;i<npo;i++)tot+=pw[i];long n=0,c1=0,m8=0;
+ for(;n<400000&&((n&255)||secs()-t0<most*.1);n++){u8 t[T],b[T];uint32_t o[T];u8 h[T]={0};for(int i=0;i<T;i+=8){u64 r=rnd();memcpy(t+i,&r,8);}memcpy(b,t,T);for(int i=0;i<T;i++)o[i]=i;trun(t,o,h);
+  for(int s=0;s<2;s++){int ch=0,mv=0;for(int i=0;i<H;i++){ch|=t[s*H+i]!=b[s*H+i];mv+=(int)(o[s*H+i]/H)!=s;}c1+=ch;m8+=mv>=8;}}
+ long nl=0,l8=0,l6=0;t0=secs();for(;nl<2000000&&((nl&255)||secs()-t0<most*.3);nl++){u8 P[H],k[H];plant(P,0,0);int b=0;for(int r=0;r<2;r++){int m=meet(P,P,r,k);b=m>b?m:b;}l8+=b>=8&&lines(P,8,TRIES,NEED)>=NEED;l6+=b>=6&&lines(P,6,TRIES,NEED)>=NEED;}
+ double li=0,se=0;long nr=0,nh=0,nq=0,q=0,ns=0;t0=secs();
+ if(npo)for(;q<4000&&((q&7)||secs()-t0<most*.4);q++){u8*P=pick(tot),k[2][H],z[H];for(int r=0;r<8;r++)li+=litter(P,P,r&1,k)/8.;
+  static u8 A[80][H],B[80][H];int m=1;memcpy(A[0],P,H);for(int g=0;g<200&&m&&m<32;g++){int w=0;for(int i=0;i<m;i++){int l=litter(A[i],P,ri(2),k);for(int j=0;j<l;j++)memcpy(B[w++],k[j],H);}memcpy(A,B,w*H);m=w;}se+=m>=32;
+  for(int r=0;r<4;r++){u8 M[H];memcpy(M,P,H);M[ri(H)]=rnd()>>56;nr++;if(passes(M))nq++;else{int b=0;for(int e=0;e<4&&b<8;e++){int x=meet(M,M,e&1,z);b=x>b?x:b;}nh+=b>=8;ns++;}}}
+ printf(",\"change1\":%.4g,\"moved8\":%.4g,\"line8\":%.3g,\"line6\":%.3g,\"line_draws\":%ld,\"litter\":%.3f,\"settle\":%.3f,\"robust\":%.3f,\"half\":%.3f,\"copiers_tested\":%ld",c1/2./n,m8/2./n,l8/(double)nl,l6/(double)nl,nl,q?li/q:-1,q?se/q:-1,nr?nq/(double)nr:-1,ns?nh/(double)ns:-1,q);}
 int main(int c,char**v){lang(v[2]);seed(1000+atoll(v[3]));int ops[NOPS],nop=0,full=0;
  for(int i=0;i<256;i++)by[tab[i]][nb[tab[i]]++]=i;for(int o=0;o<NOPS;o++){pr[o]=nb[o]/256.;if(o&&nb[o])ops[nop++]=o;}
  for(int s=0;s<NS;s++){fill[s][1]=1-TILT[s];fill[s][0]=1-TILT[s]+TILT[s]*256/nb[0];}
@@ -76,7 +101,7 @@ int main(int c,char**v){lang(v[2]);seed(1000+atoll(v[3]));int ops[NOPS],nop=0,fu
   for(;;n++){if(!(n&255)){double e=secs()-t1,p=n?S/n:0;if(!last?(e>most/16||ok>=600):(e>most||(ok>=400&&e>most/4&&sqrt((S2/n-p*p)/n)<.04*p)))break;}
    u8 x[H];double u=U();Core*t=0;int s=0;if(u>=apl){u-=apl;int i=0;for(;;){if(u<co[i].a[s])break;u-=co[i].a[s];if(++s==NS){s=0;if(++i==nc0){i=nc0-1;break;}}}t=co+i;}static double tm;if(!n)tm=secs();plant(x,t,s);if(t)nco++;else npl++;int w=passes6(x);if(!w&&!last){double e=secs();*(t?&tco:&tpl)+=e-tm;tm=e;}if(!w)continue;
    static double q[MC][NS];double den=apl;for(int i=0;i<nc0;i++){int in=within(x,co+i);for(int s=0;s<NS;s++)den+=q[i][s]=in?co[i].a[s]*dens(x,co+i,s):0;}
-   double r=w/den;S+=r;S2+=r*r;ok++;pl+=!t;if(!last){double e=secs();*(t?&tco:&tpl)+=e-tm;for(int i=0;i<nc0;i++)for(int s=0;s<NS;s++)co[i].r[s]+=r*q[i][s]/den;if(ok%3==0&&nc<MC)learn(x);tm=secs();}}}
+   double r=w/den;S+=r;S2+=r*r;ok++;pl+=!t;if(last){int i=ok<=PO?ok-1:ri(ok);if(i<PO){memcpy(pool[i],x,H);pw[i]=r;if(npo<PO)npo=i>=npo?i+1:npo;}}if(!last){double e=secs();*(t?&tco:&tpl)+=e-tm;for(int i=0;i<nc0;i++)for(int s=0;s<NS;s++)co[i].r[s]+=r*q[i][s]/den;if(ok%3==0&&nc<MC)learn(x);tm=secs();}}}
  double p=S/n,se=p>0?sqrt((S2/n-p*p)/n)/p:0;int f=99,at=0,bi=0;for(int i=0;i<nc;i++){if(co[i].k<f){f=co[i].k;at=0;bi=i;}at+=co[i].k==f;}
  printf(",\"bits\":%.2f,\"rel_se\":%.3f,\"draws\":%ld,\"copiers\":%ld,\"plain_copiers\":%ld,\"plain_share\":%.3f,\"cores\":%d,\"searched_to\":%d,\"fewest_ops\":%d,\"cores_at_fewest\":%d,\"example\":\"",p>0?-log2(p):-1,se,n,ok,pl,apl,nc,full,nc?f:-1,at);
- if(nc)for(int i=0;i<f;i++)printf("%s%d",i?" ":"",co[bi].o[i]);puts("\"}");}
+ if(nc)for(int i=0;i<f;i++)printf("%s%d",i?" ":"",co[bi].o[i]);putchar('"');if(!strcmp(v[1],"steps"))steps(most);puts("}");}

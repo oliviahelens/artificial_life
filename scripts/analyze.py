@@ -1,0 +1,58 @@
+"""Which score best ranks languages by how soon copiers take over? python3 scripts/analyze.py --scores S.jsonl --runs R.jsonl [--families ...]
+Concordance C: over all pairs of runs from two different languages where it is known which took over first, how often does the score call it?
+0.5 = coin toss, 1 = perfect; a tied score counts half. Runs with no takeover are treated as 'later than the last epoch'.
+Intervals: 95%, resampling languages, not runs."""
+import argparse, json, math, random
+from collections import defaultdict
+def load(path): return [json.loads(l) for l in open(path)]
+def merge(rows):
+    """One row per language from several scoring seeds: chances are averaged (so bits comes from the mean chance), fewest_ops is the smallest."""
+    by = defaultdict(list)
+    for r in rows: by[r['lang']].append(r)
+    out = {}
+    for l, v in by.items():
+        x = dict(v[0]); p = [2**-r['bits'] if r['bits'] >= 0 else 0 for r in v]; m = sum(p)/len(p)
+        x['bits'] = -math.log2(m) if m else 99; ops = [r['fewest_ops'] for r in v if r['fewest_ops'] > 0]; x['fewest_ops'] = min(ops) if ops else 99      # 99: no copier known
+        for k in ('part8', 'part16', 'part32', 'change1', 'moved8', 'litter', 'settle', 'robust', 'half'):
+            if k in x: x[k] = sum(r[k] for r in v)/len(v)
+        out[l] = x
+    return out
+def pair_table(times, last):
+    """times: language -> takeover epochs (-1 = none). For each ordered pair, how many run pairs a won (took over first)."""
+    L = sorted(times); W = {}
+    for a in L:
+        for b in L:
+            if a != b: W[a, b] = sum((0 <= s) and (t < 0 or s < t) for s in times[a] for t in times[b])
+    return L, W
+def concordance(score, L, W, weight=None):
+    """score: language -> predicted lateness (higher = later)."""
+    good = tot = 0.
+    for i, a in enumerate(L):
+        for b in L[:i]:
+            w = (weight[a]*weight[b]) if weight else 1
+            if not w: continue
+            d = score[b]-score[a]; x, y = W[a, b], W[b, a]
+            good += w*((x if d > 0 else y) if d else (x+y)/2); tot += w*(x+y)
+    return good/tot if tot else float('nan')
+def boot(scores, L, W, n=2000, seed=1):
+    """Concordance of every score, and of its lead over the first one, with intervals from the same resamples."""
+    rng = random.Random(seed); names = list(scores); draws = []
+    for _ in range(n):
+        w = defaultdict(int)
+        for l in rng.choices(L, k=len(L)): w[l] += 1
+        draws.append([concordance(scores[k], L, W, w) for k in names])
+    q = lambda v: (sorted(v)[int(.025*n)], sorted(v)[int(.975*n)]); out = {}
+    for i, k in enumerate(names):
+        c = concordance(scores[k], L, W); c0 = concordance(scores[names[0]], L, W)
+        out[k] = (c, *q([d[i] for d in draws]), c-c0, *q([d[i]-d[0] for d in draws]))
+    return out
+SCORES = {'H1 fewest ops': lambda x: x['fewest_ops'], 'H2 bits': lambda x: x['bits'],
+          'H3 part8': lambda x: -x['part8'], 'H3 part16': lambda x: -x['part16'], 'H3 part32': lambda x: -x['part32']}
+if __name__ == '__main__':
+    a = argparse.ArgumentParser(); a.add_argument('--scores', required=True); a.add_argument('--runs', required=True); a.add_argument('--families', nargs='*'); a = a.parse_args()
+    S = merge(load(a.scores)); times = defaultdict(list); runs = load(a.runs); assert len({(r['engine'], r['epochs'], r['log2n']) for r in runs}) == 1, 'mixed runs'
+    for r in runs:
+        l = r['lang'].split('/')[-1]
+        if l in S and (not a.families or S[l]['family'] in a.families): times[l].append(r['takeover_epoch'])
+    L, W = pair_table(times, None); print(len(L), 'languages,', sum(map(len, times.values())), 'runs,', sum(t > 0 for v in times.values() for t in v), 'takeovers')
+    for k, v in boot({k: {l: f(S[l]) for l in L} for k, f in SCORES.items()}, L, W).items(): print(f'{k:16} C {v[0]:.3f} ({v[1]:.3f}-{v[2]:.3f})   lead over H1 {v[3]:+.3f} ({v[4]:+.3f} to {v[5]:+.3f})')
