@@ -2,3 +2,98 @@
 {"lang": "mix_21", "seed": 2, "epoch": 64, "copiers": 847, "ops_copier": 59.0, "ops_other": 30.8, "out": {"random": [0.41, 0.92], "copier": [0.61, 0.62], "other": [0.46, 0.56]}, "key": ["mix_21", 2, 64]}
 {"lang": "mix_21", "seed": 3, "epoch": 64, "copiers": 496, "ops_copier": 41.6, "ops_other": 19.0, "out": {"random": [0.65, 1.05], "copier": [0.89, 0.89], "other": [0.62, 0.8]}, "key": ["mix_21", 3, 64]}
 {"lang": "inv_anchor", "seed": 1, "epoch": 64, "copiers": 1848, "ops_copier": 5.6, "ops_other": 5.7, "out": {"random": [0.91, 1.09], "copier": [1.82, 1.81], "other": [0.92, 0.95]}, "key": ["inv_anchor", 1, 64]}
+{"lang": "inv_anchor", "seed": 2, "epoch": 64, "copiers": 1641, "ops_copier": 5.6, "ops_other": 5.6, "out": {"random": [0.89, 1.1], "copier": [1.77, 1.77], "other": [0.89, 0.93]}, "key": ["inv_anchor", 2, 64]}
+{"lang": "inv_anchor", "seed": 3, "epoch": 64, "copiers": 796, "ops_copier": 7.8, "ops_other": 6.1, "out": {"random": [0.95, 1.33], "copier": [1.17, 1.18], "other": [0.93, 0.91]}, "key": ["inv_anchor", 3, 64]}
+{"lang": "inv_zebra", "seed": 1, "epoch": 64, "copiers": 0, "ops_copier": 0.0, "ops_other": 7.6, "out": {}, "key": ["inv_zebra", 1, 64]}
+{"lang": "inv_zebra", "seed": 2, "epoch": 64, "copiers": 0, "ops_copier": 0.0, "ops_other": 7.6, "out": {}, "key": ["inv_zebra", 2, 64]}
+{"lang": "inv_zebra", "seed": 3, "epoch": 64, "copiers": 0, "ops_copier": 0.0, "ops_other": 7.7, "out": {}, "key": ["inv_zebra", 3, 64]}
+{"lang": "mix_35", "seed": 1, "epoch": 64, "copiers": 0, "ops_copier": 0.0, "ops_other": 11.0, "out": {}, "key": ["mix_35", 1, 64]}
+{"lang": "mix_35", "seed": 2, "epoch": 64, "copiers": 0, "ops_copier": 0.0, "ops_other": 6.3, "out": {}, "key": ["mix_35", 2, 64]}
+{"lang": "mix_35", "seed": 3, "epoch": 64, "copiers": 0, "ops_copier": 0.0, "ops_other": 6.5, "out": {}, "key": ["mix_35", 3, 64]}
+{"lang": "mix_04", "seed": 1, "epoch": 64, "copiers": 15, "ops_copier": 15.6, "ops_other": 12.0, "out": {"random": [0.44, 0.85], "copier": [1.04, 1.01], "other": [0.4, 0.57]}, "key": ["mix_04", 1, 64]}
+{"lang": "mix_04", "seed": 2, "epoch": 64, "copiers": 63, "ops_copier": 11.4, "ops_other": 11.9, "out": {"random": [0.73, 1.08], "copier": [1.42, 1.44], "other": [0.67, 0.74]}, "key": ["mix_04", 2, 64]}
+{"lang": "mix_04", "seed": 3, "epoch": 64, "copiers": 936, "ops_copier": 11.7, "ops_other": 11.5, "out": {"random": [0.91, 1.3], "copier": [1.79, 1.79], "other": [0.9, 0.93]}, "key": ["mix_04", 3, 64]}
+{"lang": "mix_20", "seed": 1, "epoch": 64, "copiers": 67, "ops_copier": 13.8, "ops_other": 5.0, "out": {"random": [0.13, 0.99], "copier": [1.28, 1.29], "other": [0.12, 0.84]}, "key": ["mix_20", 1, 64]}
+{"lang": "mix_20", "seed": 2, "epoch": 64, "copiers": 44, "ops_copier": 7.3, "ops_other": 4.9, "out": {"random": [0.04, 0.9], "copier": [1.05, 1.05], "other": [0.04, 0.73]}, "key": ["mix_20", 2, 64]}
+{"lang": "mix_20", "seed": 3, "epoch": 64, "copiers": 73, "ops_copier": 6.8, "ops_other": 4.9, "out": {"random": [0.05, 1.06], "copier": [1.33, 1.35], "other": [0.04, 0.91]}, "key": ["mix_20", 3, 64]}
+{"lang": "mix_06", "seed": 1, "epoch": 64, "copiers": 0, "ops_copier": 0.0, "ops_other": 19.5, "out": {}, "key": ["mix_06", 1, 64]}
+{"lang": "mix_06", "seed": 2, "epoch": 64, "copiers": 3553, "ops_copier": 21.8, "ops_other": 20.0, "out": {"random": [1.65, 0.88], "copier": [1.96, 1.96], "other": [1.78, 0.79]}, "key": ["mix_06", 2, 64]}
+{"lang": "mix_06", "seed": 3, "epoch": 64, "copiers": 0, "ops_copier": 0.0, "ops_other": 19.6, "out": {}, "key": ["mix_06", 3, 64]}
+{"lang": "inv_second_seat", "seed": 1, "epoch": 64, "copiers": 1691, "ops_copier": 5.4, "ops_other": 3.9, "out": {"random": [0.47, 0.95], "copier": [1.33, 1.31], "other": [0.29, 0.95]}, "key": ["inv_second_seat", 1, 64]}
+{"lang": "inv_second_seat", "seed": 2, "epoch": 64, "copiers": 981, "ops_copier": 5.2, "ops_other": 3.7, "out": {"random": [0.33, 1.16], "copier": [1.59, 1.57], "other": [0.15, 1.22]}, "key": ["inv_second_seat", 2, 64]}
+{"lang": "inv_second_seat", "seed": 3, "epoch": 64, "copiers": 1632, "ops_copier": 4.7, "ops_other": 3.7, "out": {"random": [0.36, 1.1], "copier": [1.47, 1.45], "other": [0.25, 1.17]}, "key": ["inv_second_seat", 3, 64]}
+{"lang": "inv_ladder", "seed": 1, "epoch": 64, "copiers": 2, "ops_copier": 9.0, "ops_other": 2.0, "out": {"random": [1.19, 0.0], "copier": [1.8, 1.8], "other": [1.17, 0.0]}, "key": ["inv_ladder", 1, 64]}
+{"lang": "inv_ladder", "seed": 2, "epoch": 64, "copiers": 1, "ops_copier": 6.0, "ops_other": 2.0, "out": {"random": [0.17, 0.0], "copier": [0.25, 0.23], "other": [0.17, 0.0]}, "key": ["inv_ladder", 2, 64]}
+{"lang": "inv_ladder", "seed": 3, "epoch": 64, "copiers": 1, "ops_copier": 8.0, "ops_other": 2.0, "out": {"random": [0.97, 0.0], "copier": [1.63, 1.62], "other": [0.95, 0.0]}, "key": ["inv_ladder", 3, 64]}
+{"lang": "mix_38", "seed": 1, "epoch": 64, "copiers": 0, "ops_copier": 0.0, "ops_other": 1.9, "out": {}, "key": ["mix_38", 1, 64]}
+{"lang": "mix_38", "seed": 2, "epoch": 64, "copiers": 0, "ops_copier": 0.0, "ops_other": 1.8, "out": {}, "key": ["mix_38", 2, 64]}
+{"lang": "mix_38", "seed": 3, "epoch": 64, "copiers": 0, "ops_copier": 0.0, "ops_other": 1.8, "out": {}, "key": ["mix_38", 3, 64]}
+{"lang": "skew_copy_16", "seed": 1, "epoch": 64, "copiers": 0, "ops_copier": 0.0, "ops_other": 12.1, "out": {}, "key": ["skew_copy_16", 1, 64]}
+{"lang": "skew_copy_16", "seed": 2, "epoch": 64, "copiers": 0, "ops_copier": 0.0, "ops_other": 12.2, "out": {}, "key": ["skew_copy_16", 2, 64]}
+{"lang": "skew_copy_16", "seed": 3, "epoch": 64, "copiers": 0, "ops_copier": 0.0, "ops_other": 12.2, "out": {}, "key": ["skew_copy_16", 3, 64]}
+{"lang": "mix_21", "seed": 1, "epoch": 256, "copiers": 1867, "ops_copier": 55.1, "ops_other": 40.0, "out": {"random": [0.63, 0.7], "copier": [1.29, 1.27], "other": [0.67, 0.7]}, "key": ["mix_21", 1, 256]}
+{"lang": "mix_21", "seed": 2, "epoch": 256, "copiers": 1497, "ops_copier": 42.4, "ops_other": 30.8, "out": {"random": [0.64, 0.72], "copier": [1.32, 1.32], "other": [0.69, 0.69]}, "key": ["mix_21", 2, 256]}
+{"lang": "mix_21", "seed": 3, "epoch": 256, "copiers": 360, "ops_copier": 62.6, "ops_other": 39.9, "out": {"random": [0.3, 0.82], "copier": [0.42, 0.44], "other": [0.31, 0.49]}, "key": ["mix_21", 3, 256]}
+{"lang": "inv_anchor", "seed": 1, "epoch": 256, "copiers": 1526, "ops_copier": 5.5, "ops_other": 5.5, "out": {"random": [0.92, 1.11], "copier": [1.84, 1.84], "other": [0.93, 0.91]}, "key": ["inv_anchor", 1, 256]}
+{"lang": "inv_anchor", "seed": 2, "epoch": 256, "copiers": 1333, "ops_copier": 5.6, "ops_other": 5.4, "out": {"random": [0.89, 1.11], "copier": [1.8, 1.8], "other": [0.91, 0.92]}, "key": ["inv_anchor", 2, 256]}
+{"lang": "inv_anchor", "seed": 3, "epoch": 256, "copiers": 160, "ops_copier": 9.6, "ops_other": 6.9, "out": {"random": [0.94, 1.31], "copier": [1.52, 1.53], "other": [0.92, 0.93]}, "key": ["inv_anchor", 3, 256]}
+{"lang": "inv_zebra", "seed": 1, "epoch": 256, "copiers": 0, "ops_copier": 0.0, "ops_other": 9.8, "out": {}, "key": ["inv_zebra", 1, 256]}
+{"lang": "inv_zebra", "seed": 2, "epoch": 256, "copiers": 0, "ops_copier": 0.0, "ops_other": 10.1, "out": {}, "key": ["inv_zebra", 2, 256]}
+{"lang": "inv_zebra", "seed": 3, "epoch": 256, "copiers": 0, "ops_copier": 0.0, "ops_other": 9.8, "out": {}, "key": ["inv_zebra", 3, 256]}
+{"lang": "mix_35", "seed": 1, "epoch": 256, "copiers": 0, "ops_copier": 0.0, "ops_other": 36.6, "out": {}, "key": ["mix_35", 1, 256]}
+{"lang": "mix_35", "seed": 2, "epoch": 256, "copiers": 0, "ops_copier": 0.0, "ops_other": 35.6, "out": {}, "key": ["mix_35", 2, 256]}
+{"lang": "mix_35", "seed": 3, "epoch": 256, "copiers": 0, "ops_copier": 0.0, "ops_other": 36.3, "out": {}, "key": ["mix_35", 3, 256]}
+{"lang": "mix_04", "seed": 1, "epoch": 256, "copiers": 6, "ops_copier": 15.2, "ops_other": 13.5, "out": {"random": [0.52, 0.74], "copier": [1.0, 0.99], "other": [0.5, 0.43]}, "key": ["mix_04", 1, 256]}
+{"lang": "mix_04", "seed": 2, "epoch": 256, "copiers": 19, "ops_copier": 15.1, "ops_other": 13.0, "out": {"random": [0.86, 1.19], "copier": [1.62, 1.62], "other": [0.83, 0.79]}, "key": ["mix_04", 2, 256]}
+{"lang": "mix_04", "seed": 3, "epoch": 256, "copiers": 15997, "ops_copier": 37.2, "ops_other": 37.7, "out": {"random": [2.0, 0.36], "copier": [2.0, 2.0], "other": [2.0, 0.22]}, "key": ["mix_04", 3, 256]}
+{"lang": "mix_20", "seed": 1, "epoch": 256, "copiers": 88, "ops_copier": 20.9, "ops_other": 5.9, "out": {"random": [0.61, 0.86], "copier": [1.36, 1.36], "other": [0.61, 0.71]}, "key": ["mix_20", 1, 256]}
+{"lang": "mix_20", "seed": 2, "epoch": 256, "copiers": 31, "ops_copier": 11.6, "ops_other": 5.4, "out": {"random": [0.33, 0.59], "copier": [0.9, 0.91], "other": [0.32, 0.53]}, "key": ["mix_20", 2, 256]}
+{"lang": "mix_20", "seed": 3, "epoch": 256, "copiers": 32, "ops_copier": 24.6, "ops_other": 6.1, "out": {"random": [0.36, 0.64], "copier": [0.84, 0.83], "other": [0.36, 0.47]}, "key": ["mix_20", 3, 256]}
+{"lang": "mix_06", "seed": 1, "epoch": 256, "copiers": 658, "ops_copier": 20.6, "ops_other": 20.8, "out": {"random": [0.78, 0.75], "copier": [1.43, 1.45], "other": [0.82, 0.58]}, "key": ["mix_06", 1, 256]}
+{"lang": "mix_06", "seed": 2, "epoch": 256, "copiers": 1435, "ops_copier": 24.1, "ops_other": 23.0, "out": {"random": [1.64, 0.86], "copier": [1.89, 1.88], "other": [1.6, 0.21]}, "key": ["mix_06", 2, 256]}
+{"lang": "mix_06", "seed": 3, "epoch": 256, "copiers": 0, "ops_copier": 0.0, "ops_other": 20.2, "out": {}, "key": ["mix_06", 3, 256]}
+{"lang": "inv_second_seat", "seed": 1, "epoch": 256, "copiers": 599, "ops_copier": 5.9, "ops_other": 5.1, "out": {"random": [0.41, 0.99], "copier": [1.39, 1.38], "other": [0.26, 0.84]}, "key": ["inv_second_seat", 1, 256]}
+{"lang": "inv_second_seat", "seed": 2, "epoch": 256, "copiers": 360, "ops_copier": 7.0, "ops_other": 4.7, "out": {"random": [0.2, 1.18], "copier": [1.57, 1.58], "other": [0.43, 0.91]}, "key": ["inv_second_seat", 2, 256]}
+{"lang": "inv_second_seat", "seed": 3, "epoch": 256, "copiers": 383, "ops_copier": 6.7, "ops_other": 5.0, "out": {"random": [0.16, 1.25], "copier": [1.64, 1.64], "other": [0.49, 0.93]}, "key": ["inv_second_seat", 3, 256]}
+{"lang": "inv_ladder", "seed": 1, "epoch": 256, "copiers": 2, "ops_copier": 7.0, "ops_other": 2.0, "out": {"random": [1.13, 0.0], "copier": [1.71, 1.7], "other": [1.11, 0.0]}, "key": ["inv_ladder", 1, 256]}
+{"lang": "inv_ladder", "seed": 2, "epoch": 256, "copiers": 10, "ops_copier": 7.2, "ops_other": 2.1, "out": {"random": [0.81, 0.0], "copier": [1.22, 1.22], "other": [0.82, 0.0]}, "key": ["inv_ladder", 2, 256]}
+{"lang": "inv_ladder", "seed": 3, "epoch": 256, "copiers": 43, "ops_copier": 6.9, "ops_other": 2.1, "out": {"random": [1.16, 0.0], "copier": [1.47, 1.5], "other": [1.18, 0.0]}, "key": ["inv_ladder", 3, 256]}
+{"lang": "mix_38", "seed": 1, "epoch": 256, "copiers": 0, "ops_copier": 0.0, "ops_other": 2.6, "out": {}, "key": ["mix_38", 1, 256]}
+{"lang": "mix_38", "seed": 2, "epoch": 256, "copiers": 0, "ops_copier": 0.0, "ops_other": 2.4, "out": {}, "key": ["mix_38", 2, 256]}
+{"lang": "mix_38", "seed": 3, "epoch": 256, "copiers": 0, "ops_copier": 0.0, "ops_other": 2.4, "out": {}, "key": ["mix_38", 3, 256]}
+{"lang": "skew_copy_16", "seed": 1, "epoch": 256, "copiers": 0, "ops_copier": 0.0, "ops_other": 12.8, "out": {}, "key": ["skew_copy_16", 1, 256]}
+{"lang": "skew_copy_16", "seed": 2, "epoch": 256, "copiers": 0, "ops_copier": 0.0, "ops_other": 12.9, "out": {}, "key": ["skew_copy_16", 2, 256]}
+{"lang": "skew_copy_16", "seed": 3, "epoch": 256, "copiers": 0, "ops_copier": 0.0, "ops_other": 13.1, "out": {}, "key": ["skew_copy_16", 3, 256]}
+{"lang": "mix_21", "seed": 1, "epoch": 1024, "copiers": 1682, "ops_copier": 49.3, "ops_other": 42.5, "out": {"random": [0.64, 0.69], "copier": [1.24, 1.28], "other": [0.67, 0.68]}, "key": ["mix_21", 1, 1024]}
+{"lang": "mix_21", "seed": 2, "epoch": 1024, "copiers": 1339, "ops_copier": 37.6, "ops_other": 31.0, "out": {"random": [0.66, 0.75], "copier": [1.34, 1.34], "other": [0.7, 0.72]}, "key": ["mix_21", 2, 1024]}
+{"lang": "mix_21", "seed": 3, "epoch": 1024, "copiers": 1238, "ops_copier": 37.7, "ops_other": 33.1, "out": {"random": [0.68, 0.78], "copier": [1.34, 1.34], "other": [0.7, 0.7]}, "key": ["mix_21", 3, 1024]}
+{"lang": "inv_anchor", "seed": 1, "epoch": 1024, "copiers": 607, "ops_copier": 5.8, "ops_other": 5.6, "out": {"random": [0.93, 1.08], "copier": [1.83, 1.84], "other": [0.93, 0.93]}, "key": ["inv_anchor", 1, 1024]}
+{"lang": "inv_anchor", "seed": 2, "epoch": 1024, "copiers": 660, "ops_copier": 6.0, "ops_other": 5.6, "out": {"random": [0.91, 1.13], "copier": [1.82, 1.82], "other": [0.91, 0.93]}, "key": ["inv_anchor", 2, 1024]}
+{"lang": "inv_anchor", "seed": 3, "epoch": 1024, "copiers": 210, "ops_copier": 9.7, "ops_other": 7.1, "out": {"random": [0.93, 1.22], "copier": [1.75, 1.73], "other": [0.93, 0.92]}, "key": ["inv_anchor", 3, 1024]}
+{"lang": "inv_zebra", "seed": 1, "epoch": 1024, "copiers": 0, "ops_copier": 0.0, "ops_other": 12.6, "out": {}, "key": ["inv_zebra", 1, 1024]}
+{"lang": "inv_zebra", "seed": 2, "epoch": 1024, "copiers": 0, "ops_copier": 0.0, "ops_other": 12.5, "out": {}, "key": ["inv_zebra", 2, 1024]}
+{"lang": "inv_zebra", "seed": 3, "epoch": 1024, "copiers": 0, "ops_copier": 0.0, "ops_other": 12.4, "out": {}, "key": ["inv_zebra", 3, 1024]}
+{"lang": "mix_35", "seed": 1, "epoch": 1024, "copiers": 0, "ops_copier": 0.0, "ops_other": 42.5, "out": {}, "key": ["mix_35", 1, 1024]}
+{"lang": "mix_35", "seed": 2, "epoch": 1024, "copiers": 0, "ops_copier": 0.0, "ops_other": 41.2, "out": {}, "key": ["mix_35", 2, 1024]}
+{"lang": "mix_35", "seed": 3, "epoch": 1024, "copiers": 0, "ops_copier": 0.0, "ops_other": 40.2, "out": {}, "key": ["mix_35", 3, 1024]}
+{"lang": "mix_04", "seed": 1, "epoch": 1024, "copiers": 0, "ops_copier": 0.0, "ops_other": 31.9, "out": {}, "key": ["mix_04", 1, 1024]}
+{"lang": "mix_04", "seed": 2, "epoch": 1024, "copiers": 0, "ops_copier": 0.0, "ops_other": 36.5, "out": {}, "key": ["mix_04", 2, 1024]}
+{"lang": "mix_04", "seed": 3, "epoch": 1024, "copiers": 16162, "ops_copier": 33.7, "ops_other": 33.5, "out": {"random": [2.0, 0.35], "copier": [2.0, 2.0], "other": [2.0, 0.28]}, "key": ["mix_04", 3, 1024]}
+{"lang": "mix_20", "seed": 1, "epoch": 1024, "copiers": 130, "ops_copier": 22.6, "ops_other": 14.1, "out": {"random": [0.65, 0.71], "copier": [1.33, 1.29], "other": [0.58, 0.71]}, "key": ["mix_20", 1, 1024]}
+{"lang": "mix_20", "seed": 2, "epoch": 1024, "copiers": 14351, "ops_copier": 15.5, "ops_other": 15.7, "out": {"random": [1.97, 0.48], "copier": [1.94, 1.95], "other": [1.63, 0.72]}, "key": ["mix_20", 2, 1024]}
+{"lang": "mix_20", "seed": 3, "epoch": 1024, "copiers": 14136, "ops_copier": 19.1, "ops_other": 20.5, "out": {"random": [1.98, 0.62], "copier": [1.95, 1.95], "other": [1.3, 1.0]}, "key": ["mix_20", 3, 1024]}
+{"lang": "mix_06", "seed": 1, "epoch": 1024, "copiers": 0, "ops_copier": 0.0, "ops_other": 30.8, "out": {}, "key": ["mix_06", 1, 1024]}
+{"lang": "mix_06", "seed": 2, "epoch": 1024, "copiers": 0, "ops_copier": 0.0, "ops_other": 37.6, "out": {}, "key": ["mix_06", 2, 1024]}
+{"lang": "mix_06", "seed": 3, "epoch": 1024, "copiers": 0, "ops_copier": 0.0, "ops_other": 28.6, "out": {}, "key": ["mix_06", 3, 1024]}
+{"lang": "inv_second_seat", "seed": 1, "epoch": 1024, "copiers": 2130, "ops_copier": 10.1, "ops_other": 7.3, "out": {"random": [0.6, 1.32], "copier": [1.74, 1.74], "other": [0.61, 1.01]}, "key": ["inv_second_seat", 1, 1024]}
+{"lang": "inv_second_seat", "seed": 2, "epoch": 1024, "copiers": 666, "ops_copier": 9.5, "ops_other": 7.4, "out": {"random": [0.41, 1.09], "copier": [1.51, 1.51], "other": [0.39, 0.89]}, "key": ["inv_second_seat", 2, 1024]}
+{"lang": "inv_second_seat", "seed": 3, "epoch": 1024, "copiers": 151, "ops_copier": 10.2, "ops_other": 8.0, "out": {"random": [0.59, 1.11], "copier": [1.47, 1.49], "other": [0.27, 0.94]}, "key": ["inv_second_seat", 3, 1024]}
+{"lang": "inv_ladder", "seed": 1, "epoch": 1024, "copiers": 6, "ops_copier": 6.3, "ops_other": 2.1, "out": {"random": [0.46, 0.0], "copier": [0.68, 0.67], "other": [0.49, 0.0]}, "key": ["inv_ladder", 1, 1024]}
+{"lang": "inv_ladder", "seed": 2, "epoch": 1024, "copiers": 145, "ops_copier": 7.6, "ops_other": 2.9, "out": {"random": [1.36, 0.0], "copier": [1.58, 1.59], "other": [1.37, 0.02]}, "key": ["inv_ladder", 2, 1024]}
+{"lang": "inv_ladder", "seed": 3, "epoch": 1024, "copiers": 5273, "ops_copier": 9.6, "ops_other": 6.2, "out": {"random": [1.75, 0.0], "copier": [1.9, 1.88], "other": [1.85, 0.07]}, "key": ["inv_ladder", 3, 1024]}
+{"lang": "mix_38", "seed": 1, "epoch": 1024, "copiers": 0, "ops_copier": 0.0, "ops_other": 4.5, "out": {}, "key": ["mix_38", 1, 1024]}
+{"lang": "mix_38", "seed": 2, "epoch": 1024, "copiers": 0, "ops_copier": 0.0, "ops_other": 4.4, "out": {}, "key": ["mix_38", 2, 1024]}
+{"lang": "mix_38", "seed": 3, "epoch": 1024, "copiers": 0, "ops_copier": 0.0, "ops_other": 4.1, "out": {}, "key": ["mix_38", 3, 1024]}
+{"lang": "skew_copy_16", "seed": 1, "epoch": 1024, "copiers": 0, "ops_copier": 0.0, "ops_other": 17.0, "out": {}, "key": ["skew_copy_16", 1, 1024]}
+{"lang": "skew_copy_16", "seed": 2, "epoch": 1024, "copiers": 0, "ops_copier": 0.0, "ops_other": 17.1, "out": {}, "key": ["skew_copy_16", 2, 1024]}
+{"lang": "skew_copy_16", "seed": 3, "epoch": 1024, "copiers": 0, "ops_copier": 0.0, "ops_other": 17.0, "out": {}, "key": ["skew_copy_16", 3, 1024]}
