@@ -42,7 +42,7 @@ Traced back, the winning family's founder failed the copy test in all 15 soups o
 | 14-18 | 54 | 39 | 9 | 31 | 10 | 4 |
 | 18-24 | 30 | 29 | 0 | 22 | 5 | 3 |
 
-Where copiers are common, a random one founds the family. Where they are rare, the soup makes its first copier out of programs that are not: at 18-24 bits, 29 of the 30 random soups held no copier at all, and 21 of those 29 had one in the winning family by epoch 48. Mutation is too slow to explain that. By then it has changed about 12,000 programs, and copiers are rarer than 1 in 260,000. So H2 is not literally the wait for a lucky draw. It ranks languages well because the odds of drawing a copier and of making one usually go together. These five are the ones where they do not. (Only fast takeovers could be traced, so slow languages may differ.)
+Where copiers are common, a random one founds the family. Where they are rare, the soup makes its first copier out of programs that are not: at 18-24 bits, 29 of the 30 random soups held no copier at all, and 21 of those 29 had one in the winning family by epoch 48. Mutation is unlikely to explain that. By then it has changed about 12,000 programs, and copiers are rarer than 1 in 260,000. So H2 is not literally the wait for a lucky draw. It ranks languages well because the odds of drawing a copier and of making one usually go together. These five are the ones where they do not. (Only fast takeovers could be traced, so slow languages may differ.)
 
 **The same count does not explain every miss.** One meeting also multiplies copiers in `inv_anchor` (50 to 577 per million) and `mix_21` (21 to 150), which were taken over *later* than predicted.
 

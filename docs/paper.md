@@ -127,7 +127,7 @@ This turned out to be the usual route wherever replicators are rare. We traced a
 | 14-18 | 54 | 39 | 9 | 31 | 14 |
 | 18-24 | 30 | 29 | 0 | 22 | 8 |
 
-At 18-24 bits, 21 of the 29 soups that started without a copier had one in the winning family by epoch 48. Mutation is too slow to explain that: by then it has changed about 12,000 programs, and copiers are rarer than 1 in 260,000. So H2 is not literally the wait for a lucky draw. It predicts well, we suggest, because languages where a copier is easy to draw are usually ones where it is easy to make. CHILD_SECTION
+At 18-24 bits, 21 of the 29 soups that started without a copier had one in the winning family by epoch 48. Mutation is unlikely to explain that: by then it has changed about 12,000 programs, and copiers are rarer than 1 in 260,000. So H2 is not literally the wait for a lucky draw. It predicts well, we suggest, because languages where a copier is easy to draw are usually ones where it is easy to make. CHILD_SECTION
 
 **Stepping stones.** In `inv_fenced_ladder`, each instruction copies one byte. H2 puts the chance of a replicator at 1 in 2^41, and none of the three random soups we traced held one. All ten soups were taken over by epoch 72. The share of programs able to copy at least 6 bytes of themselves rose from 2% to 40% by epoch 32 and 100% by epoch 64. The shares for 8, 10 and 12 bytes followed in turn. `inv_locked_ladder` climbed the same way and took 200 to 352 epochs. This is the mechanism we had first proposed as H3. It is real, but we saw it in only two languages, and having many partial copiers is not enough. `inv_ladder` had more of them, showed no climb in 240 epochs, and was taken over only at epochs 896 to 2,112.
 
