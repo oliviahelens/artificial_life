@@ -1,4 +1,4 @@
-"""Extra checks asked for by the hostile review of the paper (27 December 2026). Post hoc: none of this was preregistered. python3 scripts/review.py (about 2 min)"""
+"""Extra checks asked for by the hostile review of the paper (27 December 2026). Post hoc: none of this was preregistered. python3 scripts/review.py (about 40 s)"""
 import re
 from analyze import *
 R = Path(__file__).resolve().parent.parent; S = merge(load(R/'runs/phase2_scores.jsonl'), load(R/'runs/h1.jsonl')); H1 = {r['lang']: r for r in load(R/'runs/h1.jsonl')}; F = {r['name']: r for r in csv.DictReader(open(R/'langs/families.csv'))}
@@ -33,3 +33,10 @@ if __name__ == '__main__':
     print(f'8. fewest H1 values that must be too high, chosen by hindsight, to erase the lead: {len(worst)}; {sum(a-b >= 4 for _, a, b in worst)} of them by 4 or more'); print('  ', ', '.join(f'{l} {a}->{b}' for l, a, b in worst))
     print('9. density and skew: takeovers of 10, by which ops have more byte codes'); T |= soups('runs/train.jsonl')
     for k in ('dens', 'skew_heads', 'skew_loop', 'skew_copy', 'skew_arith'): print(f'  {k:10}', ', '.join(f"{l.split('_')[-1]} codes: {sum(e < INF for e, _ in T[l])}" for l in sorted((l for l in T if l.startswith(k+'_') and l.split('_')[-1].isdigit()), key=lambda l: int(l.split('_')[-1]))))
+    T = soups('runs/heldout.jsonl'); mid = lambda l: 14 <= S[l]['bits'] <= 40; show('10. held out, H2 between 14 and 40 bits (the range the larger soups were picked from)', V(T), *pair_table({l: v for l, v in T.items() if mid(l)}), twin); show('10. held out, H2 below 14 bits', V(T), *pair_table({l: v for l, v in T.items() if S[l]['bits'] < 14}), twin)
+    big = load(R/'runs/large.jsonl'); keys = {(r['lang'], r['seed']) for r in big}; sizes = {'131,072': defaultdict(list), '16,384': defaultdict(list)}; late = {k: defaultdict(float) for k in sizes}
+    for k, rows in (('131,072', big), ('16,384', [r for r in load(R/'runs/heldout.jsonl') if (r['lang'], r['seed']) in keys])):
+        for r in rows: l = r['lang'].split('/')[-1]; sizes[k][l].append(seen(r)); late[k][l] += math.log2(when(r) if when(r) > 0 else 2*r['epochs'])/5
+    fall = {l: late['16,384'][l]-late['131,072'][l] for l in late['16,384']}; f = sorted(fall.values())
+    for k, other in (('16,384', '131,072'), ('131,072', '16,384')): print(f"11. the 20 languages at {k} programs, seeds 1-5: {sum(e < INF for v in sizes[k].values() for e, _ in v)} of 100 taken over"); show(f'    each score, and the mean lateness seen at {other}', {**V(sizes[k]), 'other size': dict(late[other])}, *pair_table(sizes[k]), twin, n=2000)
+    print(f'    times sooner in the larger soups, none counted as 32,000: median {2**((f[9]+f[10])/2):.1f}; '+', '.join(f'{l} {2**x:.1f}' for l, x in sorted(fall.items(), key=lambda t: t[1])))

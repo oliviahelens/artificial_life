@@ -31,9 +31,11 @@ Take two tanks from different languages, and ask which was taken over first. A c
 - **Length is right 75% of the time.**
 - **Odds are right 84% of the time.**
 
+Much of that comes from telling easy languages from hopeless ones. Among the in-between languages it's 63% for length and 71% for odds.
+
 So the guess in the paper pointed the right way, but length is half the story. When two languages have similar odds, knowing which has the shorter self-copier is no better than a coin (52%).
 
-The other half is simple. Take the shortest self-copier and account for how rare its instructions are, and you're right about 80 to 82% of the time. We couldn't show that our elaborate count of *every* possible self-copier does better than that. Length, plus how common the parts are: that's most of it.
+The other half is simple. Take the shortest self-copier and account for how rare its instructions are, and you're right about 80 to 82% of the time. We couldn't show that our elaborate count of *every* possible self-copier does better than that. Length, plus how common the parts are: that's most of what we could predict.
 
 ## The part I didn't expect
 
@@ -59,7 +61,9 @@ In some languages self-copiers arrive right on time and then get nowhere, becaus
 
 ## What this doesn't show
 
-These are toy languages, all built on one kind of machine, and none of them is like SUBLEQ. We built some of them to make the two theories disagree. Without those, the gap shrinks from 9 points to 6. One tank design, one mutation rate. Finding the shortest self-copier is a search, so we may have missed a shorter one somewhere.
+The odds don't settle everything. We re-ran 20 in-between languages in tanks eight times bigger. Takeovers came about seven times sooner, and the quick languages stayed quick. But in those 20 the odds were barely better than a coin at either size (57% and 55%). Something we haven't measured decides much of the order there.
+
+These are toy languages, all built on one kind of machine, and none of them is like SUBLEQ. We built some of them to make the two theories disagree. Without those, the gap shrinks from 9 points to 6. Apart from those bigger tanks, there was one tank design and one mutation rate. Finding the shortest self-copier is a search, so we may have missed a shorter one somewhere.
 
 Only the bet itself was fixed in advance. The founders, the ladders and the failures came from looking afterwards, in a few tanks per language and mostly in the quick ones. They are leads, not findings.
 

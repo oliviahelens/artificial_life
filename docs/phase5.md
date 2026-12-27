@@ -67,4 +67,18 @@ The total fits every theory, as we said it would. It fits partly by luck: `inven
 
 ## Larger soups
 
-Twenty of these languages at 131,072 programs, seeds 1-5, are running. The results will be added here.
+Twenty held-out languages from 14 to 40 bits, seeds 1-5, at 131,072 programs instead of 16,384. Preregistered as descriptive only.
+
+| 100 soups at each size | 16,384 | 131,072 |
+|---|---|---|
+| Taken over | 65 | 84 |
+| H1 | 0.459 | 0.447 |
+| H2 | 0.571 | 0.552 |
+| H3 | 0.624 | 0.613 |
+
+- **The ranking of languages holds** at the 2024 paper's scale: rank correlation 0.91. The median language was taken over 7 times sooner.
+- **Our scores barely predict that ranking in these 20.** The 95% intervals include a coin toss for every score at both sizes. It is not all noise: the mean takeover time at one size orders the other at 0.80 to 0.83.
+- **The scores mostly separate easy from hard.** In all 60 held-out languages from 14 to 40 bits (post hoc, 10 seeds) it is H1 0.626, H2 0.715, H3 0.749. H2's lead there is +0.088 (+0.007 to +0.175).
+- **More programs help waiting, not stalling.** `mix_38` was taken over 34 times sooner. `inv_zebra` was never taken over at either size, `inv_anchor` in 2 of 5 small soups and none of 5 large ones, and `mix_21` in 1 of 5 and 2 of 5.
+
+From `scripts/scale.py`; intervals and the two post hoc figures from checks 10 and 11 in `scripts/review.py`.

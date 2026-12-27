@@ -4,7 +4,7 @@
 
 ## Abstract
 
-When random programs are repeatedly paired, run and allowed to overwrite each other, some soups are taken over by programs that copy themselves. Whether this happens depends strongly on the programming language. Agüera y Arcas et al. (2024) suggested that the length of the shortest self-replicator matters. We tested that against a rival, the total probability that a random program replicates, on small two-head tape languages. Every score was computed without running a soup. We settled the scores and analysis on 125 languages, locked them, and then ran 1,190 soups in 119 others. Probability ranked takeover times better than length: concordance 0.838 against 0.752, a lead of 0.086 (97.5% interval 0.048 to 0.138). A simple formula, length times the rarity of the instructions, came close (0.803 to 0.823, depending on how rarity is counted). So length matters mainly together with how common the instructions are. In a follow-up that was not preregistered, we traced the founder of the winning family in 207 soups that were taken over quickly. Where random replicators are common, the founder usually was one. Where they are rarer than 1 in 2^18, it never was (0 of 30). In 29 of those 30 the random soup held no replicator at all: the soup made its first one from programs that could not replicate.
+When random programs are repeatedly paired, run and allowed to overwrite each other, some soups are taken over by programs that copy themselves. Whether this happens depends strongly on the programming language. Agüera y Arcas et al. (2024) suggested that the length of the shortest self-replicator matters. We tested that against a rival, the total probability that a random program replicates, on small two-head tape languages. Every score was computed without running a soup. We settled the scores and analysis on 125 languages, locked them, and then ran 1,190 soups in 119 others. Probability ranked takeover times better than length: concordance 0.838 against 0.752, a lead of 0.086 (97.5% interval 0.048 to 0.138). A simple formula, length times the rarity of the instructions, came close (0.803 to 0.823, depending on how rarity is counted). So length matters mainly together with how common the instructions are. The scores separate easy languages from hard ones better than they order the middle: among the 60 held-out languages between 14 and 40 bits, probability scored 0.715 and length 0.626. In a follow-up that was not preregistered, we traced the founder of the winning family in 207 soups that were taken over quickly. Where random replicators are common, the founder usually was one. Where they are rarer than 1 in 2^18, it never was (0 of 30). In 29 of those 30 the random soup held no replicator at all: the soup made its first one from programs that could not replicate.
 
 ## 1. Introduction
 
@@ -101,7 +101,20 @@ Both rivals beat length, in every check. We had predicted about 0.85 for H2 and 
 
 ## 4. Larger soups
 
-LARGE_SECTION
+As preregistered, we reran 20 held-out languages with 131,072 programs (5 soups each), evenly spaced in H2 rank between 14 and 40 bits. This part was planned as descriptive only.
+
+| 100 soups at each size | 16,384 programs | 131,072 programs |
+|---|---|---|
+| Taken over | 65 | 84 |
+| H1 | 0.459 (0.321 to 0.583) | 0.447 (0.280 to 0.578) |
+| H2 | 0.571 (0.352 to 0.713) | 0.552 (0.276 to 0.722) |
+| H3 | 0.624 (0.437 to 0.791) | 0.613 (0.373 to 0.773) |
+| Mean takeover time at the other size (post hoc) | 0.796 (0.678 to 0.913) | 0.828 (0.720 to 0.930) |
+
+- **The order of languages holds at both sizes.** The rank correlation between mean takeover times is 0.91. The median language was taken over 7 times sooner in soups 8 times larger.
+- **Our scores hardly capture that order in these 20.** H1 did no better than chance at either size, and the intervals for H2 and H3 include chance too. The last row shows that there was an order to find.
+- **So the scores are better at telling easy languages from hard ones than at ordering the middle.** Across all 60 held-out languages between 14 and 40 bits (post hoc, 10 soups each) H1 scored 0.626, H2 0.715 and H3 0.749. H2's lead there was 0.088 (0.007 to 0.175), about the same as overall.
+- **Size helped waiting, not stalling.** Section 5 traces four of these 20. In `mix_38`, a random soup of the usual size often holds no replicator, while one 8 times larger should hold about three. Takeover there came 34 times sooner, the largest gain. In the other three, replicators arrive but fail to spread. `inv_zebra` was never taken over at either size, `inv_anchor` in 2 of 5 small soups and none of 5 large ones, and `mix_21` in 1 of 5 and 2 of 5.
 
 ## 5. What probability misses
 
@@ -164,7 +177,8 @@ The new count repairs the misses that suggested it. Elsewhere the gain is small 
 - **The margin could be small.** The interval for H2's lead starts at 0.048, just under the 0.05 we had set as the smallest margin that matters.
 - **H1 is an upper bound.** A missed shorter replicator would favour H2. The last search before locking changed 13 of 244 values, 11 of them downwards. Some real replicators work in only 1 layout in 1,400, and the longest sequences were tried in fewer layouts than that in many languages.
 - **H2 is unchecked where replicators are rare.** Above about 23 bits, plain drawing finds too few to compare. About a quarter of the held-out languages lie there.
-- **One soup design.** One tape length, one mutation rate, mostly one soup size.
+- **The middle is poorly ordered.** In the 20 languages of section 4, no score was clearly better than chance.
+- **One soup design.** One tape length and one mutation rate. A second soup size was tried on only 20 languages.
 - **One team, one engine.** The tests, scores and soups share code, though a second interpreter agrees with it.
 - **Section 5 follows the results.** It traces only a few soups per language, and only languages taken over quickly could be compared.
 
