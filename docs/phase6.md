@@ -95,7 +95,7 @@ So copiers lose ground whenever they meet the rest of the soup. In `mix_21` they
 | Held-out without those five | +0.005 (−0.004 to 0.017) | +0.018 (0.005 to 0.040) | +0.024 (0.009 to 0.048) |
 | Training, 125 languages | +0.005 (−0.001 to 0.011) | +0.025 (0.002 to 0.052) | +0.029 (0.007 to 0.057) |
 
-Copiers became more than twice as common in 37 languages and clearly rarer (over 0.5 bits) in 3. The row without the five was added after I saw the other two. A fair test needs new languages.
+After a meeting, copiers were more than twice as common as H2 says in 37 languages and clearly rarer (over 0.5 bits) in 3. The row without the five was added after I saw the other two. A fair test needs new languages.
 
 ## Limits
 

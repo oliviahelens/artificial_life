@@ -129,7 +129,7 @@ This turned out to be the usual route wherever replicators are rare. We traced a
 
 At 18-24 bits, 21 of the 29 soups that started without a copier had one in the winning family by epoch 48. Mutation is unlikely to explain that: by then it has changed about 12,000 programs, and copiers are rarer than 1 in 260,000. So H2 is not literally the wait for a lucky draw. It predicts well, we suggest, because languages where a copier is easy to draw are usually ones where it is easy to make.
 
-**Counting after a meeting helps, but mostly where we got the idea.** For all 244 languages we counted copiers after every program had met one random partner: 1 million programs each, 80,000 in the 14 languages where copiers are commonest. Only 97 languages gave the 5 copiers needed for an estimate; the rest kept H2. In 37 languages copiers were more than twice as common as H2 says.
+**Counting after a meeting helps, but mostly where we got the idea.** For all 244 languages we counted copiers after every program had met one random partner: 1 million programs each, at least 80,000 in the 14 languages where copiers are commonest. Only 97 languages gave the 5 copiers needed for an estimate; the rest kept H2. In 37 languages copiers were more than twice as common as H2 says.
 
 | Lead over H2 (95%) | Count after one meeting | H3 | H3 using the new count |
 |---|---|---|---|
