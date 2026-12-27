@@ -176,7 +176,7 @@ The new count repairs the misses that suggested it. Elsewhere the gain is small 
 - **The collection sets the size of the lead.** It was built so that H1 and H2 would disagree. Without the languages designed for that, the lead is 0.061, not 0.086.
 - **The margin could be small.** The interval for H2's lead starts at 0.048, just under the 0.05 we had set as the smallest margin that matters.
 - **H1 is an upper bound.** A missed shorter replicator would favour H2. The last search before locking changed 13 of 244 values, 11 of them downwards. Some real replicators work in only 1 layout in 1,400, and the longest sequences were tried in fewer layouts than that in many languages.
-- **H2 is unchecked where replicators are rare.** Above about 23 bits, plain drawing finds too few to compare. About a quarter of the held-out languages lie there.
+- **H2 is unchecked where replicators are rare.** Above about 23 bits, plain drawing finds too few to compare. A third of the held-out languages (39) lie there, 11 of them with no known replicator.
 - **The middle is poorly ordered.** In the 20 languages of section 4, no score was clearly better than chance.
 - **One soup design.** One tape length and one mutation rate. A second soup size was tried on only 20 languages.
 - **One team, one engine.** The tests, scores and soups share code, though a second interpreter agrees with it.
