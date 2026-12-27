@@ -15,3 +15,5 @@
 {"lang": "mix_38", "seed": 3, "epoch": 256, "copiers": 0, "tried": 1000000, "found": 1, "key": ["mix_38", 3, 256]}
 {"lang": "mix_35", "seed": 1, "epoch": 256, "copiers": 0, "tried": 1000000, "found": 1, "key": ["mix_35", 1, 256]}
 {"lang": "mix_35", "seed": 2, "epoch": 256, "copiers": 0, "tried": 1000000, "found": 0, "key": ["mix_35", 2, 256]}
+{"lang": "mix_35", "seed": 3, "epoch": 256, "copiers": 0, "tried": 1000000, "found": 0, "key": ["mix_35", 3, 256]}
+{"lang": "inv_zebra", "seed": 1, "epoch": 256, "copiers": 0, "tried": 1000000, "found": 0, "key": ["inv_zebra", 1, 256]}
