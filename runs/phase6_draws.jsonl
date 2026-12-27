@@ -6,3 +6,7 @@
 {"lang": "/home/user/artificial_life/langs/families/inv_domino.lang", "seed": 2, "programs": 250000, "copiers": 0, "after_one_meeting": 23396, "pairs_newly_with": 11698, "key": ["inv_domino", 2]}
 {"lang": "/home/user/artificial_life/langs/families/inv_domino.lang", "seed": 3, "programs": 250000, "copiers": 0, "after_one_meeting": 23570, "pairs_newly_with": 11785, "key": ["inv_domino", 3]}
 {"lang": "/home/user/artificial_life/langs/families/inv_domino.lang", "seed": 4, "programs": 250000, "copiers": 0, "after_one_meeting": 23524, "pairs_newly_with": 11762, "key": ["inv_domino", 4]}
+{"lang": "/home/user/artificial_life/langs/families/mix_21.lang", "seed": 1, "programs": 250000, "copiers": 4, "after_one_meeting": 41, "pairs_newly_with": 38, "key": ["mix_21", 1]}
+{"lang": "/home/user/artificial_life/langs/families/mix_21.lang", "seed": 2, "programs": 250000, "copiers": 7, "after_one_meeting": 47, "pairs_newly_with": 42, "key": ["mix_21", 2]}
+{"lang": "/home/user/artificial_life/langs/families/mix_21.lang", "seed": 3, "programs": 250000, "copiers": 7, "after_one_meeting": 31, "pairs_newly_with": 28, "key": ["mix_21", 3]}
+{"lang": "/home/user/artificial_life/langs/families/mix_21.lang", "seed": 4, "programs": 250000, "copiers": 3, "after_one_meeting": 31, "pairs_newly_with": 30, "key": ["mix_21", 4]}
