@@ -3,6 +3,9 @@ python3 scripts/exceptions.py --pick                          the 20, by rule
 python3 scripts/exceptions.py --out runs/phase6_lines.jsonl   family lines (early ones) and copier counts (late ones); resumable, like the next two
 python3 scripts/exceptions.py --meet runs/phase6_meet.jsonl   late ones: what a copier leaves behind when it meets a random program, a copier or another resident
 python3 scripts/exceptions.py --draws runs/phase6_draws.jsonl all 20: copiers among random programs, before and after one meeting
+python3 scripts/exceptions.py --rungs runs/phase6_rungs.jsonl how far programs can copy themselves over time, in the three ladder languages
+python3 scripts/exceptions.py --mutants runs/phase6_mutants.jsonl  the four that waited longest: does the supply of new copiers dry up?
+python3 scripts/exceptions.py --after runs/phase6_after.jsonl all 244 languages: copiers after one meeting (exploratory)
 Rule: the model locked in docs/predictions.csv turns bits into an expected log2 takeover epoch. Both that and what was seen (mean over 10 seeds, no takeover = 15)
 are held between 3 and 15; the 20 with the largest gap are taken. A language with no known copier is expected at 15."""
 import argparse, json, subprocess, sys
@@ -22,7 +25,7 @@ def pick(n=20):
         out.append((seen-exp, l, seen, exp, dict(sorted(v))))
     return sorted(out, key=lambda x: -abs(x[0]))[:n]
 if __name__ == '__main__':
-    a = argparse.ArgumentParser(); a.add_argument('--pick', action='store_true'); a.add_argument('--out'); a.add_argument('--meet'); a.add_argument('--draws'); a.add_argument('--seeds', type=int, default=3); a.add_argument('--epochs', type=int, default=4096); a.add_argument('--workers', type=int, default=4); a = a.parse_args(); P = pick()
+    a = argparse.ArgumentParser(); a.add_argument('--pick', action='store_true'); a.add_argument('--out'); a.add_argument('--meet'); a.add_argument('--draws'); a.add_argument('--rungs'); a.add_argument('--mutants'); a.add_argument('--after'); a.add_argument('--seeds', type=int, default=3); a.add_argument('--epochs', type=int, default=4096); a.add_argument('--workers', type=int, default=4); a = a.parse_args(); P = pick()
     if a.pick:
         for g, l, s, e, t in P: print(f'{g:+5.1f}  {l:20} seen {s:4.1f}, expected {e:4.1f} (log2 epochs)  {sum(x > 0 for x in t.values())} of {len(t)} taken over')
     X = R/'engine/ancestry'
@@ -37,3 +40,7 @@ if __name__ == '__main__':
     if a.out: sweep(a.out, [((l, s, 'line'), ('line', F(l), s, 14, t[s], 1 if l == 'inv_domino' else 8)) for l, t in early for s in S if t[s] > 0]+[((l, s, 'census'), ('census', F(l), s, 14, a.epochs)) for l in late for s in S])
     if a.meet: sweep(a.meet, [((l, s, e), ('meet', F(l), s, 14, e)) for e in (64, 256, 1024) for l in late for s in S])
     if a.draws: sweep(a.draws, [((l, s), ('draws', F(l), s, 250)) for _, l, *_ in P for s in range(1, (65 if l in ('set_bothip_4', 'mix_11', 'mix_05') else 5))])
+    if a.rungs: sweep(a.rungs, [((l, s), ('rungs', F(l), s, 14, e)) for l, e in (('inv_fenced_ladder', 80), ('inv_locked_ladder', 256), ('inv_ladder', 256)) for s in S])
+    if a.mutants: sweep(a.mutants, [((l, s, e), ('mutants', F(l), s, 14, e, 1000)) for e in (0, 256, 1024) for l in ('mix_38', 'mix_35', 'inv_zebra', 'skew_copy_16') for s in S])
+    if a.after:
+        have = lambda l: (R/f'langs/families/{l}.lang'); names = sorted(p.stem for p in (R/'langs/families').glob('*.lang')); sweep(a.after, [((l, s), ('draws', have(l), s, 250)) for s in range(1, 5) for l in names])

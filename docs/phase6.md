@@ -1,0 +1,80 @@
+# Phase 6: the 20 languages improbability got most wrong
+
+27 December 2026. Everything here was looked at after the held-out result, so it explains and suggests; it proves nothing about new languages. The 20 were picked by a fixed rule (`scripts/exceptions.py --pick`): the largest gap between the takeover time H2 predicted and the one seen, in doublings. Unless stated otherwise, traces cover 3 soups per language.
+
+## In short
+
+H2 asks: how likely is a random program to copy itself? The misses show five things that question leaves out.
+
+| What the score missed | Languages | Effect |
+|---|---|---|
+| **The parent is not a copier, but its child is** | `inv_domino` `inv_crystal` `set_bothip_4` `mix_11` `mix_05` | sooner |
+| **Stepping stones** | `inv_fenced_ladder` `inv_locked_ladder` | sooner |
+| **Fragments that spread without ever copying themselves properly** | `inv_stub` `inv_conveyor` (and partly `mix_05`) | sooner |
+| **Copiers arrive on time, then stall or crash** | `mix_21` `inv_anchor` `inv_second_seat` `mix_06` | later |
+| **The first copiers are too poor to spread** | `mix_20` `mix_04` `inv_zebra` `inv_ladder` | later |
+| Not explained by a mechanism: few copiers at the start, then a long wait | `mix_38` `mix_35` `skew_copy_16` | later |
+
+## Sooner than predicted
+
+**Parent and child.** Copiers per million programs, in the random soup and after every program has met one random partner:
+
+| Language | Random | After one meeting | Programs tried |
+|---|---|---|---|
+| `inv_crystal` | 81 | 861,514 | 1 million |
+| `inv_domino` | 0 | 93,472 | 1 million |
+| `mix_05` | 2.9 | 170 | 16 million |
+| `mix_11` | 1.0 | 30 | 16 million |
+| `set_bothip_4` | 0.1 (2 found) | 5.7 | 16 million |
+
+In `inv_domino`, any program whose first byte is a copy instruction turns the whole tape into that one byte. The parent looks nothing like its child, so it fails the copy test, but the child copies itself perfectly.
+
+Traced back, the winning family's founder failed the copy test in all 15 soups of these five languages (3 each). In 12 of the 15, a descendant one to three births later passed it. The other three were `mix_05` (2), where 8-byte fragments also spread, and `mix_11` (1).
+
+**Stepping stones.** No program in the six random soups passed the copy test. The founders of the winning families left between 0 and 4 bytes of themselves in a random partner, averaged over both seats, and their descendants left more and more. Share of programs that copy at least this many of their own bytes into a random partner, `inv_fenced_ladder`, mean of 3 soups:
+
+| Epoch | 2 bytes | 4 | 6 | 8 | 10 | 12 |
+|---|---|---|---|---|---|---|
+| 0 | 25% | 6% | 2% | 0.40% | 0.11% | 0.04% |
+| 16 | 76% | 30% | 8% | 2% | 0.68% | 0.28% |
+| 32 | 99% | 84% | 40% | 12% | 3% | 1% |
+| 48 | 100% | 100% | 89% | 49% | 16% | 5% |
+| 64 | 100% | 100% | 100% | 93% | 57% | 21% |
+| 80 | 100% | 100% | 100% | 100% | 95% | 66% |
+
+Each step becomes common before the next one takes off. That is H3 as PLAN.md first meant it, a supply of partial copiers that improve step by step, and here it is real: H2 put the chance of a copier at 1 in 2^41, and all 10 soups were taken over by epoch 72.
+
+**Why ladders do not always work.** `inv_ladder` has the same one-byte copy instruction and far more partial copiers at the start, yet nothing climbed for 240 epochs in any of the 3 soups. A likely reason, from reading the rules rather than testing them: with no halt instruction the partner's copy instructions also work for the first program, so being a better copier earns little.
+
+**Fragments.** `inv_stub` copies 10 bytes and can never reach the 12 the copy test needs. `inv_conveyor` copies everything 3 bytes out of place each time, which the test rejects. Neither ever produced a program that passed. Both show takeover at epoch 512 in every soup only because that is the first time the rule looks at soups without copiers; the real moment was probably earlier.
+
+## Later than predicted
+
+**On time, then stalled.** In `mix_21`, `inv_anchor` and `inv_second_seat`, copiers reached 5% of the soup by epoch 72 in all 30 soups. Then they usually stayed a minority. Copiers left after a copier meets one other program (2 = it copied itself, 1 = no gain), at epoch 64, one figure per soup:
+
+| Language | Meets another copier | Meets any other resident |
+|---|---|---|
+| `mix_21` | 0.88, 0.73, 0.93 | 0.66, 0.55, 0.75 |
+| `inv_anchor` | 1.83, 1.75, 1.21 | 0.94, 0.92, 0.92 |
+| `inv_second_seat` | 1.46, 1.59, 1.58 | 0.76, 0.68, 0.72 |
+
+So copiers lose ground whenever they meet the rest of the soup.
+
+**Boom and bust.** In `mix_06`, copiers passed 5% in 8 of 10 soups and never lasted. In one soup they reached 90% by epoch 128 and were almost gone by epoch 512. Its programs still held the family's bytes, but scrambled: the commonest opening (24 bytes) went from 4,067 programs to 114 between epochs 128 and 256.
+
+**Poor first copiers.** `mix_20` starts with about 40 copiers and `mix_04` with about 9, but most cannot hold their numbers. In `mix_20` a copier meeting a random program left about 0.5 copiers at epoch 64, and 1.2-1.3 at epoch 1,024 in the two soups taken over by then: takeover waited for a better copier. In `inv_zebra` one copier in about 500 founds a family, which H3 does account for.
+
+## What this suggests
+
+1. **Count children, not parents.** The chance that one meeting of two random programs leaves a copier is as easy to measure as H2.
+2. **Count only copiers that spread.** H3's founding chance asks whether the copies look like the parent. It should ask whether they can copy themselves.
+3. **Stepping stones need their own score.** Having many partial copiers is not enough (`inv_ladder`); a better partial copier must also leave more offspring.
+
+Whether the first suggestion helps across all 244 languages is being measured; the result will be added here.
+
+## Limits
+
+- Causes were assigned by me from traces, not by an automatic rule.
+- A family line follows bytes: a program counts as a child if one meeting leaves it with 8 or more different bytes of its partner (1 for `inv_domino`, whose copies are all the same byte).
+
+Data: `runs/phase6_*.jsonl`. Code: `scripts/exceptions.py`, `tools/ancestry.c`; `tests/test_ancestry.py` checks that the tool follows exactly the soups the engine ran.

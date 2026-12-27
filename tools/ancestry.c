@@ -3,6 +3,8 @@
    ancestry census <lang> <seed> <log2n> <epochs> [every]   how many programs in the whole soup pass the copy test, over time
    ancestry meet <lang> <seed> <log2n> <epochs>             at that epoch: how many of the 2 programs are copiers after a copier has met a random program, a copier, or a non-copier of this soup
    ancestry draws <lang> <seed> <thousands>                 copiers among random programs, and among the same programs after one meeting in random pairs
+   ancestry rungs <lang> <seed> <log2n> <epochs>            stepping stones: share of programs that copy at least 2, 4, 6, 8, 10, 12 different bytes of themselves into a random partner, over time
+   ancestry mutants <lang> <seed> <log2n> <epochs> <thousands>   copiers among programs of that epoch after one random byte change, copiers themselves left out (epoch 0: the random soup)
    In `line`, a program is a child of its partner if one meeting leaves it holding at least `least` (default 8) different bytes of the partner. */
 #define main spark_main
 #include "../engine/spark.c"
@@ -33,7 +35,16 @@ static int meetings(char**v){lang(v[2]);seed(atoll(v[3]));int N=1<<atoi(v[4]),E=
  const char*K[]={"random","copier","other"};if(nc)for(int k=0,g=0;k<3;k++){if(k==2&&!nn)continue;double m[2]={0,0};for(int r=0;r<4000;r++){u8 t[T];int s=r&1;memcpy(t+s*H,S+(size_t)q[rnd()%nc]*H,H);u8*o=t+(1-s)*H;if(k==0)fresh(o,H);else memcpy(o,S+(size_t)(k==1?q[rnd()%nc]:q[N-1-rnd()%nn])*H,H);run(t);m[s]+=pass(t)+pass(t+H);}
   printf("%s\"%s\":[%.2f,%.2f]",g++?",":"",K[k],m[0]/2000,m[1]/2000);}
  puts("}}");return 0;}
-int main(int c,char**v){setvbuf(stdout,0,_IOFBF,1<<20);if(!strcmp(v[1],"draws"))return draws(v);if(!strcmp(v[1],"meet"))return meetings(v);int L=!strcmp(v[1],"line");lang(v[2]);seed(atoll(v[3]));int N=1<<atoi(v[4]),E=atoi(v[5]),X=c>6?atoi(v[6]):L?8:256;size_t tot=(size_t)N*H;u8*S=malloc(tot);for(size_t i=0;i<tot;i++)S[i]=rnd()>>56;
+static char*base(char*f){char*b=strrchr(f,'/');b=strdup(b?b+1:f);b[strcspn(b,".")]=0;return b;}
+/* Best seat, 8 tries each: how many different bytes of itself a program leaves in a random partner. */
+static int most(u8*P){int best=0;for(int z=0;z<2;z++){int m=0;for(int r=0;r<8;r++){u8 t[T],h[T]={0};uint32_t o[T];fresh(t,T);memcpy(t+z*H,P,H);for(int k=0;k<T;k++)o[k]=k+1;trun(t,o,h);u64 b=0;for(int k=0;k<H;k++){int f=(int)o[(1-z)*H+k]-1;if(f>=0&&f/H==z)b|=1ULL<<(f%H);}m+=__builtin_popcountll(b);}if(m>best)best=m;}return best/8;}
+static int rungs(char**v){lang(v[2]);seed(atoll(v[3]));int N=1<<atoi(v[4]),E=atoi(v[5]);size_t tot=(size_t)N*H;u8*S=malloc(tot);for(size_t i=0;i<tot;i++)S[i]=rnd()>>56;int*p=malloc(4*N);for(int i=0;i<N;i++)p[i]=i;
+ printf("{\"lang\":\"%s\",\"seed\":%s,\"rungs\":[",base(v[2]),v[3]);for(int e=0;e<=E;e++){if(e)epoch(S,p,N,0,0);if(e%8)continue;u64 sv[4];memcpy(sv,s,32);seed(77+e);int n[6]={0};for(int i=0;i<N;i++){int m=most(S+(size_t)i*H);for(int k=0;k<6;k++)n[k]+=m>=2*k+2;}memcpy(s,sv,32);
+  printf("%s[%d",e?",":"",e);for(int k=0;k<6;k++)printf(",%.4f",n[k]/(double)N);printf("]");}puts("]}");return 0;}
+static int mutants(char**v){lang(v[2]);seed(atoll(v[3]));int N=1<<atoi(v[4]),E=atoi(v[5]);u64 Q=atoll(v[6])*1000ULL;size_t tot=(size_t)N*H;u8*S=malloc(tot);for(size_t i=0;i<tot;i++)S[i]=rnd()>>56;int*p=malloc(4*N);for(int i=0;i<N;i++)p[i]=i;for(int e=0;e<E;e++)epoch(S,p,N,0,0);
+ seed(9091);u8*is=malloc(N);int nc=0;for(int i=0;i<N;i++)nc+=is[i]=pass(S+(size_t)i*H);u64 n=0;for(u64 q=0;q<Q;q++){int i=rnd()%N;if(is[i])continue;u8 P[H];memcpy(P,S+(size_t)i*H,H);u64 r=rnd();P[r>>58]=r&255;n+=pass(P);}
+ printf("{\"lang\":\"%s\",\"seed\":%s,\"epoch\":%d,\"copiers\":%d,\"tried\":%llu,\"found\":%llu}\n",base(v[2]),v[3],E,nc,(unsigned long long)Q,(unsigned long long)n);return 0;}
+int main(int c,char**v){if(!strcmp(v[1],"rungs"))return rungs(v);if(!strcmp(v[1],"mutants"))return mutants(v);setvbuf(stdout,0,_IOFBF,1<<20);if(!strcmp(v[1],"draws"))return draws(v);if(!strcmp(v[1],"meet"))return meetings(v);int L=!strcmp(v[1],"line");lang(v[2]);seed(atoll(v[3]));int N=1<<atoi(v[4]),E=atoi(v[5]),X=c>6?atoi(v[6]):L?8:256;size_t tot=(size_t)N*H;u8*S=malloc(tot);for(size_t i=0;i<tot;i++)S[i]=rnd()>>56;
  copyshare(S,N,1,0);int*p=malloc(4*N);for(int i=0;i<N;i++)p[i]=i;char*b=strrchr(v[2],'/');b=b?b+1:v[2];printf("{\"lang\":\"%.*s\",\"seed\":%s,\"epochs\":%d,",(int)strcspn(b,"."),b,v[3],E);
  if(!L){printf("\"copiers\":[");for(int e=0;e<=E;e++){if(e)epoch(S,p,N,0,0);if(e&&(e<X?(e&(e-1)):e%X))continue;u64 sv[4];memcpy(sv,s,32);seed(4242+e);int n=0;for(int i=0;i<N;i++)n+=lines(S+(size_t)i*H,TH,TRIES,NEED)>=NEED;memcpy(s,sv,32);printf("%s[%d,%d]",e?",":"",e,n);}puts("]}");return 0;}
  int*who=malloc(4*N);for(int i=0;i<N;i++)who[i]=add(-1,0,0,S+(size_t)i*H);for(int e=1;e<=E;e++)step(S,p,N,who,e,X);
