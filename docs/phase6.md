@@ -10,7 +10,7 @@ H2 asks: how likely is a random program to copy itself? The misses show six thin
 
 | What the score missed | Languages | Effect |
 |---|---|---|
-| **The parent is not a copier, but its child is** | `inv_domino` `inv_crystal` `set_bothip_4` `mix_11` `mix_05` | sooner |
+| **One meeting makes far more copiers than there were** | `inv_domino` `inv_crystal` `set_bothip_4` `mix_11` `mix_05` | sooner |
 | **Stepping stones** | `inv_fenced_ladder` `inv_locked_ladder` | sooner |
 | **Fragments that spread without ever copying themselves properly** | `inv_stub` `inv_conveyor` (and partly `mix_05`) | sooner |
 | **Copiers arrive on time, then stall or crash** | `mix_21` `inv_anchor` `inv_second_seat` `mix_06` | later |
@@ -19,7 +19,7 @@ H2 asks: how likely is a random program to copy itself? The misses show six thin
 
 ## Sooner than predicted
 
-**Parent and child.** Copiers per million programs, in the random soup and after every program has met one random partner:
+**Copiers are made, not drawn.** Copiers per million programs, in the random soup and after every program has met one random partner:
 
 | Language | Random | After one meeting | Programs tried |
 |---|---|---|---|
@@ -31,7 +31,20 @@ H2 asks: how likely is a random program to copy itself? The misses show six thin
 
 In `inv_domino`, any program whose first byte is a copy instruction turns the whole tape into that one byte. The parent looks nothing like its child, so it fails the copy test, but the child copies itself perfectly.
 
-Traced back, the winning family's founder failed the copy test in all 15 soups of these five languages (3 each). In 12 of the 15, a descendant one to three births later passed it. The other three were `mix_05` (2), where 8-byte fragments also spread, and `mix_11` (1).
+Traced back, the winning family's founder failed the copy test in all 15 soups of these five languages (3 each). In 12 of the 15, a descendant one to three births later passed it (the first child in 10). The other three were `mix_05` (2), where 8-byte fragments also spread, and `mix_11` (1).
+
+**That is not special to these five.** The referee asked for a control, so I traced every other language, training ones included, whose seeds 1-3 were all taken over by epoch 512: 69 languages, 207 soups.
+
+| H2, bits | Soups | Founder is a copier | First copier 1-3 births later | Later | None in the line |
+|---|---|---|---|---|---|
+| 0-10 | 54 | 45 | 7 | 2 | 0 |
+| 10-14 | 69 | 39 | 16 | 7 | 7 |
+| 14-18 | 54 | 9 | 31 | 10 | 4 |
+| 18-24 | 30 | 0 | 22 | 5 | 3 |
+
+Where copiers are common, a random one founds the family. Where they are rare, the soup makes its first copier out of programs that are not. So H2 is not literally the wait for a lucky draw. It ranks languages well because the odds of drawing a copier and of making one usually go together. These five are the ones where they do not. (Only fast takeovers could be traced, so slow languages may differ.)
+
+**The same count does not explain every miss.** One meeting also multiplies copiers in `inv_anchor` (50 to 577 per million) and `mix_21` (21 to 150), which were taken over *later* than predicted.
 
 **Stepping stones.** No program in the six random soups passed the copy test. The founders of the winning families left between 0 and 4 bytes of themselves in a random partner, averaged over both seats, and their descendants left more and more. Share of programs that copy at least this many of their own bytes into a random partner, `inv_fenced_ladder`, mean of 3 soups:
 
@@ -44,9 +57,9 @@ Traced back, the winning family's founder failed the copy test in all 15 soups o
 | 64 | 100% | 100% | 100% | 93% | 57% | 21% |
 | 80 | 100% | 100% | 100% | 100% | 95% | 66% |
 
-Each step becomes common before the next one takes off. That is H3 as PLAN.md first meant it, a supply of partial copiers that improve step by step, and here it is real: H2 put the chance of a copier at 1 in 2^41, and all 10 soups were taken over by epoch 72.
+Each step becomes common before the next one takes off. That is H3 as PLAN.md first meant it, a supply of partial copiers that improve step by step, and here it is real: H2 put the chance of a copier at 1 in 2^41, and all 10 soups were taken over by epoch 72. `inv_locked_ladder` climbed the same way, more slowly: its 10 soups took 200 to 352 epochs.
 
-**Why ladders do not always work.** `inv_ladder` has the same one-byte copy instruction and far more partial copiers at the start, yet nothing climbed for 240 epochs in any of the 3 soups. A likely reason, from reading the rules rather than testing them: with no halt instruction the partner's copy instructions also work for the first program, so being a better copier earns little.
+**Why ladders do not always work.** `inv_ladder` has the same one-byte copy instruction and far more partial copiers at the start, yet nothing climbed for 240 epochs in any of the 3 soups. (All 10 of its soups were taken over later, at epochs 896 to 2,112.) A likely reason, from reading the rules rather than testing them: with no halt instruction the partner's copy instructions also work for the first program, so being a better copier earns little.
 
 **Fragments.** `inv_stub` copies 10 bytes and can never reach the 12 the copy test needs. `inv_conveyor` copies everything 3 bytes out of place each time, which the test rejects. Neither ever produced a program that passed. Both show takeover at epoch 512 in every soup only because that is the first time the rule looks at soups without copiers; the real moment was probably earlier.
 
@@ -70,7 +83,7 @@ So copiers lose ground whenever they meet the rest of the soup. In `mix_21` they
 
 ## What this suggests
 
-1. **Count children, not parents.** The chance that one meeting of two random programs leaves a copier is as easy to measure as H2.
+1. **Count copiers after a meeting, not before.** The chance that one meeting of two random programs leaves a copier is as easy to measure as H2.
 2. **Count only copiers that spread.** H3's founding chance asks whether the copies look like the parent. It should ask whether they can copy themselves.
 3. **Stepping stones need their own score.** Having many partial copiers is not enough (`inv_ladder`); a better partial copier must also leave more offspring.
 
@@ -78,7 +91,7 @@ Whether the first suggestion helps across all 244 languages is being measured; t
 
 ## Limits
 
-- Causes were assigned by me from traces, not by an automatic rule.
+- Causes were assigned by me from traces, not by an automatic rule. Only three soups per language were traced, and copier counts in the late ones stop at epoch 4,096.
 - A family line follows bytes: a program counts as a child if one meeting leaves it with 8 or more different bytes of its partner (1 for `inv_domino`, whose copies are all the same byte).
 
-Data: `runs/phase6_*.jsonl`. Code: `scripts/exceptions.py`, `tools/ancestry.c`; `tests/test_ancestry.py` checks that the tool follows exactly the soups the engine ran.
+Data: `runs/phase6_*.jsonl`, all made with engine `939bce3d93f9` (rows from before 05:20 UTC do not say so themselves). Code: `scripts/exceptions.py`, `tools/ancestry.c`; `tests/test_ancestry.py` checks that the tool follows exactly the soups the engine ran.

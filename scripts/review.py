@@ -1,0 +1,35 @@
+"""Extra checks asked for by the hostile review of the paper (27 December 2026). Post hoc: none of this was preregistered. python3 scripts/review.py (about 2 min)"""
+import re
+from analyze import *
+R = Path(__file__).resolve().parent.parent; S = merge(load(R/'runs/phase2_scores.jsonl'), load(R/'runs/h1.jsonl')); H1 = {r['lang']: r for r in load(R/'runs/h1.jsonl')}; F = {r['name']: r for r in csv.DictReader(open(R/'langs/families.csv'))}
+ENUM = re.findall(r'\w+', re.search(r'enum\s*\{([^}]*)\}', (R/'engine/spark.c').read_text())[1]); INF = math.inf
+for l in S: S[l]['op_kinds'] = len(F[l]['ops'].split())
+def own(l):
+    """Rarity of the shortest known copier's own ops: the sum of log2(256 / byte codes of that op). naive() in analyze.py uses the language's average instead."""
+    if S[l]['fewest_ops'] == 99: return 999
+    codes = {ENUM.index(o.split(':')[0]): int(o.split(':')[1]) for o in F[l]['ops'].split()}
+    ex = next(r['example'] for r in [H1[l], *load(R/'runs/phase2_scores.jsonl')] if r['lang'] == l and r['fewest_ops'] == S[l]['fewest_ops']); return sum(math.log2(256/codes[int(o)]) for o in ex.split())
+def soups(log, f=seen):
+    T = defaultdict(list)
+    for r in load(R/log): T[r['lang'].split('/')[-1]].append(f(r))
+    return T
+if __name__ == '__main__':
+    V = lambda T: {'H1 fewest ops': {l: S[l]['fewest_ops'] for l in T}, 'H2 bits': {l: S[l]['bits'] for l in T}, 'H3 waiting time': {l: waiting(S[l]) for l in T}}
+    twin = {l: S[l]['cores_file'] for l in S}; known = lambda l: S[l]['bits'] < 99; aim = {l: F[l]['note'].split(':')[0] for l in S if S[l]['family'] == 'invented'}; O = {l: own(l) for l in S}
+    for t, log in (('training', 'runs/train.jsonl'), ('held out', 'runs/heldout.jsonl')):
+        T = soups(log); L, W = pair_table(T)
+        for n, f in (("the copier's own ops", O.get), ('the average op, as locked', lambda l: naive(S[l]))): show(f'1. {t}, H2 against length x rarity of {n}', {'length x rarity': {l: f(l) for l in L}, 'H2 bits': V(L)['H2 bits']}, L, W, twin, n=2000)
+    show('2. without the 16 languages designed to split H1 from H2', V(L), *pair_table({l: v for l, v in T.items() if aim.get(l) != 'H1vsH2'}), twin, .975, 2000)
+    for a in ('H1vsH2', 'H3vsH2', 'free'): show(f'2. only the {sum(x == a for x in aim.values())} invented languages labelled {a}', V(L), *pair_table({l: v for l, v in T.items() if aim.get(l) == a}), twin)
+    show('3. within 4 bits of each other', V(L), L, only(W, lambda a, b: known(a) and known(b) and abs(S[a]['bits']-S[b]['bits']) < 4), twin)
+    show('4. without the skew family', V(L), *pair_table({l: v for l, v in T.items() if S[l]['family'] != 'skew'}), twin)
+    show('5. takeovers without copiers counted as if at epoch 8', V(L), *pair_table(soups('runs/heldout.jsonl', lambda r: (8, 8) if when(r) > 0 and r['appeared_epoch'] < 0 else seen(r))), twin)
+    show('6. instead of takeover: entropy above 1 (says nothing about copying, but does not use the copy test)', V(L), *pair_table(soups('runs/heldout.jsonl', lambda r: (r['entropy_epoch'],)*2 if r['entropy_epoch'] > 0 else (INF, r['last_epoch']))), twin)
+    v = V(L)['H1 fewest ops']; rng = random.Random(1); low = sorted(concordance({l: x-1 if 1 < x < 99 and rng.random() < .5 else x for l, x in v.items()}, L, W) for _ in range(200))
+    print(f'7. H1 lowered by 1 in a random half of the languages: C {low[100]:.3f} ({low[5]:.3f} to {low[194]:.3f} in 95% of 200 tries)')
+    cur = dict(v); tot = sum(W.values()); goal = concordance(V(L)['H2 bits'], L, W); c = concordance(cur, L, W); part = lambda l, x: sum(W[l, b] if x < cur[b] else W[b, l] if x > cur[b] else (W[l, b]+W[b, l])/2 for b in L if b != l); worst = []
+    while c < goal and len(worst) < 60:
+        g, l, x = max(((part(l, x)-part(l, cur[l]))/tot, l, x) for l in L for x in range(1, min(cur[l], 14))); worst.append((l, cur[l], x)); cur[l] = x; c += g
+    print(f'8. fewest H1 values that must be too high, chosen by hindsight, to erase the lead: {len(worst)}; {sum(a-b >= 4 for _, a, b in worst)} of them by 4 or more'); print('  ', ', '.join(f'{l} {a}->{b}' for l, a, b in worst))
+    print('9. density and skew: takeovers of 10, by which ops have more byte codes'); T |= soups('runs/train.jsonl')
+    for k in ('dens', 'skew_heads', 'skew_loop', 'skew_copy', 'skew_arith'): print(f'  {k:10}', ', '.join(f"{l.split('_')[-1]} codes: {sum(e < INF for e, _ in T[l])}" for l in sorted((l for l in T if l.startswith(k+'_') and l.split('_')[-1].isdigit()), key=lambda l: int(l.split('_')[-1]))))
