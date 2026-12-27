@@ -67,13 +67,32 @@ LARGE_SECTION
 
 We took the 20 held-out languages with the largest gap between predicted and observed takeover time and traced three soups in each. This part was not preregistered.
 
-EXCEPTIONS_SECTION
+| Cause | Languages | Taken over |
+|---|---|---|
+| The parent is not a copier, but its child is | 5 | sooner |
+| Partial copiers improve step by step | 2 | sooner |
+| Fragments spread without ever passing the copy test | 2 | sooner |
+| Copiers arrive on time, then stall or crash | 4 | later |
+| The first copiers are too poor to spread | 4 | later |
+| No copier in the first draw, then a long wait for a mutant | 3 | later |
+
+**Children, not parents.** In `inv_domino` any program that starts with a copy instruction fills the tape with that one byte. It leaves nothing that resembles itself, so H2 counts no replicator (0 in a million random programs). Its child is a perfect one: after every program has met one random partner, 9% are copiers. In `inv_crystal` the share goes from 63 per million to 86%. In all 15 soups traced in these five languages, the founder of the winning family failed the copy test. In 12 of them, a descendant one to three births later passed it.
+
+**Stepping stones.** In `inv_fenced_ladder`, each instruction copies one byte. H2 puts the chance of a replicator at 1 in 2^41, and none of the three random soups we traced held one. All ten soups were taken over by epoch 72. The share of programs able to copy at least 6 bytes of themselves rose from 2% to 40% by epoch 32 and 100% by epoch 64. The shares for 8, 10 and 12 bytes followed in turn. `inv_locked_ladder` behaved the same way, only slower. This is the mechanism we had first proposed as H3. It is real, but in this collection rare, and having many partial copiers is not enough: `inv_ladder` had more of them and climbed nowhere for 240 epochs.
+
+**Stalled copiers.** In three languages copiers reached 5% of the soup by epoch 72 in all 30 soups, then usually stayed a minority. A copier that met a non-copying resident left fewer than one copier on average (0.51 to 0.94 across nine soups). In `mix_06` copiers once reached 90% of the soup and were down to a single program 384 epochs later.
+
+**The wait for a mutant.** H2 describes a fresh random program, but a soup draws fresh programs only once. In `mix_38`, 26 random programs in a million are copiers, against 2 to 6 in a million of the programs that mutation changes each epoch. A soup with no copier in its first draw can therefore wait thousands of epochs.
 
 ## 6. Discussion
 
 The 2024 conjecture points the right way: length alone orders three quarters of soup pairs correctly. But length stands in for probability. A designer who wants replicators should make a replicator's instructions common, not just few.
 
-DISCUSSION_SECTION
+**Probability is a first-order theory.** It treats a soup as one large draw. The exceptions show the two places where that fails. Before the first replicator, programs already act on each other, so what counts is what a meeting leaves behind and not what was drawn. After it, a replicator still has to outgrow its neighbours, and in some languages it cannot.
+
+**The strongest exceptions were partly foreseen.** Fifteen of the 45 invented languages were designed to separate H2 from H3, and their designers' notes, written before any soup, expected copying to spread without a proper replicator in `inv_crystal` and `inv_stub`, a "steady climb" in `inv_fenced_ladder`, and "slow growth or none" in `inv_second_seat`. Other notes were wrong: `inv_anchor` was expected to beat its odds and fell far short. So the misses show that such languages can be built, not how common they are.
+
+**Next.** Score the children of random programs instead of the programs themselves. Ask of a founder whether its copies can copy. Find a measure of stepping stones that separates `inv_fenced_ladder` from `inv_ladder`. Each needs new held-out languages, since these have now been seen.
 
 ## 7. Limits
 
@@ -86,4 +105,4 @@ DISCUSSION_SECTION
 
 ## Data and code
 
-REPO_SECTION
+Everything is in the project repository: the engine (`engine/spark.c`), the language files (`langs/`), scoring and analysis code (`tools/`, `scripts/`), every log (`runs/`), the preregistration (`docs/prereg.md`) and the raw output of the locked analysis (`docs/phase5_output.txt`). Each log line carries a hash of the engine that produced it. `make test` checks the engine against the reference interpreter, the scores against known answers and the analysis against made-up data.
