@@ -4,7 +4,7 @@
 
 ## Verdict
 
-**Improbability (H2) beats length (H1) at telling which language is taken over first. So does waiting time (H3).** Both wins hold in all three checks, so neither claim needs limiting.
+**Improbability (H2) beats length (H1) at telling which language is taken over first. So does waiting time (H3).** Both wins hold in all three checks. The size of the lead depends on the collection: without the 16 languages designed to split H1 from H2 it is +0.061 (0.024 to 0.105), a figure worked out afterwards.
 
 | | H1, length | H2, improbability | H3, waiting time | H2's lead | H3's lead |
 |---|---|---|---|---|---|
@@ -20,7 +20,7 @@ The figures are concordance: the share of soup pairs put in the right order, whe
 - **The lead could be small.** The interval starts at +0.048, just under the 0.05 we had set as the smallest margin that matters.
 - **Length is not useless.** It orders 75% of pairs correctly, so the 2024 conjecture points the right way. But between languages within 1 bit of each other it did no better than a coin toss: 0.522 (0.430 to 0.603).
 
-Separate code that shares nothing with `analyze.py` gave the same three figures on the same 611,832 pairs.
+Separate code that shares nothing with `analyze.py` gave the same three figures on the same 611,832 pairs, twice. Further checks made for the review are in `scripts/review.py`, and wording errors in the locked page are in `docs/corrections.md`.
 
 ## Secondary results (95%)
 
@@ -38,7 +38,7 @@ Separate code that shares nothing with `analyze.py` gave the same three figures 
 | 6. Outcome: 5% copy themselves | 0.770 | 0.857 | 0.875 | +0.087 (+0.053 to +0.135) | +0.105 (+0.071 to +0.160) |
 
 - **7. H3 against H2:** +0.021 (+0.007 to +0.042). Small, but it held up on languages it was not chosen on.
-- **8. H2 against length × rarity of the instructions:** 0.838 against 0.803, a lead of +0.035 (+0.002 to +0.069). Counting every possible copier adds a little over the back-of-envelope version, and only just clears zero.
+- **8. H2 against length × rarity of the instructions:** 0.838 against 0.803, a lead of +0.035 (+0.002 to +0.069). Counting every possible copier adds a little over the back-of-envelope version, and only just clears zero. That version uses the language's average instruction. With the shortest copier's own instructions (post hoc) it scores 0.823, and the lead is +0.015 (−0.021 to +0.054). So the honest summary is close to "length plus how common the instructions are".
 
 **Not shown:**
 - H2's lead inside the `invented` family alone.
@@ -56,7 +56,7 @@ Separate code that shares nothing with `analyze.py` gave the same three figures 
 
 The total fits every theory, as we said it would. It fits partly by luck: `invented` had 36 more takeovers than H2 predicted, and `mixture` 49 fewer.
 
-- **`inv_stub` went as predicted.** No score sees a copier in it, yet its 10-byte fragments took over in 10 of 10 soups, all by epoch 512.
+- **`inv_stub` went as predicted.** No score sees a copier in it, yet its 10-byte fragments took over in 10 of 10 soups, all logged at epoch 512, the first time soups without copiers are checked.
 - **The other 10 languages with no known copier:** 0 takeovers in 100 soups.
 - **Takeovers without copiers:** in 21 of the 843, fewer than 5% of programs ever passed the copy test: `inv_stub` 10, `inv_conveyor` 10, `mix_32` 1.
 

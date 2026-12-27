@@ -94,4 +94,4 @@ Whether the first suggestion helps across all 244 languages is being measured; t
 - Causes were assigned by me from traces, not by an automatic rule. Only three soups per language were traced, and copier counts in the late ones stop at epoch 4,096.
 - A family line follows bytes: a program counts as a child if one meeting leaves it with 8 or more different bytes of its partner (1 for `inv_domino`, whose copies are all the same byte).
 
-Data: `runs/phase6_*.jsonl`, all made with engine `939bce3d93f9` (rows from before 05:20 UTC do not say so themselves). Code: `scripts/exceptions.py`, `tools/ancestry.c`; `tests/test_ancestry.py` checks that the tool follows exactly the soups the engine ran.
+Data: `runs/phase6_*.jsonl`, all made with engine `939bce3d93f9` (older rows lack the `engine` field). Code: `scripts/exceptions.py`, `tools/ancestry.c`; `tests/test_ancestry.py` checks that the tool follows exactly the soups the engine ran.
