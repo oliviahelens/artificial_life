@@ -1,0 +1,8 @@
+{"lang": "/home/user/artificial_life/langs/families/arith_add_2.lang", "seed": 1, "programs": 250000, "copiers": 0, "after_one_meeting": 0, "pairs_newly_with": 0, "key": ["arith_add_2", 1]}
+{"lang": "/home/user/artificial_life/langs/families/arith_add_4.lang", "seed": 1, "programs": 250000, "copiers": 0, "after_one_meeting": 0, "pairs_newly_with": 0, "key": ["arith_add_4", 1]}
+{"lang": "/home/user/artificial_life/langs/families/arith_add_8.lang", "seed": 1, "programs": 250000, "copiers": 1, "after_one_meeting": 2, "pairs_newly_with": 1, "key": ["arith_add_8", 1]}
+{"lang": "/home/user/artificial_life/langs/families/arith_dec_2.lang", "seed": 1, "programs": 250000, "copiers": 0, "after_one_meeting": 0, "pairs_newly_with": 0, "key": ["arith_dec_2", 1]}
+{"lang": "/home/user/artificial_life/langs/families/arith_dec_4.lang", "seed": 1, "programs": 250000, "copiers": 0, "after_one_meeting": 0, "pairs_newly_with": 0, "key": ["arith_dec_4", 1]}
+{"lang": "/home/user/artificial_life/langs/families/arith_dec_8.lang", "seed": 1, "programs": 250000, "copiers": 1, "after_one_meeting": 2, "pairs_newly_with": 2, "key": ["arith_dec_8", 1]}
+{"lang": "/home/user/artificial_life/langs/families/arith_inc_2.lang", "seed": 1, "programs": 250000, "copiers": 0, "after_one_meeting": 0, "pairs_newly_with": 0, "key": ["arith_inc_2", 1]}
+{"lang": "/home/user/artificial_life/langs/families/arith_inc_4.lang", "seed": 1, "programs": 250000, "copiers": 0, "after_one_meeting": 2, "pairs_newly_with": 2, "key": ["arith_inc_4", 1]}
