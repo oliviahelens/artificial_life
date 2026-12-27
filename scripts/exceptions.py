@@ -1,6 +1,8 @@
 """Phase 6: the 20 held-out languages that improbability (H2) predicted worst, and what went on inside them.
 python3 scripts/exceptions.py --pick                          the 20, by rule
-python3 scripts/exceptions.py --out runs/phase6_lines.jsonl   family lines (early ones) and copier counts (late ones); resumable
+python3 scripts/exceptions.py --out runs/phase6_lines.jsonl   family lines (early ones) and copier counts (late ones); resumable, like the next two
+python3 scripts/exceptions.py --meet runs/phase6_meet.jsonl   late ones: what a copier leaves behind when it meets a random program, a copier or another resident
+python3 scripts/exceptions.py --draws runs/phase6_draws.jsonl all 20: copiers among random programs, before and after one meeting
 Rule: the model locked in docs/predictions.csv turns bits into an expected log2 takeover epoch. Both that and what was seen (mean over 10 seeds, no takeover = 15)
 are held between 3 and 15; the 20 with the largest gap are taken. A language with no known copier is expected at 15."""
 import argparse, json, subprocess, sys
@@ -20,13 +22,18 @@ def pick(n=20):
         out.append((seen-exp, l, seen, exp, dict(sorted(v))))
     return sorted(out, key=lambda x: -abs(x[0]))[:n]
 if __name__ == '__main__':
-    a = argparse.ArgumentParser(); a.add_argument('--pick', action='store_true'); a.add_argument('--out'); a.add_argument('--seeds', type=int, default=3); a.add_argument('--epochs', type=int, default=4096); a.add_argument('--workers', type=int, default=4); a = a.parse_args(); P = pick()
+    a = argparse.ArgumentParser(); a.add_argument('--pick', action='store_true'); a.add_argument('--out'); a.add_argument('--meet'); a.add_argument('--draws'); a.add_argument('--seeds', type=int, default=3); a.add_argument('--epochs', type=int, default=4096); a.add_argument('--workers', type=int, default=4); a = a.parse_args(); P = pick()
     if a.pick:
         for g, l, s, e, t in P: print(f'{g:+5.1f}  {l:20} seen {s:4.1f}, expected {e:4.1f} (log2 epochs)  {sum(x > 0 for x in t.values())} of {len(t)} taken over')
-    if a.out:
-        out = Path(a.out); done = {(x['lang'], x['seed'], x['kind']) for x in load(out)} if out.exists() else set(); X = R/'engine/ancestry'; build(X)
-        jobs = [(l, s, 'line', t[s]) for g, l, _, _, t in P if g < 0 for s in range(1, a.seeds+1) if t[s] > 0]+[(l, s, 'census', a.epochs) for g, l, _, _, t in P if g > 0 for s in range(1, a.seeds+1)]
-        def go(j):
-            l, s, k, e = j; x = json.loads(subprocess.run([X, k, R/f'langs/families/{l}.lang', str(s), '14', str(e)], capture_output=True, text=True, check=True).stdout); x['kind'] = k; return x
+    X = R/'engine/ancestry'
+    def sweep(path, jobs):
+        """jobs: (key, arguments of tools/ancestry.c). Skips the ones already in the log."""
+        out = Path(path); done = {tuple(x['key']) for x in load(out)} if out.exists() else set(); build(X)
+        def go(j): x = json.loads(subprocess.run([X, *map(str, j[1])], capture_output=True, text=True, check=True).stdout); x['key'] = j[0]; return x
         with ThreadPoolExecutor(a.workers) as ex, open(out, 'a') as f:
-            for x in ex.map(go, [j for j in jobs if j[:3] not in done]): f.write(json.dumps(x)+'\n'); f.flush(); print(x['lang'], x['seed'], x['kind'], flush=True)
+            for x in ex.map(go, [j for j in jobs if j[0] not in done]): f.write(json.dumps(x)+'\n'); f.flush()
+        print(len(jobs), 'jobs in', path)
+    F = lambda l: R/f'langs/families/{l}.lang'; S = range(1, a.seeds+1); early = [(l, t) for g, l, _, _, t in P if g < 0]; late = [l for g, l, *_ in P if g > 0]
+    if a.out: sweep(a.out, [((l, s, 'line'), ('line', F(l), s, 14, t[s], 1 if l == 'inv_domino' else 8)) for l, t in early for s in S if t[s] > 0]+[((l, s, 'census'), ('census', F(l), s, 14, a.epochs)) for l in late for s in S])
+    if a.meet: sweep(a.meet, [((l, s, e), ('meet', F(l), s, 14, e)) for e in (64, 256, 1024) for l in late for s in S])
+    if a.draws: sweep(a.draws, [((l, s), ('draws', F(l), s, 250)) for _, l, *_ in P for s in range(1, (65 if l in ('set_bothip_4', 'mix_11', 'mix_05') else 5))])
