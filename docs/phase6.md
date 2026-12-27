@@ -35,14 +35,14 @@ Traced back, the winning family's founder failed the copy test in all 15 soups o
 
 **That is not special to these five.** The referee asked for a control, so I traced every other language, training ones included, whose seeds 1-3 were all taken over by epoch 512: 69 languages, 207 soups.
 
-| H2, bits | Soups | Founder is a copier | First copier 1-3 births later | Later | None in the line |
-|---|---|---|---|---|---|
-| 0-10 | 54 | 45 | 7 | 2 | 0 |
-| 10-14 | 69 | 39 | 16 | 7 | 7 |
-| 14-18 | 54 | 9 | 31 | 10 | 4 |
-| 18-24 | 30 | 0 | 22 | 5 | 3 |
+| H2, bits | Soups | No copier in the random soup | Founder is a copier | First copier 1-3 births later | Later | None in the line |
+|---|---|---|---|---|---|---|
+| 0-10 | 54 | 0 | 45 | 7 | 2 | 0 |
+| 10-14 | 69 | 6 | 39 | 16 | 7 | 7 |
+| 14-18 | 54 | 39 | 9 | 31 | 10 | 4 |
+| 18-24 | 30 | 29 | 0 | 22 | 5 | 3 |
 
-Where copiers are common, a random one founds the family. Where they are rare, the soup makes its first copier out of programs that are not. So H2 is not literally the wait for a lucky draw. It ranks languages well because the odds of drawing a copier and of making one usually go together. These five are the ones where they do not. (Only fast takeovers could be traced, so slow languages may differ.)
+Where copiers are common, a random one founds the family. Where they are rare, the soup makes its first copier out of programs that are not: at 18-24 bits, 29 of the 30 random soups held no copier at all, and 21 of those 29 had one in the winning family by epoch 48. Mutation is too slow to explain that. By then it has changed about 12,000 programs, and copiers are rarer than 1 in 260,000. So H2 is not literally the wait for a lucky draw. It ranks languages well because the odds of drawing a copier and of making one usually go together. These five are the ones where they do not. (Only fast takeovers could be traced, so slow languages may differ.)
 
 **The same count does not explain every miss.** One meeting also multiplies copiers in `inv_anchor` (50 to 577 per million) and `mix_21` (21 to 150), which were taken over *later* than predicted.
 
@@ -94,4 +94,4 @@ Whether the first suggestion helps across all 244 languages is being measured; t
 - Causes were assigned by me from traces, not by an automatic rule. Only three soups per language were traced, and copier counts in the late ones stop at epoch 4,096.
 - A family line follows bytes: a program counts as a child if one meeting leaves it with 8 or more different bytes of its partner (1 for `inv_domino`, whose copies are all the same byte).
 
-Data: `runs/phase6_*.jsonl`, all made with engine `939bce3d93f9` (older rows lack the `engine` field). Code: `scripts/exceptions.py`, `tools/ancestry.c`; `tests/test_ancestry.py` checks that the tool follows exactly the soups the engine ran.
+Data: `runs/phase6_*.jsonl`, all made with engine `939bce3d93f9` (older rows lack the `engine` field). Code: `scripts/exceptions.py`, `scripts/founders.py`, `scripts/children.py`, `tools/ancestry.c`; `tests/test_ancestry.py` checks that the tool follows exactly the soups the engine ran.

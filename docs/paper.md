@@ -4,7 +4,7 @@
 
 ## Abstract
 
-When random programs are repeatedly paired, run and allowed to overwrite each other, some soups are taken over by programs that copy themselves. Whether this happens depends strongly on the programming language. Agüera y Arcas et al. (2024) suggested that the length of the shortest self-replicator matters. We tested that against a rival, the total probability that a random program replicates, on small two-head tape languages. Every score was computed without running a soup. We settled the scores and analysis on 125 languages, locked them, and then ran 1,190 soups in 119 others. Probability ranked takeover times better than length: concordance 0.838 against 0.752, a lead of 0.086 (97.5% interval 0.048 to 0.138). A simple formula, length times the rarity of the instructions, came close (0.803 to 0.823, depending on how rarity is counted). So length matters mainly together with how common the instructions are. In a follow-up that was not preregistered, we traced the founder of the winning family in 207 soups that were taken over quickly. Where random replicators are common, the founder usually was one. Where they are rarer than 1 in 2^18, it never was (0 of 30): the soup made its first replicator from programs that could not replicate.
+When random programs are repeatedly paired, run and allowed to overwrite each other, some soups are taken over by programs that copy themselves. Whether this happens depends strongly on the programming language. Agüera y Arcas et al. (2024) suggested that the length of the shortest self-replicator matters. We tested that against a rival, the total probability that a random program replicates, on small two-head tape languages. Every score was computed without running a soup. We settled the scores and analysis on 125 languages, locked them, and then ran 1,190 soups in 119 others. Probability ranked takeover times better than length: concordance 0.838 against 0.752, a lead of 0.086 (97.5% interval 0.048 to 0.138). A simple formula, length times the rarity of the instructions, came close (0.803 to 0.823, depending on how rarity is counted). So length matters mainly together with how common the instructions are. In a follow-up that was not preregistered, we traced the founder of the winning family in 207 soups that were taken over quickly. Where random replicators are common, the founder usually was one. Where they are rarer than 1 in 2^18, it never was (0 of 30). In 29 of those 30 the random soup held no replicator at all: the soup made its first one from programs that could not replicate.
 
 ## 1. Introduction
 
@@ -120,14 +120,14 @@ None of this section was preregistered. We took the 20 held-out languages with t
 
 This turned out to be the usual route wherever replicators are rare. We traced all 69 other languages, training ones included, whose first three soups were taken over by epoch 512:
 
-| H2, bits | Soups | Founder is a copier | First copier 1-3 births later | Later, or none in the line |
-|---|---|---|---|---|
-| 0-10 | 54 | 45 | 7 | 2 |
-| 10-14 | 69 | 39 | 16 | 14 |
-| 14-18 | 54 | 9 | 31 | 14 |
-| 18-24 | 30 | 0 | 22 | 8 |
+| H2, bits | Soups | No copier in the random soup | Founder is a copier | First copier 1-3 births later | Later, or none in the line |
+|---|---|---|---|---|---|
+| 0-10 | 54 | 0 | 45 | 7 | 2 |
+| 10-14 | 69 | 6 | 39 | 16 | 14 |
+| 14-18 | 54 | 39 | 9 | 31 | 14 |
+| 18-24 | 30 | 29 | 0 | 22 | 8 |
 
-So H2 is not literally the wait for a lucky draw. It predicts well, we suggest, because languages where a copier is easy to draw are usually ones where it is easy to make. CHILD_SECTION
+At 18-24 bits, 21 of the 29 soups that started without a copier had one in the winning family by epoch 48. Mutation is too slow to explain that: by then it has changed about 12,000 programs, and copiers are rarer than 1 in 260,000. So H2 is not literally the wait for a lucky draw. It predicts well, we suggest, because languages where a copier is easy to draw are usually ones where it is easy to make. CHILD_SECTION
 
 **Stepping stones.** In `inv_fenced_ladder`, each instruction copies one byte. H2 puts the chance of a replicator at 1 in 2^41, and none of the three random soups we traced held one. All ten soups were taken over by epoch 72. The share of programs able to copy at least 6 bytes of themselves rose from 2% to 40% by epoch 32 and 100% by epoch 64. The shares for 8, 10 and 12 bytes followed in turn. `inv_locked_ladder` climbed the same way and took 200 to 352 epochs. This is the mechanism we had first proposed as H3. It is real, but we saw it in only two languages, and having many partial copiers is not enough. `inv_ladder` had more of them, showed no climb in 240 epochs, and was taken over only at epochs 896 to 2,112.
 

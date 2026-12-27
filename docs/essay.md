@@ -41,7 +41,7 @@ Here is the picture I had in mind. Somewhere in the junk there happens to be a s
 
 That's often what happens when self-copiers are common. We traced 207 tanks back to the program that founded the winning family. In the easiest languages, the founder was a self-copier in 45 tanks out of 54.
 
-In the languages where fewer than one random program in 260,000 is a self-copier, the founder never was: 0 out of 30. The founder was junk. It met another piece of junk, and what came out of that meeting, or of one of the next few, could copy itself. The tank didn't *find* its first self-copier. It *made* it.
+In the languages where fewer than one random program in 260,000 is a self-copier, the founder never was: 0 out of 30. In 29 of those 30 tanks there was no self-copier anywhere in the original junk. The founder was junk. It met another piece of junk, and usually what came out of that meeting, or of one of the next few, could copy itself. The tank didn't *find* its first self-copier. It *made* it.
 
 The clearest case is a language where the odds of junk being a self-copier came out at 1 in 2⁶⁹, which is to say never. Every tank was taken over within 120 rounds. There, a program that starts with a copy instruction smears that one byte over everything, itself included. It doesn't copy itself; it destroys itself and leaves behind something new. The something new is a perfect copier.
 

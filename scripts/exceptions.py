@@ -45,7 +45,7 @@ if __name__ == '__main__':
     if a.rungs: sweep(a.rungs, [((l, s), ('rungs', F(l), s, 14, e)) for l, e in (('inv_fenced_ladder', 80), ('inv_locked_ladder', 256), ('inv_ladder', 256)) for s in S])
     if a.mutants: sweep(a.mutants, [((l, s, e), ('mutants', F(l), s, 14, e, 1000)) for e in (0, 256, 1024) for l in ('mix_38', 'mix_35', 'inv_zebra', 'skew_copy_16') for s in S])
     if a.control:
-        T = defaultdict(dict); [T[r['lang'].split('/')[-1]].__setitem__(r['seed'], when(r)) for r in load(R/'runs/train.jsonl', R/'runs/heldout.jsonl')]; ok = sorted((l, t) for l, t in T.items() if all(0 < t[s] <= 512 for s in S) and l not in {x[1] for x in P}); sweep(a.control, [((l, s, 'line'), ('line', F(l), s, 14, t[s], 8)) for l, t in ok for s in S])
+        T = defaultdict(dict); [T[r['lang'].split('/')[-1]].__setitem__(r['seed'], when(r)) for r in load(R/'runs/train.jsonl', R/'runs/heldout.jsonl')]; ok = sorted((l, t) for l, t in T.items() if all(0 < t[s] <= 512 for s in S) and l not in {x[1] for x in P}); sweep(a.control, [((l, s, 'line'), ('line', F(l), s, 14, t[s], 8)) for l, t in ok for s in S]+[((l, s, 'start'), ('census', F(l), s, 14, 0)) for l, t in ok for s in S])      # start: copiers in the random soup
     if a.after:
         have = lambda l: (R/f'langs/families/{l}.lang'); names = sorted(p.stem for p in (R/'langs/families').glob('*.lang')); bits = {l: x['bits'] for l, x in merge(load(R/'runs/phase2_scores.jsonl')).items()}
         sweep(a.after, [((l, s), ('draws', have(l), s, 20 if bits[l] < 8 else 250)) for s in range(1, 5) for l in names])      # copiers are plentiful below 8 bits and slow to test
