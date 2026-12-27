@@ -2,9 +2,11 @@
 
 27 December 2026. Everything here was looked at after the held-out result, so it explains and suggests; it proves nothing about new languages. The 20 were picked by a fixed rule (`scripts/exceptions.py --pick`): the largest gap between the takeover time H2 predicted and the one seen, in doublings. Unless stated otherwise, traces cover 3 soups per language.
 
+> **Copier counts are being redone (27 December).** The first ones accepted a single pass of the copy test, which lets some lucky scraps through. The H2 scores also require 2 of 3 repeats, so these counts now do too. Until this note is gone, treat the per-million and meeting figures as provisional.
+
 ## In short
 
-H2 asks: how likely is a random program to copy itself? The misses show five things that question leaves out.
+H2 asks: how likely is a random program to copy itself? The misses show six things that question leaves out.
 
 | What the score missed | Languages | Effect |
 |---|---|---|
@@ -13,7 +15,7 @@ H2 asks: how likely is a random program to copy itself? The misses show five thi
 | **Fragments that spread without ever copying themselves properly** | `inv_stub` `inv_conveyor` (and partly `mix_05`) | sooner |
 | **Copiers arrive on time, then stall or crash** | `mix_21` `inv_anchor` `inv_second_seat` `mix_06` | later |
 | **The first copiers are too poor to spread** | `mix_20` `mix_04` `inv_zebra` `inv_ladder` | later |
-| Not explained by a mechanism: few copiers at the start, then a long wait | `mix_38` `mix_35` `skew_copy_16` | later |
+| **No luck in the first draw, then a long wait for a mutant** | `mix_38` (measured), `mix_35` `skew_copy_16` (likely) | later |
 
 ## Sooner than predicted
 
@@ -63,6 +65,8 @@ So copiers lose ground whenever they meet the rest of the soup.
 **Boom and bust.** In `mix_06`, copiers passed 5% in 8 of 10 soups and never lasted. In one soup they reached 90% by epoch 128 and were almost gone by epoch 512. Its programs still held the family's bytes, but scrambled: the commonest opening (24 bytes) went from 4,067 programs to 114 between epochs 128 and 256.
 
 **Poor first copiers.** `mix_20` starts with about 40 copiers and `mix_04` with about 9, but most cannot hold their numbers. In `mix_20` a copier meeting a random program left about 0.5 copiers at epoch 64, and 1.2-1.3 at epoch 1,024 in the two soups taken over by then: takeover waited for a better copier. In `inv_zebra` one copier in about 500 founds a family, which H3 does account for.
+
+**Long waits.** H2 is the chance for a fresh random program, but a soup gets only one fresh draw, at the start. After that, about 250 programs an epoch change by one byte, and far fewer of those are copiers. In `mix_38` that was 1-7 per million, against 19 per million fresh programs, which means one new copier every 600 to 4,000 epochs. The 8 soups taken over took 448 to 10,400. The supply did not dry up as those soups aged; it rose. `mix_35` and `skew_copy_16` look the same, but too few copiers turned up to measure a rate.
 
 ## What this suggests
 
