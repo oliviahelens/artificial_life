@@ -1,0 +1,85 @@
+$ python3 scripts/analyze.py --final --scores runs/phase2_scores.jsonl --h1 runs/h1.jsonl --runs runs/heldout.jsonl
+119 languages, 1190 soups, 843 takeovers
+MAIN: 119 languages in 90 groups, 611832 decided pairs of soups, 97.5% intervals
+  H1 fewest ops      C 0.752 (+0.686 to +0.809)   lead over H1 +0.000 (+0.000 to +0.000)
+  H2 bits            C 0.838 (+0.773 to +0.891)   lead over H1 +0.086 (+0.048 to +0.138)
+  H3 waiting time    C 0.859 (+0.794 to +0.912)   lead over H1 +0.106 (+0.067 to +0.166)
+main, 95%: 119 languages in 90 groups, 611832 decided pairs of soups, 95.0% intervals
+  H1 fewest ops      C 0.752 (+0.694 to +0.801)   lead over H1 +0.000 (+0.000 to +0.000)
+  H2 bits            C 0.838 (+0.782 to +0.884)   lead over H1 +0.086 (+0.053 to +0.131)
+  H3 waiting time    C 0.859 (+0.803 to +0.906)   lead over H1 +0.106 (+0.072 to +0.157)
+main, languages drawn one by one: 119 languages in 119 groups, 611832 decided pairs of soups, 95.0% intervals
+  H1 fewest ops      C 0.752 (+0.702 to +0.802)   lead over H1 +0.000 (+0.000 to +0.000)
+  H2 bits            C 0.838 (+0.791 to +0.882)   lead over H1 +0.086 (+0.052 to +0.122)
+  H3 waiting time    C 0.859 (+0.815 to +0.901)   lead over H1 +0.106 (+0.073 to +0.147)
+
+DOES IT HOLD UP?
+A. pairs whose shortest copiers differ (length always makes a call): 119 languages in 90 groups, 545559 decided pairs of soups, 95.0% intervals
+  H1 fewest ops      C 0.783 (+0.717 to +0.838)   lead over H1 +0.000 (+0.000 to +0.000)
+  H2 bits            C 0.847 (+0.795 to +0.895)   lead over H1 +0.064 (+0.033 to +0.107)
+  H3 waiting time    C 0.865 (+0.810 to +0.910)   lead over H1 +0.082 (+0.049 to +0.134)
+B. without languages where fragments spread more than in any training language (moved8 > 0.0743): 102 languages in 75 groups, 447307 decided pairs of soups, 95.0% intervals
+  H1 fewest ops      C 0.728 (+0.662 to +0.781)   lead over H1 +0.000 (+0.000 to +0.000)
+  H2 bits            C 0.826 (+0.760 to +0.881)   lead over H1 +0.098 (+0.061 to +0.147)
+  H3 waiting time    C 0.850 (+0.789 to +0.906)   lead over H1 +0.122 (+0.085 to +0.183)
+C. a takeover counts only if at least 5% of programs copied themselves at some check: 119 languages in 90 groups, 601084 decided pairs of soups, 95.0% intervals
+  H1 fewest ops      C 0.764 (+0.703 to +0.813)   lead over H1 +0.000 (+0.000 to +0.000)
+  H2 bits            C 0.852 (+0.796 to +0.894)   lead over H1 +0.087 (+0.054 to +0.134)
+  H3 waiting time    C 0.872 (+0.815 to +0.917)   lead over H1 +0.108 (+0.074 to +0.163)
+
+SECONDARY
+1. only languages with a known copier: 108 languages in 79 groups, 516842 decided pairs of soups, 95.0% intervals
+  H1 fewest ops      C 0.717 (+0.653 to +0.766)   lead over H1 +0.000 (+0.000 to +0.000)
+  H2 bits            C 0.819 (+0.761 to +0.866)   lead over H1 +0.101 (+0.061 to +0.157)
+  H3 waiting time    C 0.843 (+0.786 to +0.889)   lead over H1 +0.126 (+0.083 to +0.191)
+2. pairs with equally short copiers (length can only tie): 100 languages in 72 groups, 65273 decided pairs of soups, 95.0% intervals
+  H1 fewest ops      C 0.500 (+0.500 to +0.500)   lead over H1 +0.000 (+0.000 to +0.000)
+  H2 bits            C 0.769 (+0.630 to +0.874)   lead over H1 +0.269 (+0.130 to +0.374)
+  H3 waiting time    C 0.811 (+0.693 to +0.906)   lead over H1 +0.311 (+0.193 to +0.406)
+3. pairs within 1 bit of each other (does length still say something?): 92 languages in 68 groups, 29760 decided pairs of soups, 95.0% intervals
+  H1 fewest ops      C 0.522 (+0.430 to +0.603)   lead over H1 +0.000 (+0.000 to +0.000)
+  H2 bits            C 0.564 (+0.473 to +0.634)   lead over H1 +0.042 (-0.073 to +0.148)
+  H3 waiting time    C 0.672 (+0.593 to +0.778)   lead over H1 +0.150 (+0.038 to +0.317)
+4. pairs from different families: 119 languages in 90 groups, 445586 decided pairs of soups, 95.0% intervals
+  H1 fewest ops      C 0.752 (+0.679 to +0.810)   lead over H1 +0.000 (+0.000 to +0.000)
+  H2 bits            C 0.844 (+0.790 to +0.894)   lead over H1 +0.092 (+0.057 to +0.150)
+  H3 waiting time    C 0.859 (+0.804 to +0.908)   lead over H1 +0.107 (+0.071 to +0.172)
+5. inside head_set: 18 languages in 6 groups, 13874 decided pairs of soups, 95.0% intervals
+  H1 fewest ops      C 0.675 (+0.447 to +0.784)   lead over H1 +0.000 (+0.000 to +0.000)
+  H2 bits            C 0.822 (+0.733 to +0.920)   lead over H1 +0.147 (+0.109 to +0.304)
+  H3 waiting time    C 0.850 (+0.830 to +0.930)   lead over H1 +0.176 (+0.119 to +0.393)
+5. inside invented: 45 languages in 43 groups, 80146 decided pairs of soups, 95.0% intervals
+  H1 fewest ops      C 0.786 (+0.700 to +0.868)   lead over H1 +0.000 (+0.000 to +0.000)
+  H2 bits            C 0.846 (+0.774 to +0.912)   lead over H1 +0.060 (-0.010 to +0.135)
+  H3 waiting time    C 0.869 (+0.801 to +0.925)   lead over H1 +0.083 (+0.009 to +0.162)
+5. inside mixture: 40 languages in 40 groups, 62315 decided pairs of soups, 95.0% intervals
+  H1 fewest ops      C 0.766 (+0.678 to +0.853)   lead over H1 +0.000 (+0.000 to +0.000)
+  H2 bits            C 0.840 (+0.751 to +0.919)   lead over H1 +0.074 (+0.006 to +0.135)
+  H3 waiting time    C 0.888 (+0.816 to +0.950)   lead over H1 +0.122 (+0.047 to +0.194)
+5. inside skew: 16 languages in 1 groups, 9911 decided pairs of soups, no interval: only one group
+  H1 fewest ops      C 0.500   lead over H1 +0.000
+  H2 bits            C 0.512   lead over H1 +0.012
+  H3 waiting time    C 0.584   lead over H1 +0.084
+6. other outcome: 25% of programs copy themselves: 119 languages in 90 groups, 607531 decided pairs of soups, 95.0% intervals
+  H1 fewest ops      C 0.758 (+0.695 to +0.805)   lead over H1 +0.000 (+0.000 to +0.000)
+  H2 bits            C 0.848 (+0.794 to +0.892)   lead over H1 +0.090 (+0.054 to +0.140)
+  H3 waiting time    C 0.866 (+0.812 to +0.908)   lead over H1 +0.109 (+0.072 to +0.164)
+6. other outcome: 5% of programs copy themselves: 119 languages in 90 groups, 621923 decided pairs of soups, 95.0% intervals
+  H1 fewest ops      C 0.770 (+0.706 to +0.819)   lead over H1 +0.000 (+0.000 to +0.000)
+  H2 bits            C 0.857 (+0.801 to +0.899)   lead over H1 +0.087 (+0.053 to +0.135)
+  H3 waiting time    C 0.875 (+0.825 to +0.917)   lead over H1 +0.105 (+0.071 to +0.160)
+7. H3 against H2: 119 languages in 90 groups, 611832 decided pairs of soups, 95.0% intervals
+  H2 bits            C 0.838 (+0.782 to +0.884)   lead over H2 +0.000 (+0.000 to +0.000)
+  H3 waiting time    C 0.859 (+0.803 to +0.906)   lead over H2 +0.021 (+0.007 to +0.042)
+8. H2 against length x rarity of the ops: 119 languages in 90 groups, 611832 decided pairs of soups, 95.0% intervals
+  length x rarity    C 0.803 (+0.748 to +0.853)   lead over length +0.000 (+0.000 to +0.000)
+  H2 bits            C 0.838 (+0.782 to +0.884)   lead over length +0.035 (+0.002 to +0.069)
+  H1 fewest ops      C 0.752 (+0.694 to +0.801)   lead over length -0.051 (-0.085 to -0.026)
+
+$ python3 scripts/predict.py --observed runs/heldout.jsonl
+family, soups, takeovers seen | H1 H2 H3
+  head_set     180  124 | 129 128 128
+  invented     450  399 | 325 363 360
+  mixture      400  228 | 279 277 279
+  skew         160   92 | 104 98 99
+  all         1190  843 | 837 866 866
