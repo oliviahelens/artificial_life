@@ -87,7 +87,15 @@ So copiers lose ground whenever they meet the rest of the soup. In `mix_21` they
 2. **Count only copiers that spread.** H3's founding chance asks whether the copies look like the parent. It should ask whether they can copy themselves.
 3. **Stepping stones need their own score.** Having many partial copiers is not enough (`inv_ladder`); a better partial copier must also leave more offspring.
 
-Whether the first suggestion helps across all 244 languages is being measured; the result will be added here.
+**The first suggestion, tried on all 244 languages.** It helps, but mostly in the five languages that gave me the idea. I counted copiers after one meeting in 1 million programs per language (80,000 or more in the 14 languages below 8 bits, cut to save time before looking at the data). Only 97 languages gave the 5 copiers needed for an estimate; the rest kept H2.
+
+| Lead in C over H2 (95%) | Count after one meeting | H3 | H3 using the new count |
+|---|---|---|---|
+| Held-out, 119 languages | +0.020 (0.004 to 0.038) | +0.021 (0.007 to 0.042) | +0.040 (0.021 to 0.069) |
+| Held-out without those five | +0.005 (−0.004 to 0.017) | +0.018 (0.005 to 0.040) | +0.024 (0.009 to 0.048) |
+| Training, 125 languages | +0.005 (−0.001 to 0.011) | +0.025 (0.002 to 0.052) | +0.029 (0.007 to 0.057) |
+
+Copiers became more than twice as common in 37 languages and clearly rarer (over 0.5 bits) in 3. The row without the five was added after I saw the other two. A fair test needs new languages.
 
 ## Limits
 

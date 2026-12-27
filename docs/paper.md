@@ -43,7 +43,7 @@ We set out to test a different H3, the supply of partial copiers that improve st
 - *H2*: −log2 of the chance that a random program replicates, estimated by importance sampling and staged sampling.
 - *H3*: H2, plus −log2 of a replicator's chance of founding a family, less a term for the share of programs that receive at least 8 bytes in one meeting.
 
-**Checking H2 against plain random drawing.** H2_CHECK
+**Checking H2 against plain random drawing.** In the 76 languages where plain random drawing gave at least 10 copiers (H2 from 0 to 22.7 bits), H2 agrees with the plain count: median difference 0.00 bits, and within about half a bit in nine languages out of ten. The worst is `inv_crystal`, where copiers are 1.5 bits commoner than H2 says. Rarer than about 1 in 8 million, H2 has been checked only against its own repeats. (This check was run after the held-out result.)
 
 **Preregistration.** Scores, analysis code, held-out list and numerical predictions were committed before any held-out soup was run (commit `5a5a695`). The script refused to run until all 1,190 soups were in and nothing locked had changed.
 
@@ -127,7 +127,17 @@ This turned out to be the usual route wherever replicators are rare. We traced a
 | 14-18 | 54 | 39 | 9 | 31 | 14 |
 | 18-24 | 30 | 29 | 0 | 22 | 8 |
 
-At 18-24 bits, 21 of the 29 soups that started without a copier had one in the winning family by epoch 48. Mutation is unlikely to explain that: by then it has changed about 12,000 programs, and copiers are rarer than 1 in 260,000. So H2 is not literally the wait for a lucky draw. It predicts well, we suggest, because languages where a copier is easy to draw are usually ones where it is easy to make. CHILD_SECTION
+At 18-24 bits, 21 of the 29 soups that started without a copier had one in the winning family by epoch 48. Mutation is unlikely to explain that: by then it has changed about 12,000 programs, and copiers are rarer than 1 in 260,000. So H2 is not literally the wait for a lucky draw. It predicts well, we suggest, because languages where a copier is easy to draw are usually ones where it is easy to make.
+
+**Counting after a meeting helps, but mostly where we got the idea.** For all 244 languages we counted copiers after every program had met one random partner: 1 million programs each, 80,000 in the 14 languages where copiers are commonest. Only 97 languages gave the 5 copiers needed for an estimate; the rest kept H2. In 37 languages copiers were more than twice as common as H2 says.
+
+| Lead over H2 (95%) | Count after one meeting | H3 | H3 using the new count |
+|---|---|---|---|
+| Held-out | +0.020 (0.004 to 0.038) | +0.021 (0.007 to 0.042) | +0.040 (0.021 to 0.069) |
+| Held-out, without the 5 languages above | +0.005 (−0.004 to 0.017) | +0.018 (0.005 to 0.040) | +0.024 (0.009 to 0.048) |
+| Training | +0.005 (−0.001 to 0.011) | +0.025 (0.002 to 0.052) | +0.029 (0.007 to 0.057) |
+
+The new count repairs the misses that suggested it. Elsewhere the gain is small and may be zero.
 
 **Stepping stones.** In `inv_fenced_ladder`, each instruction copies one byte. H2 puts the chance of a replicator at 1 in 2^41, and none of the three random soups we traced held one. All ten soups were taken over by epoch 72. The share of programs able to copy at least 6 bytes of themselves rose from 2% to 40% by epoch 32 and 100% by epoch 64. The shares for 8, 10 and 12 bytes followed in turn. `inv_locked_ladder` climbed the same way and took 200 to 352 epochs. This is the mechanism we had first proposed as H3. It is real, but we saw it in only two languages, and having many partial copiers is not enough. `inv_ladder` had more of them, showed no climb in 240 epochs, and was taken over only at epochs 896 to 2,112.
 
