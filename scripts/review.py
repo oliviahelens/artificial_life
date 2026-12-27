@@ -40,3 +40,8 @@ if __name__ == '__main__':
     fall = {l: late['16,384'][l]-late['131,072'][l] for l in late['16,384']}; f = sorted(fall.values())
     for k, other in (('16,384', '131,072'), ('131,072', '16,384')): print(f"11. the 20 languages at {k} programs, seeds 1-5: {sum(e < INF for v in sizes[k].values() for e, _ in v)} of 100 taken over"); show(f'    each score, and the mean lateness seen at {other}', {**V(sizes[k]), 'other size': dict(late[other])}, *pair_table(sizes[k]), twin, n=2000)
     print(f'    times sooner in the larger soups, none counted as 32,000: median {2**((f[9]+f[10])/2):.1f}; '+', '.join(f'{l} {2**x:.1f}' for l, x in sorted(fall.items(), key=lambda t: t[1])))
+    from children import drawn      # 12: does the result depend on how H2 is estimated?
+    P = {l: -math.log2(k/n) for l, (k, n) in drawn().items() if k >= 10}; T = soups('runs/heldout.jsonl'); plain = lambda T: {**V(T), 'plain count': {l: P.get(l, S[l]['bits']) for l in T}}; U = {l: v for l, v in T.items() if l in P}
+    show('12. only held-out languages where plain random drawing gave at least 10 copiers', plain(U), *pair_table(U), twin, n=2000); show('12. all held out, plain count in place of H2 where there is one', plain(T), *pair_table(T), twin, n=2000)
+    L, W = pair_table(T); rng = random.Random(1)
+    for sd in (1, 2, 3): c = sorted(concordance({l: S[l]['bits']+(rng.gauss(0, sd) if 14 < S[l]['bits'] < 99 else 0) for l in L}, L, W) for _ in range(200)); print(f'12. extra random error of {sd} bits in every H2 above 14 bits: C {c[100]:.3f} ({c[5]:.3f} to {c[194]:.3f} in 95% of 200 tries)')
