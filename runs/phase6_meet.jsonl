@@ -1,0 +1,4 @@
+{"lang": "mix_21", "seed": 1, "epoch": 64, "copiers": 488, "ops_copier": 40.1, "ops_other": 19.0, "out": {"random": [0.56, 0.97], "copier": [0.85, 0.82], "other": [0.55, 0.75]}, "key": ["mix_21", 1, 64]}
+{"lang": "mix_21", "seed": 2, "epoch": 64, "copiers": 847, "ops_copier": 59.0, "ops_other": 30.8, "out": {"random": [0.41, 0.92], "copier": [0.61, 0.62], "other": [0.46, 0.56]}, "key": ["mix_21", 2, 64]}
+{"lang": "mix_21", "seed": 3, "epoch": 64, "copiers": 496, "ops_copier": 41.6, "ops_other": 19.0, "out": {"random": [0.65, 1.05], "copier": [0.89, 0.89], "other": [0.62, 0.8]}, "key": ["mix_21", 3, 64]}
+{"lang": "inv_anchor", "seed": 1, "epoch": 64, "copiers": 1848, "ops_copier": 5.6, "ops_other": 5.7, "out": {"random": [0.91, 1.09], "copier": [1.82, 1.81], "other": [0.92, 0.95]}, "key": ["inv_anchor", 1, 64]}
